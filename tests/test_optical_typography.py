@@ -51,6 +51,7 @@ class OpticalTypographyGuidanceTests(unittest.TestCase):
             "Hangul, kana, and kanji",
             "rendered specimens",
             "`@supports (text-box: trim-both cap alphabetic)`",
+            "normal fallback, not a broken layout or a defect by itself",
         ):
             self.assertIn(phrase, text)
         iconography = section(rules, "## Iconography and icon–text pairing")
@@ -102,8 +103,10 @@ class OpticalTypographyGuidanceTests(unittest.TestCase):
     def test_evals_triggers_and_routing_cover_the_rule(self) -> None:
         visual_evals = {e["id"] for e in load_json(VISUALS / "evals" / "evals.json")["evals"]}
         self.assertTrue({"optical-text-box-trim", "text-box-global-reset"} <= visual_evals)
-        verify_evals = {e["id"] for e in load_json(VERIFY / "evals" / "evals.json")["evals"]}
-        self.assertTrue({"verify-text-box-trim", "verify-text-box-global-reset"} <= verify_evals)
+        verify_evals = {e["id"]: e for e in load_json(VERIFY / "evals" / "evals.json")["evals"]}
+        self.assertTrue({"verify-text-box-trim", "verify-text-box-global-reset"} <= set(verify_evals))
+        # A prose review must not fail for lacking a structured-report test id.
+        self.assertIn("a prose review satisfies this", verify_evals["verify-text-box-trim"]["assertions"][0])
 
         triggers = {t["id"]: t for t in load_json(VISUALS / "evals" / "trigger_queries.json")}
         for language in ("en", "ko", "ja"):

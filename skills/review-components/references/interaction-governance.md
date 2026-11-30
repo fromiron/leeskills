@@ -199,10 +199,17 @@ far edge absorb the size change:
   with the content growing upward.
 
 Set `transform-origin` to the pinned edge as part of the same fix. It does not
-change the settled layout, but a scale-based open, close, or resize animation
-then grows from the pinned edge, so that edge stays still during the animation.
-With the default centered origin, the edge and the controls next to it travel
-while the animation runs even though the settled layout is pinned.
+change the settled layout, but a scale-based open or close animation then grows
+from the pinned edge, so that edge stays still during the animation. With the
+default centered origin, the edge and the controls next to it travel while the
+animation runs even though the settled layout is pinned.
+
+`transform-origin` holds only the container's own edge. Scaling the whole
+container still moves every control that sits away from that edge, in
+proportion to its distance from it, while the animation runs. When controls
+must stay still during a height change, do not animate it by scaling the whole
+container; animate the growing region itself, for example its `height` or
+`clip-path`, or change the size without animation.
 
 Pair single-edge pinning with overflow protection so the moving far edge never
 pushes content off-screen:

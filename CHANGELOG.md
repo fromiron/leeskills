@@ -4,29 +4,41 @@ All notable changes are documented here.
 
 ## [Unreleased]
 
+## [0.9.0] - 2026-11-30
+
+The effect of this release on real clients is not measured. No client run is
+recorded under `evals/runs/`. The new output evals were run once per condition
+as a smoke test, with agents choosing skills from a supplied catalog; those
+runs are not release evidence.
+
 ### Control anchor stability
 
 - `review-components` adds control anchor stability to the
   interaction-governance reference: a container that changes size during
   interaction keeps the edge next to its controls still, and only the far edge
   absorbs the change. The rule is limited to containers whose content changes
-  size after they open; a static confirmation dialog stays centered. Pinning
-  one edge comes with a dynamic-viewport `max-height` that accounts for the
-  container's padding and border, scrolling inside the growing region, and
-  `transform-origin` set to the pinned edge.
+  size after they open; a static confirmation dialog stays centered.
+- The fix pins one edge, with `transform-origin` on that edge. It bounds the
+  container with a dynamic-viewport `max-height` that subtracts the
+  container's own padding and border, using `box-sizing: border-box` only when
+  the width stays the same. It scrolls inside the growing region, so the
+  pinned controls do not scroll away and jump back when a shorter state loads.
 - The component contract rules add sibling control stability for labels that
   change width across states or languages.
 - `review-motion` anchors height and layout transitions to the pinned control
-  edge instead of a centered axis, with `transform-origin` on that edge, without
-  changing reduced-motion behavior.
+  edge instead of a centered axis, without changing reduced-motion behavior.
+  Because `transform-origin` holds only the container's own edge, a height
+  change is not animated by scaling the whole container when controls must
+  stay still.
 - `verify-changes` adds the conditional check `control-anchor-stability`. It
   compares the control's coordinate before and after the state change with a
   `1px` tolerance, and the validator and schema accept a pass only with
   `measured` evidence. The check is not a baseline test, so existing release
   reports stay valid.
-- Added `evals/fixtures/shifting-dialog.html`, output evals with a static
-  dialog as the negative case, trigger queries in three languages, and a
-  routing case.
+- Added `evals/fixtures/shifting-dialog.html`: a centered tabbed dialog whose
+  tabs move when the panel height changes, next to a static confirmation
+  dialog as the negative case. Output evals, trigger queries in three
+  languages, and a routing case use it.
 
 ### Optical typography and text-box trimming
 
@@ -38,14 +50,24 @@ All notable changes are documented here.
   global reset, flex or grid wrapper, or body copy; leave clearance where
   `overflow: hidden` or ellipsis would clip descenders and accented capitals;
   check Korean and Japanese labels with rendered specimens; and keep the
-  untrimmed fallback working.
+  untrimmed fallback working. Rendering the standard line box in a browser
+  without support is the normal fallback, not a defect by itself.
 - The component contract rules keep a control's target size when its label
   is trimmed. The `verify-changes` typography context test adds the optical
   checks: before and after spacing, `en`, `ko`, and `ja` specimens, clipping,
   fallback rendering, and target size.
-- Added `evals/fixtures/optical-card-spacing.html`, output evals including a
-  rejected global reset and a clipped truncated label, trigger queries in
-  three languages, and a routing case.
+- Added `evals/fixtures/optical-card-spacing.html`: a card spaced with
+  negative margins and offsets next to one that uses targeted trimming. Both
+  cards truncate the customer line, so trimming alone causes the clipped
+  descenders. Output evals include a rejected global reset and a clipped
+  truncated label; the verification eval accepts a prose review and expects
+  the `custom` test id only in a structured report. Trigger queries in three
+  languages and a routing case use the fixture.
+
+### Tests
+
+- Added `tests/test_control_anchor_stability.py` and
+  `tests/test_optical_typography.py`.
 
 ## [0.8.0] - 2026-11-14
 

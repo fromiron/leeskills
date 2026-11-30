@@ -156,9 +156,12 @@ Apply these guardrails:
    rendered evidence in the supported browsers.
 4. **Treat trimming as progressive enhancement.** A browser without support
    renders the standard line box. The layout, spacing tokens, and target sizes
-   must still work there. When a value must differ between the two renderings,
-   scope it with `@supports (text-box: trim-both cap alphabetic)` rather than
-   compensating in the base styles.
+   must still work there. That untrimmed rendering is the normal fallback, not
+   a broken layout or a defect by itself, as long as the layout structure,
+   spacing tokens, and interactive target sizes stay intact. When a value must
+   differ between the two renderings, scope it with
+   `@supports (text-box: trim-both cap alphabetic)` rather than compensating
+   in the base styles.
 
 Trimming a control's label reduces the control's intrinsic height; keep its
 target size through the component contract, which `review-components` owns.

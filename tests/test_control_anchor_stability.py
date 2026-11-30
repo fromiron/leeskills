@@ -164,6 +164,8 @@ class ControlAnchorGuidanceTests(unittest.TestCase):
             "Centering a static confirmation or alert dialog is not a defect",
             "top: max(1rem, 12dvh); translate: -50% 0; transform-origin: top;",
             "transform-origin: bottom;",
+            "`transform-origin` holds only the container's own edge",
+            "do not animate it by scaling the whole container",
             "- 2 * 1.5rem - 2px",
             "shrinks a declared `width`",
             "jump back when a shorter state resets the scroll position",
@@ -189,6 +191,7 @@ class ControlAnchorGuidanceTests(unittest.TestCase):
         )
         self.assertIn("centered axis", section)
         self.assertIn("Set `transform-origin` to the pinned edge", section)
+        self.assertIn("Do not animate a height change by scaling the whole container", section)
         self.assertIn("prefers-reduced-motion", section)
         self.assertIn("centered axis", flat(read(MOTION / "SKILL.md")))
 

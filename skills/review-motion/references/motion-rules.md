@@ -49,10 +49,16 @@ composer growing upward—the animation must not move the controls:
   moves. Pinning that edge is a layout fix owned by `review-components`;
   animate only after the edge is pinned.
 - Set `transform-origin` to the pinned edge—`top` for controls above the
-  changing content, `bottom` for controls below it. A scale-based open, close,
-  or resize animation then keeps that edge still. With the default centered
-  origin, the edge and the controls next to it travel during the animation even
-  when the settled layout is pinned.
+  changing content, `bottom` for controls below it. A scale-based open or close
+  animation then keeps that edge still. With the default centered origin, the
+  edge and the controls next to it travel during the animation even when the
+  settled layout is pinned.
+- `transform-origin` holds only the container's own edge. Scaling the whole
+  container still moves controls that sit away from that edge, in proportion
+  to their distance from it. Do not animate a height change by scaling the
+  whole container when controls must stay still; animate the growing region
+  itself, for example its `height` or `clip-path`, or change the size
+  instantly.
 - Keep the existing `prefers-reduced-motion` behavior. With reduced motion,
   the size change may be instant, but the pinned edge still stays still.
 
