@@ -192,11 +192,17 @@ Pin the edge next to the controls people operate repeatedly, and let only the
 far edge absorb the size change:
 
 - controls above changing content: pin the top edge, for example
-  `top: max(1rem, 12dvh); translate: -50% 0;` in place of
-  `top: 50%; translate: -50% -50%;`;
+  `top: max(1rem, 12dvh); translate: -50% 0; transform-origin: top;` in place
+  of `top: 50%; translate: -50% -50%;`;
 - controls below changing content: pin the bottom edge, for example
-  `bottom: max(1rem, env(safe-area-inset-bottom));` with the content growing
-  upward.
+  `bottom: max(1rem, env(safe-area-inset-bottom)); transform-origin: bottom;`
+  with the content growing upward.
+
+Set `transform-origin` to the pinned edge as part of the same fix. It does not
+change the settled layout, but a scale-based open, close, or resize animation
+then grows from the pinned edge, so that edge stays still during the animation.
+With the default centered origin, the edge and the controls next to it travel
+while the animation runs even though the settled layout is pinned.
 
 Pair single-edge pinning with overflow protection so the moving far edge never
 pushes content off-screen:

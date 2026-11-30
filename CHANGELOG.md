@@ -11,11 +11,14 @@ All notable changes are documented here.
   interaction keeps the edge next to its controls still, and only the far edge
   absorbs the change. The rule is limited to containers whose content changes
   size after they open; a static confirmation dialog stays centered. Pinning
-  one edge comes with a dynamic-viewport `max-height` and internal scrolling.
+  one edge comes with a dynamic-viewport `max-height` that accounts for the
+  container's padding and border, scrolling inside the growing region, and
+  `transform-origin` set to the pinned edge.
 - The component contract rules add sibling control stability for labels that
   change width across states or languages.
 - `review-motion` anchors height and layout transitions to the pinned control
-  edge instead of a centered axis, without changing reduced-motion behavior.
+  edge instead of a centered axis, with `transform-origin` on that edge, without
+  changing reduced-motion behavior.
 - `verify-changes` adds the conditional check `control-anchor-stability`. It
   compares the control's coordinate before and after the state change with a
   `1px` tolerance, and the validator and schema accept a pass only with

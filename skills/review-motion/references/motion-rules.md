@@ -48,6 +48,11 @@ composer growing upward—the animation must not move the controls:
 - Anchor the transition to the edge next to the controls, so only the far edge
   moves. Pinning that edge is a layout fix owned by `review-components`;
   animate only after the edge is pinned.
+- Set `transform-origin` to the pinned edge—`top` for controls above the
+  changing content, `bottom` for controls below it. A scale-based open, close,
+  or resize animation then keeps that edge still. With the default centered
+  origin, the edge and the controls next to it travel during the animation even
+  when the settled layout is pinned.
 - Keep the existing `prefers-reduced-motion` behavior. With reduced motion,
   the size change may be instant, but the pinned edge still stays still.
 

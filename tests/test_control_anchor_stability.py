@@ -162,7 +162,8 @@ class ControlAnchorGuidanceTests(unittest.TestCase):
         section = flat(governance.split("## Control anchor stability", 1)[1])
         for phrase in (
             "Centering a static confirmation or alert dialog is not a defect",
-            "top: max(1rem, 12dvh); translate: -50% 0;",
+            "top: max(1rem, 12dvh); translate: -50% 0; transform-origin: top;",
+            "transform-origin: bottom;",
             "- 2 * 1.5rem - 2px",
             "shrinks a declared `width`",
             "jump back when a shorter state resets the scroll position",
@@ -187,6 +188,7 @@ class ControlAnchorGuidanceTests(unittest.TestCase):
             .split("\n## ", 1)[0]
         )
         self.assertIn("centered axis", section)
+        self.assertIn("Set `transform-origin` to the pinned edge", section)
         self.assertIn("prefers-reduced-motion", section)
         self.assertIn("centered axis", flat(read(MOTION / "SKILL.md")))
 
