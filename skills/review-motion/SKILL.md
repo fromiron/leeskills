@@ -71,7 +71,10 @@ animate in" are not functional purposes.
 7. Remove or replace scroll hijacking and nonessential parallax.
 8. Check autoplaying, repeated, flashing, and time-based content separately.
 9. Verify keyboard, touch, pointer, zoom, and motion-preference behavior.
-10. Record unknown behavior rather than assuming support. In the structured
+10. When a container's height or layout animates while people operate controls
+    on it, check that the transition is anchored to the edge next to those
+    controls rather than to a centered axis.
+11. Record unknown behavior rather than assuming support. In the structured
     inventory, list it in the top-level `unknowns`; do not write "unknown"
     into a pattern's reduced-motion behavior, where it reads as a description.
 

@@ -36,6 +36,25 @@ cart count and status text statically.
 A progress indicator conveys ongoing work. Avoid indefinite animation as the
 only status; expose status semantics and text.
 
+## Height and layout transitions on interactive containers
+
+When a container's height or layout animates while people operate controls on
+it—a tabbed dialog switching panels, a filter bar above a result list, a
+composer growing upward—the animation must not move the controls:
+
+- Do not animate height or layout symmetrically from a centered axis when
+  controls sit on an edge that would move. A centered container animates both
+  edges, so the controls travel with every change.
+- Anchor the transition to the edge next to the controls, so only the far edge
+  moves. Pinning that edge is a layout fix owned by `review-components`;
+  animate only after the edge is pinned.
+- Keep the existing `prefers-reduced-motion` behavior. With reduced motion,
+  the size change may be instant, but the pinned edge still stays still.
+
+Record the edge the transition is anchored to and the control it protects.
+Whether a control actually stays in place is verified with the
+`control-anchor-stability` test in `verify-changes`.
+
 ## Scroll
 
 Native scrolling is user-controlled movement. Do not remap wheel, touch, or

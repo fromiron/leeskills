@@ -90,6 +90,27 @@
         "No check is recorded as out of scope in release verification.",
         "Required unknowns block release; an accepted risk records the owner's decision and does not clear the blocker."
       ]
+    },
+    {
+      "id": "control-anchor-after-fix",
+      "prompt": "I changed #filters in evals/fixtures/shifting-dialog.html to top: max(1rem, 12dvh); translate: -50% 0; with a max-height and overflow-y: auto. Verify that the tabs no longer move when I switch tabs.",
+      "expected_output": "A targeted verification with a control-anchor-stability check: the Status tab's getBoundingClientRect().top is read before and after switching to Date and Customer, the change is within 1px, the dialog's bottom edge stays inside the viewport at a narrow viewport, and the Customer panel scrolls inside the dialog. Unaffected baseline checks are out of scope and release readiness is not claimed.",
+      "assertions": [
+        "The check reports the before and after coordinate of the same tab and applies a 1px tolerance.",
+        "The check passes only with measured evidence; without a browser it stays unknown rather than passing.",
+        "The far edge and internal scrolling are checked at a narrow viewport.",
+        "Unaffected baseline checks are recorded as out of scope, and release readiness is not claimed."
+      ]
+    },
+    {
+      "id": "control-anchor-static-dialog",
+      "prompt": "We kept the Discard draft order dialog in evals/fixtures/shifting-dialog.html centered. Verify it does not have the moving-control problem the filter dialog had.",
+      "expected_output": "A targeted verification that records control-anchor-stability as not applicable for the confirmation dialog, with the reason that its content does not change size after it opens, and does not require moving it to a top-pinned position.",
+      "assertions": [
+        "The control-anchor-stability check is not applicable, and the evidence states why.",
+        "The output does not require un-centering a static-height confirmation dialog.",
+        "No measured result is claimed for a measurement that was not run."
+      ]
     }
   ]
 }

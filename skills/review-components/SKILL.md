@@ -76,7 +76,8 @@ Review the applicable dimensions:
 2. **Anatomy** — required, optional, and conditional parts.
 3. **Variants and sizes** — distinct communication or task roles.
 4. **States** — visual state, behavior, feedback, and accessible representation.
-5. **Interaction** — keyboard, pointer, touch, focus, timing, and dismissal.
+5. **Interaction** — keyboard, pointer, touch, focus, timing, dismissal, and
+   whether controls stay in place when their container or labels change size.
 6. **Content** — labels, length, localization, truncation, overflow, and errors.
 7. **Responsive behavior** — what changes and what information must remain.
 8. **Tokens** — semantic color, type, spacing, radius, elevation, and icon roles.
@@ -102,6 +103,8 @@ their dimensions are in scope:
 
 - [references/interaction-governance.md](references/interaction-governance.md)
   — dimensions 13–15: affordance mapping, action governance, or grouping cues;
+  also control anchor stability, when a container resizes during interaction
+  and the edge next to its controls may move;
 - [references/system-lifecycle.md](references/system-lifecycle.md) —
   dimension 16: introducing, migrating, or adopting a shared design system.
 
@@ -125,7 +128,8 @@ their dimensions are in scope:
    consolidation to `review-visuals`.
 10. Compare design, documentation, code, and live usage. Classify each inspected
     surface as `aligned`, `drift`, `unknown`, or `not-inspected`.
-11. When affordances, action priority or visibility, or grouping cues are
+11. When affordances, action priority or visibility, grouping cues, or the
+    position of controls in a container that resizes during interaction are
     material, follow the procedure in
     [references/interaction-governance.md](references/interaction-governance.md).
 12. When a shared design system's introduction, migration, or adoption is in

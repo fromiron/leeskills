@@ -129,7 +129,9 @@ deletions or cleanup; apply the deletion test to the changed material only.
 11. Check reduced-motion behavior for retained nonessential motion.
 12. Check provenance for claims, images, metrics, quotes, and product evidence.
 13. When interaction treatments changed, repeat the applicable affordance,
-    action-hierarchy, action-visibility, and grouping-cue checks.
+    action-hierarchy, action-visibility, and grouping-cue checks. When a
+    container that resizes during interaction changed, measure whether its
+    controls stay in place.
 14. When a design-system migration or adoption plan changed, verify inventory,
     mappings, coexistence, ownership, changelog, and deprecation gates.
 15. When a journey with a flow map changed, repeat the affected runs under the
@@ -174,7 +176,9 @@ Include these checks when their corresponding scope exists or changed:
 - `action-visibility`;
 - `grouping-cues`;
 - `system-lifecycle`;
-- `journey-paths`.
+- `journey-paths`;
+- `control-anchor-stability` — a pass requires coordinates measured at
+  runtime.
 
 In the structured report each check names its test by id: `deletion`,
 `substitution`, `semantic-structure`, `glance-hierarchy`, `primary-task`,

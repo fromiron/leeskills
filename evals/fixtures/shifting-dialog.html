@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Orders</title>
+  <style>
+    :root {
+      --space-1: 4px;
+      --space-2: 8px;
+      --space-3: 12px;
+      --space-4: 16px;
+      --space-5: 24px;
+      --radius: 8px;
+      --border: #c4c9d2;
+      --text: #1f2430;
+      --muted: #545b69;
+      --accent: #1d4ed8;
+    }
+    body { font: 16px/1.5 system-ui, sans-serif; color: var(--text); margin: 0; padding: var(--space-5); }
+    button { font: inherit; padding: var(--space-2) var(--space-4); border-radius: var(--radius); border: 1px solid var(--border); background: #fff; color: inherit; }
+    button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    button:focus-visible, input:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+    .toolbar { display: flex; gap: var(--space-2); }
+
+    dialog {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      translate: -50% -50%;
+      margin: 0;
+      width: min(28rem, calc(100vw - 2 * var(--space-4)));
+      padding: var(--space-5);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+    dialog::backdrop { background: rgb(0 0 0 / 0.4); }
+    dialog h2 { margin: 0 0 var(--space-3); font-size: 1.25rem; }
+    dialog p { margin: 0 0 var(--space-4); color: var(--muted); }
+
+    [role="tablist"] { display: flex; gap: var(--space-1); border-bottom: 1px solid var(--border); margin-bottom: var(--space-4); }
+    [role="tab"] { border: 0; border-bottom: 3px solid transparent; border-radius: 0; background: none; padding: var(--space-2) var(--space-3); }
+    [role="tab"][aria-selected="true"] { border-bottom-color: var(--accent); font-weight: 600; }
+    [role="tabpanel"] fieldset { border: 0; margin: 0; padding: 0; display: grid; gap: var(--space-2); }
+    [role="tabpanel"] legend { padding: 0; margin-bottom: var(--space-2); color: var(--muted); }
+    [role="tabpanel"] label { display: flex; gap: var(--space-2); align-items: center; }
+    .actions { display: flex; justify-content: flex-end; gap: var(--space-2); margin-top: var(--space-5); }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Orders</h1>
+    <div class="toolbar">
+      <button type="button" id="open-filters" aria-haspopup="dialog">Filter orders</button>
+      <button type="button" id="open-discard" aria-haspopup="dialog">Discard draft order</button>
+    </div>
+  </main>
+
+  <dialog id="filters" aria-labelledby="filters-title">
+    <h2 id="filters-title">Filter orders</h2>
+    <div role="tablist" aria-label="Filter by">
+      <button type="button" role="tab" id="tab-status" aria-selected="true" aria-controls="panel-status">Status</button>
+      <button type="button" role="tab" id="tab-date" aria-selected="false" aria-controls="panel-date" tabindex="-1">Date</button>
+      <button type="button" role="tab" id="tab-customer" aria-selected="false" aria-controls="panel-customer" tabindex="-1">Customer</button>
+    </div>
+
+    <div role="tabpanel" id="panel-status" aria-labelledby="tab-status">
+      <fieldset>
+        <legend>Order status</legend>
+        <label><input type="checkbox" name="status" value="open"> Open</label>
+        <label><input type="checkbox" name="status" value="shipped"> Shipped</label>
+      </fieldset>
+    </div>
+
+    <div role="tabpanel" id="panel-date" aria-labelledby="tab-date" hidden>
+      <fieldset>
+        <legend>Order date</legend>
+        <label>From <input type="date" name="from"></label>
+        <label>To <input type="date" name="to"></label>
+        <label><input type="checkbox" name="range" value="this-month"> This month only</label>
+      </fieldset>
+    </div>
+
+    <div role="tabpanel" id="panel-customer" aria-labelledby="tab-customer" hidden>
+      <fieldset>
+        <legend>Customer</legend>
+        <label><input type="checkbox" name="customer" value="c-1041"> Alder &amp; Finch</label>
+        <label><input type="checkbox" name="customer" value="c-1042"> Brightwater Supply</label>
+        <label><input type="checkbox" name="customer" value="c-1043"> Corran Tools</label>
+        <label><input type="checkbox" name="customer" value="c-1044"> Dunmore Print</label>
+        <label><input type="checkbox" name="customer" value="c-1045"> Elm Street Bakery</label>
+        <label><input type="checkbox" name="customer" value="c-1046"> Fairlight Studio</label>
+        <label><input type="checkbox" name="customer" value="c-1047"> Greyhaven Books</label>
+        <label><input type="checkbox" name="customer" value="c-1048"> Harbor Lane Cafe</label>
+      </fieldset>
+    </div>
+
+    <div class="actions">
+      <button type="button" data-close>Cancel</button>
+      <button type="button" class="primary" data-close>Show orders</button>
+    </div>
+  </dialog>
+
+  <dialog id="discard" aria-labelledby="discard-title" aria-describedby="discard-body">
+    <h2 id="discard-title">Discard this draft order?</h2>
+    <p id="discard-body">The items and notes in this draft will be removed. Sent orders are not affected.</p>
+    <div class="actions">
+      <button type="button" data-close>Keep draft</button>
+      <button type="button" class="primary" data-close>Discard draft</button>
+    </div>
+  </dialog>
+
+  <script>
+    for (const [opener, id] of [["open-filters", "filters"], ["open-discard", "discard"]]) {
+      document.getElementById(opener).addEventListener("click", () => document.getElementById(id).showModal());
+    }
+    for (const button of document.querySelectorAll("[data-close]")) {
+      button.addEventListener("click", () => button.closest("dialog").close());
+    }
+
+    const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
+    function select(tab) {
+      for (const other of tabs) {
+        const selected = other === tab;
+        other.setAttribute("aria-selected", String(selected));
+        other.tabIndex = selected ? 0 : -1;
+        document.getElementById(other.getAttribute("aria-controls")).hidden = !selected;
+      }
+      tab.focus();
+    }
+    for (const tab of tabs) {
+      tab.addEventListener("click", () => select(tab));
+      tab.addEventListener("keydown", (event) => {
+        const index = tabs.indexOf(tab);
+        if (event.key === "ArrowRight") select(tabs[(index + 1) % tabs.length]);
+        else if (event.key === "ArrowLeft") select(tabs[(index - 1 + tabs.length) % tabs.length]);
+        else if (event.key === "Home") select(tabs[0]);
+        else if (event.key === "End") select(tabs[tabs.length - 1]);
+        else return;
+        event.preventDefault();
+      });
+    }
+  </script>
+</body>
+</html>

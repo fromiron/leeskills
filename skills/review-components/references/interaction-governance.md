@@ -1,8 +1,9 @@
 # Interaction governance
 
-Read this file when affordances, competing actions, disclosure, or grouping
-cues are material to the request. A component-state or parity review does not
-need it. Run the commands below from the `review-components` skill directory.
+Read this file when affordances, competing actions, disclosure, grouping cues,
+or the position of controls inside a container that resizes during interaction
+are material to the request. A component-state or parity review does not need
+it. Run the commands below from the `review-components` skill directory.
 
 ## Procedure
 
@@ -19,6 +20,10 @@ need it. Run the commands below from the `review-components` skill directory.
    container cues. Retain a container when it communicates a real boundary,
    state, interaction, or repeated-record need—not merely to make the region
    appear designed.
+5. For each container whose size changes while people operate controls inside
+   it, identify the edge next to those controls and check whether that edge
+   stays still across the interaction. Follow
+   [Control anchor stability](#control-anchor-stability).
 
 ## Report
 
@@ -144,3 +149,83 @@ no state, boundary, or interaction value.
 Test the result with real content growth, responsive reflow, keyboard focus,
 and the semantic source order. A borderless layout is not simpler when the
 relationship becomes ambiguous.
+
+## Control anchor stability
+
+A container that changes size during interaction keeps its controls under the
+pointer, finger, or eye only when the edge next to those controls stays still.
+When that edge moves, the control slides away from where the person last
+operated it, and a repeated tap or click can land on something else.
+
+### Scope
+
+Apply this section only to containers whose content changes size in response
+to interaction, such as:
+
+- tabs, filters, segmented controls, chips, and steppers that swap the content
+  below them;
+- toggles and disclosures that show or hide fields;
+- validation errors and helper text that appear after input;
+- loading, empty, and result states that replace one another;
+- result lists that grow or shrink as people type or filter.
+
+A dialog, popover, sheet, or section whose height does not change after it
+opens is out of scope. Centering a static confirmation or alert dialog is not a
+defect; do not move its anchor.
+
+### Patterns to inspect
+
+- A dialog, popover, or sheet centered on the vertical axis whose content
+  changes height between states. Examples are `top: 50%` with a `-50%`
+  translate, `place-items: center`, `align-items: center` or `items-center`
+  on an overlay, and `margin-block: auto` (`my-auto`). Centering moves both
+  edges by half of every height change, so controls at the top move too.
+- A centered section or row with controls placed above content that changes
+  height, such as a filter bar above a result list.
+- Controls placed below changing content—composers, bottom sheets, action
+  bars, toasts—whose container is anchored at the top or centered, so the
+  controls move as the content grows.
+
+### Remediation
+
+Pin the edge next to the controls people operate repeatedly, and let only the
+far edge absorb the size change:
+
+- controls above changing content: pin the top edge, for example
+  `top: max(1rem, 12dvh); translate: -50% 0;` in place of
+  `top: 50%; translate: -50% -50%;`;
+- controls below changing content: pin the bottom edge, for example
+  `bottom: max(1rem, env(safe-area-inset-bottom));` with the content growing
+  upward.
+
+Pair single-edge pinning with overflow protection so the moving far edge never
+pushes content off-screen:
+
+- bound the container with a `max-height` in dynamic viewport units that
+  subtracts the pinned offset and a margin at the far edge, such as
+  `max-height: calc(100dvh - max(1rem, 12dvh) - 1rem)`;
+- scroll inside the region that grows, for example `overflow-y: auto` on the
+  panel body, rather than letting the page or the pinned controls scroll;
+- where an on-screen keyboard can cover the container, test with the keyboard
+  open. Whether the keyboard resizes the viewport depends on the browser and
+  the `interactive-widget` viewport setting, so `dvh` alone does not prove the
+  container stays visible.
+
+When fixing an anchor-edge defect in isolation, change only the anchored edge
+and the overflow bounds it needs. Keep the existing visual design, spacing
+tokens, and animation timings; route any animated height change to
+`review-motion`.
+
+### Evidence
+
+- A position change read from CSS or markup without running the interface is
+  `inferred`.
+- A shift seen in a rendered interface or recording is `observed`.
+- A shift is `measured` only when the active control's
+  `getBoundingClientRect()` coordinate, or an equivalent runtime DOM
+  measurement, was read before and after the state change.
+
+Record each defect as a finding in the report with the file and line, the
+control that moves, the edge to pin and why, and the before and after
+coordinates when measured. Verify the fix with the `control-anchor-stability`
+test in `verify-changes`.

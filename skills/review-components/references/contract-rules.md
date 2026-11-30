@@ -82,6 +82,25 @@ Write content rules as constraints and examples. Do not silently solve overflow
 by reducing text below the accessibility baseline or removing necessary
 information.
 
+### Sibling control stability under changing label widths
+
+When controls sit side by side and one label changes length across states—
+`Copy` to `Copied`, a toggle's on and off text, a live count, or a longer
+translation—the controls next to it must not move sideways. Use the lightest
+fix that holds for every supported label:
+
+- an explicit `width` or `min-width` sized to the longest label in every
+  supported language, not to the English label;
+- `font-variant-numeric: tabular-nums` for counters and other changing
+  numbers;
+- aligning the row to the edge where the controls people operate repeatedly
+  sit, with the changing label at the free end, so only that end moves.
+
+Test the shortest and longest label in each state and language. A fixed width
+must not clip or truncate a longer translation; record the label it was sized
+for. Container-level size changes are covered by control anchor stability in
+`interaction-governance.md`.
+
 ## Responsive and input behavior
 
 Record what changes at each project-relevant condition:

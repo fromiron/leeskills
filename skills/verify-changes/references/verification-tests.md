@@ -299,3 +299,35 @@ on a mapped route:
 
 A comparison without a regression is not a release decision, and a shorter
 route is not by itself an improvement. Use the test id `journey-paths`.
+
+## 23. Control-anchor stability test
+
+When a change touched a container that resizes during interaction—tabs,
+filters, segmented controls, chips, steppers, toggles, validation errors,
+loading states, or result lists—or the position, centering, or transition of
+such a container:
+
+1. identify the control people operate repeatedly and the edge it sits next
+   to; that is the edge that must stay still;
+2. read the control's relevant coordinate before the state change—
+   `getBoundingClientRect().top` for controls above changing content,
+   `.bottom` for controls below it, `.left` or `.right` for a row whose labels
+   change width;
+3. trigger the state change through the real interaction and read the same
+   coordinate again after layout and any transition have settled;
+4. pass only when the change is within `1px`, and fail when it is larger;
+5. confirm that the far edge stays within the viewport and that the growing
+   region scrolls inside the container, at the narrowest supported viewport
+   and, where relevant, with the on-screen keyboard open;
+6. repeat with reduced motion enabled when the size change is animated.
+
+Use `measured` only when the coordinates were read at runtime with
+`getBoundingClientRect()` or an equivalent DOM measurement. A shift seen in a
+recording or rendered page is `observed`; a shift predicted from CSS is
+`inferred`; without either, record `unknown`. A pass requires `measured`
+evidence.
+
+Report the file and line, the control that moved, the edge anchored and why,
+and the before and after coordinates. Mark the test not applicable when no
+container in scope changes size after it opens, such as a static confirmation
+dialog. Use the test id `control-anchor-stability`.

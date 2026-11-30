@@ -4,6 +4,27 @@ All notable changes are documented here.
 
 ## [Unreleased]
 
+### Control anchor stability
+
+- `review-components` adds control anchor stability to the
+  interaction-governance reference: a container that changes size during
+  interaction keeps the edge next to its controls still, and only the far edge
+  absorbs the change. The rule is limited to containers whose content changes
+  size after they open; a static confirmation dialog stays centered. Pinning
+  one edge comes with a dynamic-viewport `max-height` and internal scrolling.
+- The component contract rules add sibling control stability for labels that
+  change width across states or languages.
+- `review-motion` anchors height and layout transitions to the pinned control
+  edge instead of a centered axis, without changing reduced-motion behavior.
+- `verify-changes` adds the conditional check `control-anchor-stability`. It
+  compares the control's coordinate before and after the state change with a
+  `1px` tolerance, and the validator and schema accept a pass only with
+  `measured` evidence. The check is not a baseline test, so existing release
+  reports stay valid.
+- Added `evals/fixtures/shifting-dialog.html`, output evals with a static
+  dialog as the negative case, trigger queries in three languages, and a
+  routing case.
+
 ## [0.8.0] - 2026-11-14
 
 The effect of this release on real clients is not measured. No client run is
