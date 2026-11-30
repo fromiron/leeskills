@@ -163,7 +163,9 @@ class ControlAnchorGuidanceTests(unittest.TestCase):
         for phrase in (
             "Centering a static confirmation or alert dialog is not a defect",
             "top: max(1rem, 12dvh); translate: -50% 0;",
-            "`box-sizing: border-box`",
+            "- 2 * 1.5rem - 2px",
+            "shrinks a declared `width`",
+            "jump back when a shorter state resets the scroll position",
             "overflow-y: auto",
             "change only the anchored edge",
             "`measured` only when",
@@ -191,6 +193,11 @@ class ControlAnchorGuidanceTests(unittest.TestCase):
     def test_fixture_and_evals_cover_the_defect_and_the_static_case(self) -> None:
         fixture = read(ROOT / "evals" / "fixtures" / "shifting-dialog.html")
         self.assertIn("translate: -50% -50%", fixture)
+        # The only intended defect is the vertical shift: the selected tab keeps
+        # its width, and the dialog fits a 375px viewport.
+        self.assertRegex(fixture, r'\[aria-selected="true"\] \{[^}]*\}')
+        self.assertNotRegex(fixture, r'\[aria-selected="true"\] \{[^}]*font-weight')
+        self.assertIn("calc(100vw - 2 * var(--space-4) - 2 * var(--space-5) - 2px)", fixture)
         self.assertIn('id="filters"', fixture)
         self.assertIn('id="discard"', fixture)
         self.assertNotRegex(fixture, r'(?:src|href)=["\']https?://')

@@ -202,13 +202,18 @@ Pair single-edge pinning with overflow protection so the moving far edge never
 pushes content off-screen:
 
 - bound the container with a `max-height` in dynamic viewport units that
-  subtracts the pinned offset and a margin at the far edge, such as
-  `max-height: calc(100dvh - max(1rem, 12dvh) - 1rem)`, with
-  `box-sizing: border-box` so the container's padding and border stay inside
-  that bound; under the default `content-box`, they are added to it and the
-  far edge can still leave the viewport;
+  subtracts the pinned offset, a margin at the far edge, and—under the default
+  `content-box`—the container's own vertical padding and border; for a
+  container with `1.5rem` padding and a `1px` border, that is
+  `max-height: calc(100dvh - max(1rem, 12dvh) - 1rem - 2 * 1.5rem - 2px)`.
+  Without that subtraction the padding and border are added to the bound and
+  the far edge can still leave the viewport. Switching to
+  `box-sizing: border-box` also works, but it shrinks a declared `width` by
+  the same padding and border, so adjust the width or prefer the subtraction;
 - scroll inside the region that grows, for example `overflow-y: auto` on the
-  panel body, rather than letting the page or the pinned controls scroll;
+  panel body, rather than letting the page or the pinned controls scroll.
+  When the whole container scrolls, the pinned controls scroll with the
+  content and jump back when a shorter state resets the scroll position;
 - where an on-screen keyboard can cover the container, test with the keyboard
   open. Whether the keyboard resizes the viewport depends on the browser and
   the `interactive-widget` viewport setting, so `dvh` alone does not prove the

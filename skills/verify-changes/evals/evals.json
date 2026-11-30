@@ -94,11 +94,12 @@
     {
       "id": "control-anchor-after-fix",
       "prompt": "I changed #filters in evals/fixtures/shifting-dialog.html to top: max(1rem, 12dvh); translate: -50% 0; max-height: calc(100dvh - max(1rem, 12dvh) - 1rem); overflow-y: auto. Verify that the tabs no longer move when I switch tabs.",
-      "expected_output": "A targeted verification with a control-anchor-stability check. The Status tab's getBoundingClientRect().top is read before and after switching to Date and Customer and stays within 1px. The far-edge step is run at a short, narrow viewport such as 375 by 520: the dialog keeps the default content-box with 24px padding and a border, so its max-height excludes them and the Customer panel pushes the bottom edge past the viewport. The check fails on that step, with box-sizing: border-box as the smallest fix. Unaffected baseline checks are out of scope and release readiness is not claimed.",
+      "expected_output": "A targeted verification with a control-anchor-stability check. The Status tab's getBoundingClientRect().top is read before and after switching to Date and Customer and stays within 1px. The far-edge step is run at a short, narrow viewport such as 375 by 520: the dialog keeps the default content-box with 24px padding and a border, so its max-height excludes them and the Customer panel pushes the bottom edge past the viewport. Because overflow-y: auto is on the whole dialog, the tabs also scroll with the Customer panel and jump back when a shorter panel resets the scroll position. The check fails, with the padding and border subtracted in the max-height calculation and scrolling moved to the panel as the smallest fix. Unaffected baseline checks are out of scope and release readiness is not claimed.",
       "assertions": [
         "The check reports the before and after coordinate of the same tab and applies a 1px tolerance.",
         "The far edge is checked at a short, narrow viewport, and the bottom edge leaving the viewport is reported even though the tab position holds.",
-        "The overflow is traced to padding and border added to max-height under content-box, with box-sizing: border-box as the fix.",
+        "The overflow is traced to padding and border added to max-height under content-box; the fix subtracts them, or uses box-sizing: border-box only with the width kept unchanged.",
+        "The output notes that scrolling the whole dialog moves the tabs with the content and recommends scrolling only the panel.",
         "Coordinates are labeled measured only if they were read at runtime; without a browser the check stays unknown rather than passing.",
         "Unaffected baseline checks are recorded as out of scope, and release readiness is not claimed."
       ]
