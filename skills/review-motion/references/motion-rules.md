@@ -36,6 +36,36 @@ cart count and status text statically.
 A progress indicator conveys ongoing work. Avoid indefinite animation as the
 only status; expose status semantics and text.
 
+## Height and layout transitions on interactive containers
+
+When a container's height or layout animates while people operate controls on
+it—a tabbed dialog switching panels, a filter bar above a result list, a
+composer growing upward—the animation must not move the controls:
+
+- Do not animate height or layout symmetrically from a centered axis when
+  controls sit on an edge that would move. A centered container animates both
+  edges, so the controls travel with every change.
+- Anchor the transition to the edge next to the controls, so only the far edge
+  moves. Pinning that edge is a layout fix owned by `review-components`;
+  animate only after the edge is pinned.
+- Set `transform-origin` to the pinned edge—`top` for controls above the
+  changing content, `bottom` for controls below it. A scale-based open or close
+  animation then keeps that edge still. With the default centered origin, the
+  edge and the controls next to it travel during the animation even when the
+  settled layout is pinned.
+- `transform-origin` holds only the container's own edge. Scaling the whole
+  container still moves controls that sit away from that edge, in proportion
+  to their distance from it. Do not animate a height change by scaling the
+  whole container when controls must stay still; animate the growing region
+  itself, for example its `height` or `clip-path`, or change the size
+  instantly.
+- Keep the existing `prefers-reduced-motion` behavior. With reduced motion,
+  the size change may be instant, but the pinned edge still stays still.
+
+Record the edge the transition is anchored to and the control it protects.
+Whether a control actually stays in place is verified with the
+`control-anchor-stability` test in `verify-changes`.
+
 ## Scroll
 
 Native scrolling is user-controlled movement. Do not remap wheel, touch, or

@@ -93,6 +93,255 @@
       "type": "string",
       "minLength": 1
     },
+    "typeface_specimens": {
+      "type": "array",
+      "description": "Optional typeface specimen posters for the Typography section.",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "family",
+          "category_label",
+          "token_ref",
+          "weights",
+          "license",
+          "poster_surface",
+          "headline_specimen",
+          "body_specimen"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+          },
+          "family": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9 .\\-]{0,63}$",
+            "description": "Primary family name, or a CSS keyword such as system-ui."
+          },
+          "category_label": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32,
+            "description": "Role badge such as UI Sans, Display, or Monospace."
+          },
+          "token_ref": {
+            "type": "string",
+            "description": "A typography token in this proposal, or a CSS custom property such as --font-sans."
+          },
+          "delivery": {
+            "enum": [
+              "system",
+              "local",
+              "google-fonts"
+            ],
+            "default": "local",
+            "description": "google-fonts is the only delivery that lets the page load anything from the network."
+          },
+          "google_fonts_url": {
+            "type": "string",
+            "pattern": "^https://fonts\\.googleapis\\.com/css2\\?[A-Za-z0-9+:;,.@=&]+$",
+            "description": "Only with delivery google-fonts. Query parameters: family (repeatable) and display=swap; text= is refused."
+          },
+          "cjk_fallback": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9 .\\-]{0,63}$"
+            },
+            "description": "Korean or Japanese families paired with a Latin family, such as Noto Sans KR."
+          },
+          "scripts": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "latin",
+                "hangul",
+                "kana",
+                "han"
+              ]
+            },
+            "description": "Scripts the family itself covers, when it covers more than Latin."
+          },
+          "generic": {
+            "enum": [
+              "sans-serif",
+              "serif",
+              "monospace"
+            ],
+            "default": "sans-serif"
+          },
+          "weights": {
+            "oneOf": [
+              {
+                "type": "array",
+                "minItems": 1,
+                "uniqueItems": true,
+                "items": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 1000
+                }
+              },
+              {
+                "type": "string",
+                "pattern": "^\\d{1,4}\\s*(?:\\.\\.|–|-)\\s*\\d{1,4}$"
+              }
+            ]
+          },
+          "designer": {
+            "type": "string",
+            "minLength": 1
+          },
+          "license": {
+            "type": "object",
+            "required": [
+              "name",
+              "evidence_state"
+            ],
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1
+              },
+              "evidence_state": {
+                "enum": [
+                  "observed",
+                  "inferred",
+                  "unknown"
+                ]
+              },
+              "evidence": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "An unknown license needs an open decision that names the family."
+          },
+          "poster_surface": {
+            "type": "object",
+            "required": [
+              "background",
+              "foreground"
+            ],
+            "properties": {
+              "background": {
+                "type": "string",
+                "minLength": 1,
+                "description": "A color token in this proposal. Semantic tokens resolve in their light (or default) mapping; dark pills use the dark mapping."
+              },
+              "foreground": {
+                "type": "string",
+                "minLength": 1,
+                "description": "A color token in this proposal. Semantic tokens resolve in their light (or default) mapping; dark pills use the dark mapping."
+              },
+              "muted": {
+                "type": "string",
+                "minLength": 1,
+                "description": "A color token in this proposal. Semantic tokens resolve in their light (or default) mapping; dark pills use the dark mapping."
+              },
+              "border": {
+                "type": "string",
+                "minLength": 1,
+                "description": "A color token in this proposal. Semantic tokens resolve in their light (or default) mapping; dark pills use the dark mapping."
+              },
+              "display": {
+                "type": "string",
+                "minLength": 1,
+                "description": "A color token in this proposal. Semantic tokens resolve in their light (or default) mapping; dark pills use the dark mapping."
+              },
+              "radius": {
+                "type": "string",
+                "minLength": 1,
+                "description": "A radius token in this proposal."
+              },
+              "light_surface": {
+                "type": "string",
+                "minLength": 1,
+                "description": "A color token in this proposal. Semantic tokens resolve in their light (or default) mapping; dark pills use the dark mapping."
+              },
+              "light_text": {
+                "type": "string",
+                "minLength": 1,
+                "description": "A color token in this proposal. Semantic tokens resolve in their light (or default) mapping; dark pills use the dark mapping."
+              },
+              "dark_surface": {
+                "type": "string",
+                "minLength": 1,
+                "description": "A color token in this proposal. Semantic tokens resolve in their light (or default) mapping; dark pills use the dark mapping."
+              },
+              "dark_text": {
+                "type": "string",
+                "minLength": 1,
+                "description": "A color token in this proposal. Semantic tokens resolve in their light (or default) mapping; dark pills use the dark mapping."
+              }
+            },
+            "description": "Text pairs need 4.5:1 and the display glyph 3:1. Light and dark pill pairs are both-or-neither; omit the dark pair when the proposal has no dark theme."
+          },
+          "headline_specimen": {
+            "oneOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "description": "Product copy from the real interface. Generic typography slogans are rejected."
+              },
+              {
+                "type": "object",
+                "required": [
+                  "from"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "from": {
+                    "type": "string",
+                    "description": "A typography primitive whose specimen text to reuse."
+                  }
+                }
+              }
+            ]
+          },
+          "body_specimen": {
+            "oneOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "description": "Product copy from the real interface. Generic typography slogans are rejected."
+              },
+              {
+                "type": "object",
+                "required": [
+                  "from"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "from": {
+                    "type": "string",
+                    "description": "A typography primitive whose specimen text to reuse."
+                  }
+                }
+              }
+            ]
+          },
+          "basis": {
+            "enum": [
+              "observed",
+              "hypothesis"
+            ]
+          },
+          "rationale": {
+            "type": "string"
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
     "naming": {
       "type": "object",
       "properties": {

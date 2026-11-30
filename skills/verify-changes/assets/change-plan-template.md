@@ -50,6 +50,7 @@ predictions separate from performed checks.
 |  | provenance | yes |  |  |  |  |  |  |  |
 |  | nested-radius-coherence | when applicable |  |  |  |  |  |  |  |
 |  | journey-paths | when a mapped journey changed |  |  |  |  |  |  |  |
+|  | control-anchor-stability | when a container that resizes during interaction changed |  |  |  |  |  |  |  |
 
 ## What changed
 

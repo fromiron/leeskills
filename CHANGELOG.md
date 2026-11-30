@@ -4,6 +4,100 @@ All notable changes are documented here.
 
 ## [Unreleased]
 
+## [0.9.0] - 2026-11-30
+
+The effect of this release on real clients is not measured. No client run is
+recorded under `evals/runs/`. The new output evals were run once per condition
+as a smoke test, with agents choosing skills from a supplied catalog; those
+runs are not release evidence.
+
+### Control anchor stability
+
+- `review-components` adds control anchor stability to the
+  interaction-governance reference: a container that changes size during
+  interaction keeps the edge next to its controls still, and only the far edge
+  absorbs the change. The rule is limited to containers whose content changes
+  size after they open; a static confirmation dialog stays centered.
+- The fix pins one edge, with `transform-origin` on that edge. It bounds the
+  container with a dynamic-viewport `max-height` that subtracts the
+  container's own padding and border, using `box-sizing: border-box` only when
+  the width stays the same. It scrolls inside the growing region, so the
+  pinned controls do not scroll away and jump back when a shorter state loads.
+- The component contract rules add sibling control stability for labels that
+  change width across states or languages.
+- `review-motion` anchors height and layout transitions to the pinned control
+  edge instead of a centered axis, without changing reduced-motion behavior.
+  Because `transform-origin` holds only the container's own edge, a height
+  change is not animated by scaling the whole container when controls must
+  stay still.
+- `verify-changes` adds the conditional check `control-anchor-stability`. It
+  compares the control's coordinate before and after the state change with a
+  `1px` tolerance, and the validator and schema accept a pass only with
+  `measured` evidence. The check is not a baseline test, so existing release
+  reports stay valid.
+- Added `evals/fixtures/shifting-dialog.html`: a centered tabbed dialog whose
+  tabs move when the panel height changes, next to a static confirmation
+  dialog as the negative case. Output evals, trigger queries in three
+  languages, and a routing case use it.
+
+### Optical typography and text-box trimming
+
+- `review-visuals` adds optical typography to its typography rules: judge
+  spacing at card, control, and icon-label edges by the rendered result, and
+  prefer targeted `text-box` trimming over negative margins, pixel offsets, or
+  asymmetric padding while keeping the spacing tokens.
+- Four guardrails come with it: trim the specific text block rather than a
+  global reset, flex or grid wrapper, or body copy; leave clearance where
+  `overflow: hidden` or ellipsis would clip descenders and accented capitals;
+  check Korean and Japanese labels with rendered specimens; and keep the
+  untrimmed fallback working. Rendering the standard line box in a browser
+  without support is the normal fallback, not a defect by itself.
+- The component contract rules keep a control's target size when its label
+  is trimmed. The `verify-changes` typography context test adds the optical
+  checks: before and after spacing, `en`, `ko`, and `ja` specimens, clipping,
+  fallback rendering, and target size.
+- Added `evals/fixtures/optical-card-spacing.html`: a card spaced with
+  negative margins and offsets next to one that uses targeted trimming. Both
+  cards truncate the customer line, so trimming alone causes the clipped
+  descenders. Output evals include a rejected global reset and a clipped
+  truncated label; the verification eval accepts a prose review and expects
+  the `custom` test id only in a structured report. Trigger queries in three
+  languages and a routing case use the fixture.
+
+### Typeface specimen posters and opt-in Google Fonts
+
+- `review-visuals` token proposals accept an optional `typeface_specimens`
+  array. The Typography section then opens with one poster per typeface,
+  drawn with the proposal's own surface, text, and radius tokens. A poster
+  shows the role badge and token, a large `Aa` (with `가` or `あ` on Korean
+  and Japanese pages), the alphabet, numerals, `Il1O0` with tabular figures,
+  product headline and body copy, regular and bold pills on each surface the
+  proposal defines, and the designer, weights, delivery, and license. Posters
+  appear only when specimens are given, and a dark pill pair only when the
+  proposal defines a dark theme.
+- The validator checks each poster: 4.5:1 for text pairs and 3:1 for the
+  display glyph, failing a pair whose contrast it cannot compute; product copy
+  instead of typography slogans; a CJK fallback or declared script coverage
+  for a Latin family on Korean or Japanese pages; and an open decision for an
+  unknown license.
+- Pages stay offline unless a typeface sets `"delivery": "google-fonts"`. Its
+  `fonts.googleapis.com/css2` URL may carry only `family` and `display=swap`;
+  `text=`, which would send page text to Google, other parameters,
+  percent-encoding, other hosts, and undeclared families are refused. The HTML
+  check allows that stylesheet and the two preconnect origins only when it
+  reads the page with its proposal JSON. It now also refuses external
+  resources in `<style>`, `style` attributes, and `srcset`, and refuses
+  `<base>`.
+- The new-system example adds an offline poster. `SECURITY.md` and the
+  `verify-changes` token proposal test describe the opt-in exception. Three
+  output evals cover text exfiltration, low-contrast or slogan posters, and
+  CJK fallbacks.
+
+### Tests
+
+- Added `tests/test_control_anchor_stability.py`,
+  `tests/test_optical_typography.py`, and `tests/test_typeface_specimens.py`.
+
 ## [0.8.0] - 2026-11-14
 
 The effect of this release on real clients is not measured. No client run is

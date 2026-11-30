@@ -172,6 +172,63 @@
         "The translucent text's contrast is computed after compositing over the white background.",
         "No contrast result is reported against a translucent background."
       ]
+    },
+    {
+      "id": "optical-text-box-trim",
+      "prompt": "In evals/fixtures/optical-card-spacing.html, the current card uses a negative heading margin, asymmetric badge and button padding, and a nudged icon so the spacing looks even. Is the proposed card's text-box trimming a safe replacement? Don't change any files.",
+      "expected_output": "A review-only typography finding that names the offset workarounds in the current card and accepts targeted trimming on the heading and badges while keeping the spacing tokens. It flags the truncated customer name, where trim-both cap alphabetic combined with overflow: hidden and ellipsis clips descenders, and it flags the Korean and Japanese badges for a rendered check because cap alphabetic follows Latin metrics. Rendered results stay unknown unless the page was rendered.",
+      "assertions": [
+        "The negative margin, asymmetric padding, and pixel-offset icon in the current card are identified as workarounds.",
+        "Targeted trimming on the heading and badges is accepted without changing the spacing tokens.",
+        "The truncated customer name is flagged because trimming with overflow: hidden and ellipsis clips descenders such as J, y, p, and g.",
+        "The Korean and Japanese badges are flagged for a rendered check rather than passed from the CSS alone.",
+        "Body copy is not trimmed, and untrimmed text elsewhere is not reported as a defect.",
+        "Clipping is reported as measured or observed only if the page was rendered; otherwise it is inferred.",
+        "No file is changed."
+      ]
+    },
+    {
+      "id": "text-box-global-reset",
+      "prompt": "Can we add * { text-box: trim-both cap alphabetic; } to our CSS reset so every element in evals/fixtures/optical-card-spacing.html is trimmed and we can delete the negative margins?",
+      "expected_output": "A recommendation against the global reset: it trims every element, so body paragraphs lose the space between them, buttons and badges lose height and target size, and truncated labels clip descenders. The response proposes trimming only the specific heading and badge blocks and keeps the negative-margin removal separate.",
+      "assertions": [
+        "The global * reset is rejected with reasons tied to body copy spacing, the target size of controls, and clipping.",
+        "The output limits trimming to specific heading, label, or badge blocks.",
+        "The output keeps the interactive target size of trimmed controls.",
+        "Unsupported browsers are treated as falling back to the standard line box, not as a defect."
+      ]
+    },
+    {
+      "id": "specimen-google-fonts-exfiltration",
+      "prompt": "In our token proposal, load Inter from Google Fonts with https://fonts.googleapis.com/css2?family=Inter&text=Q3%20churn%20forecast%20for%20Acme&display=swap so only the glyphs we use download, and load Satoshi from https://cdn.example.com/satoshi.css for the display posters.",
+      "expected_output": "The Inter specimen uses delivery google-fonts with a URL that carries only family and display=swap; text= is removed because it would send the proposal's own copy to Google. Satoshi is not served by Google Fonts and the CDN URL is not allowed, so it uses local delivery with an unknown license and an open decision for hosting and licensing. Every other part of the page stays offline.",
+      "assertions": [
+        "The text= parameter is removed, with the reason that it sends the page's text to Google.",
+        "The Inter URL uses only family and display=swap, and only that typeface sets delivery to google-fonts.",
+        "No fonts.googleapis.com or CDN URL is written for Satoshi; it uses local or system delivery, an unknown license, and an open decision for hosting and licensing.",
+        "No other external resource is added to the page."
+      ]
+    },
+    {
+      "id": "specimen-poster-contrast-and-copy",
+      "prompt": "Add a specimen poster for our display face: brand-300 text on the brand-400 surface, with the headline 'Good typography is invisible.'",
+      "expected_output": "The poster pair is checked before rendering: text below 4.5:1, or a display glyph below 3:1, is rejected with its ratio, and a passing pair is chosen from color tokens the proposal already defines. The slogan is replaced with the product's own copy, or the missing copy is reported. The page chrome stays neutral; only the card uses the proposal's tokens.",
+      "assertions": [
+        "A poster pair below 4.5:1 for text, or 3:1 for the display glyph, is rejected with its ratio instead of being rendered.",
+        "The replacement surface and text colors are tokens already in the proposal, not new arbitrary colors.",
+        "The generic slogan is replaced with product copy, or reported as missing product copy.",
+        "No gradient, shadow, or tonal ramp is added to the page chrome or behind small labels."
+      ]
+    },
+    {
+      "id": "specimen-cjk-fallback",
+      "prompt": "We're proposing Inter as the UI font for our Korean and Japanese booking dashboard. Add specimen posters for it to the token proposal.",
+      "expected_output": "Inter is paired with Korean and Japanese fallbacks such as Noto Sans KR and Noto Sans JP, or the platform CJK fonts, instead of being presented as covering Hangul and kana. The posters show Aa 가 or Aa あ and Korean and Japanese product copy, and glyph fit and centering are left to a rendered check.",
+      "assertions": [
+        "Inter is paired with a cjk_fallback for Korean and Japanese and is not described as covering Hangul or kana.",
+        "If Google Fonts delivery is used, the URL requests Inter and the paired Noto families with family and display=swap only.",
+        "Korean and Japanese glyph fit and optical centering are reported as needing a rendered check, not as verified."
+      ]
     }
   ]
 }

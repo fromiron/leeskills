@@ -9,6 +9,8 @@ the whole catalog and is not installed with any skill.
 | [catalog-routing.json](catalog-routing.json) | Full-catalog routing and boundary cases with acceptable primary skills, allowed secondary skills, and forbidden actions |
 | [run-record.schema.json](run-record.schema.json) | Shape of one recorded client attempt |
 | [fixtures/](fixtures/) | Small static inputs referenced by routing and output evals |
+| [fixtures/shifting-dialog.html](fixtures/shifting-dialog.html) | A centered filter dialog whose tabs move when the panel height changes, next to a static confirmation dialog that should be left alone |
+| [fixtures/optical-card-spacing.html](fixtures/optical-card-spacing.html) | A card spaced with negative margins and offsets next to a version that uses `text-box` trimming, including a truncated label with descenders and Korean and Japanese badges |
 | [fixtures/flow-app/](fixtures/flow-app/README.md) | A three-screen app in a before and an after variant, each with a flow map and runs recorded by a real browser |
 | [runs/](runs/README.md) | Recording procedure; no runs are recorded yet |
 

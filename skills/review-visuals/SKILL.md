@@ -5,7 +5,7 @@ license: MIT
 compatibility: Agent Skills-compatible clients. Core workflow is instruction-only; optional Python 3.9+ scripts use the standard library and no network.
 metadata:
   author: leeskills contributors
-  version: "0.8.0"
+  version: "0.9.0"
   languages: "en, ko, ja"
 ---
 
@@ -98,6 +98,8 @@ read only the sections in scope:
   and [container ownership](references/budget-rules.md#responsive-container-ownership);
 - typography:
   [type roles and typography context](references/budget-rules.md#type-roles-and-typography-context);
+  for optical spacing at card, control, and icon-label edges, also
+  [optical typography and text-box trimming](references/budget-rules.md#optical-typography-and-text-box-trimming);
 - nested rounded surfaces:
   [nested radius coherence](references/budget-rules.md#nested-radius-coherence);
 - CTA treatments or grouping:
@@ -121,7 +123,8 @@ read only the sections in scope:
    overflow or desktop-sized empty regions.
 6. Evaluate typography by semantic role and actual typeface, fallback, script,
    language, size, weight, letter spacing, line height, line length, and
-   rendered result.
+   rendered result. Where optical spacing at text edges is in scope, prefer
+   targeted `text-box` trimming over offset workarounds, within its guardrails.
 7. Classify each nested rounded pair as a shared contour, an independent
    component, or a pill or circle, then test the applicable relationship.
 8. Merge aliases, distinguish semantic variants from decorative variants, and
@@ -162,6 +165,10 @@ token definitions or a proposal page, or explicitly chooses that deliverable.
 Then read [references/token-proposal.md](references/token-proposal.md) for the
 normalize and new-system evidence gates, token decisions, the
 write → validate → render → inspect procedure, and the page requirements.
+The same reference covers optional typeface specimen posters, which draw each
+proposed typeface with the proposal's own color and radius tokens, and font
+delivery: the page stays offline unless a typeface opts into Google Fonts for
+a family Google Fonts actually serves.
 
 Before proposing token values, choose how to gather the direction. If the
 request does not say, ask the approach question from

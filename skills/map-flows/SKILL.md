@@ -5,7 +5,7 @@ license: MIT
 compatibility: Agent Skills-compatible clients. Core workflow is instruction-only; optional Python 3.9+ scripts use the standard library and no network. Recording a run uses whatever browser or test tool the client already provides.
 metadata:
   author: leeskills contributors
-  version: "0.8.0"
+  version: "0.9.0"
   languages: "en, ko, ja"
 ---
 

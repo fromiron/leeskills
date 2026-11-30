@@ -184,6 +184,7 @@
               "grouping-cues",
               "system-lifecycle",
               "journey-paths",
+              "control-anchor-stability",
               "custom"
             ]
           },
@@ -227,7 +228,32 @@
             "type": "string",
             "minLength": 1
           }
-        }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "test": {
+                  "const": "control-anchor-stability"
+                },
+                "status": {
+                  "const": "pass"
+                }
+              },
+              "required": [
+                "test",
+                "status"
+              ]
+            },
+            "then": {
+              "properties": {
+                "evidence_state": {
+                  "const": "measured"
+                }
+              }
+            }
+          }
+        ]
       },
       "minItems": 1
     },

@@ -38,8 +38,12 @@ TESTS = {
     "grouping-cues",
     "system-lifecycle",
     "journey-paths",
+    "control-anchor-stability",
     "custom",
 }
+# A pass for these tests is defined by a runtime measurement, so the report
+# must record measured evidence for it.
+MEASURED_PASS_TESTS = {"control-anchor-stability"}
 BASELINE_TESTS = {
     "deletion",
     "substitution",
@@ -225,6 +229,12 @@ def validate(data: dict[str, Any]) -> dict[str, Any]:
 
         if status == "pass" and evidence_state == "unknown":
             errors.append(f"{prefix}: a passing check cannot have unknown evidence")
+
+        if test in MEASURED_PASS_TESTS and status == "pass" and evidence_state != "measured":
+            errors.append(
+                f"{prefix}: a passing {test} check requires measured evidence; "
+                "read the control's coordinates at runtime or record the check as unknown"
+            )
 
         if status == "not-applicable":
             evidence_text = item.get("evidence", "")

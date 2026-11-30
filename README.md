@@ -8,7 +8,7 @@
 <h3>Review interface work for unsupported claims, generic copy,<br>and design that does not help the user's task.</h3>
 
 <a href="https://github.com/fromiron/leeskills/actions/workflows/validate.yml"><img alt="Validation status" src="https://github.com/fromiron/leeskills/actions/workflows/validate.yml/badge.svg"></a>
-<img alt="Version 0.8.0" src="https://img.shields.io/badge/version-0.8.0-007FA8?style=flat-square">
+<img alt="Version 0.9.0" src="https://img.shields.io/badge/version-0.9.0-007FA8?style=flat-square">
 <img alt="Open Agent Skills format" src="https://img.shields.io/badge/format-Agent_Skills-111111?style=flat-square">
 <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-F4E9D8?style=flat-square"></a>
 

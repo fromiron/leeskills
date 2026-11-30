@@ -82,6 +82,25 @@ Write content rules as constraints and examples. Do not silently solve overflow
 by reducing text below the accessibility baseline or removing necessary
 information.
 
+### Sibling control stability under changing label widths
+
+When controls sit side by side and one label changes length across states—
+`Copy` to `Copied`, a toggle's on and off text, a live count, or a longer
+translation—the controls next to it must not move sideways. Use the lightest
+fix that holds for every supported label:
+
+- an explicit `width` or `min-width` sized to the longest label in every
+  supported language, not to the English label;
+- `font-variant-numeric: tabular-nums` for counters and other changing
+  numbers;
+- aligning the row to the edge where the controls people operate repeatedly
+  sit, with the changing label at the free end, so only that end moves.
+
+Test the shortest and longest label in each state and language. A fixed width
+must not clip or truncate a longer translation; record the label it was sized
+for. Container-level size changes are covered by control anchor stability in
+`interaction-governance.md`.
+
 ## Responsive and input behavior
 
 Record what changes at each project-relevant condition:
@@ -114,6 +133,16 @@ For icons record:
 When an icon and text form one label or control, inspect their optical weight,
 baseline, spacing, and state treatment together. Do not force arithmetic equality
 when the glyph's visual mass requires optical correction.
+
+Trimming a label's line box with `text-box-trim` on a button, badge, chip, or
+segmented control reduces the control's intrinsic height. Keep the interactive
+target size with an explicit `min-height` and `min-width`, and center the label
+with flex alignment rather than relying on the line box. Trimming does not
+apply through a flex container, so set it on the label element inside the
+control, not on the control itself. Check wrapped labels
+too: trimming removes space only above the first line and below the last, so
+the label's line height must still keep wrapped lines readable. The optical
+rules themselves belong to `review-visuals`.
 
 Do not copy another system's color scale, icon grid, stroke, or dimensions as a
 universal rule. Use its documentation structure only when it helps the project

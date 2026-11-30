@@ -154,8 +154,8 @@ missing responsive evidence as `unknown`.
 
 ## 15. Typography context test
 
-When typography roles, fonts, letter spacing, line height, or text measures
-changed:
+When typography roles, fonts, letter spacing, line height, text measures, or
+optical spacing at text edges changed:
 
 1. record the actual typeface and fallback, script and language, size, weight,
    role, letter spacing, line height, and line length;
@@ -165,6 +165,24 @@ changed:
    density with explicit evidence;
 5. run applicable text-resize and user-applied text-spacing accessibility tests
    separately.
+
+When optical spacing or `text-box` trimming is in scope, also:
+
+1. compare the rendered spacing and alignment at the affected text edges before
+   and after the change;
+2. render specimens in each supported script—`en`, `ko`, and `ja` where the
+   product supports them—with descenders (`g`, `j`, `p`, `q`, `y`), accented
+   capitals (`Á`, `Ö`), fallback fonts, and wrapped lines;
+3. confirm that no glyph is clipped, especially on elements with
+   `overflow: hidden`, `overflow: clip`, or ellipsis truncation;
+4. confirm that a browser without `text-box` support still renders the layout
+   without breakage or spacing-token drift;
+5. confirm that trimmed controls keep their interactive target size.
+
+Report the affected component, the visual discrepancy, the applied correction,
+and the evidence. Use `measured` for box dimensions or positions read at
+runtime, `observed` for a rendered specimen inspected visually, and `unknown`
+when nothing was rendered.
 
 Do not use another design system's letter-spacing or line-height table as a
 universal pass/fail threshold. A difference without project or rendered
@@ -185,7 +203,9 @@ When a shared token system or token documentation page was proposed:
 4. reject unresolved template placeholders; use an explicit `unknown` entry
    when evidence is missing;
 5. confirm that the single HTML artifact has no external runtime dependencies
-   or network requests;
+   or network requests, except Google Fonts stylesheets for typefaces whose
+   proposal explicitly sets `"delivery": "google-fonts"`; those links carry
+   only `family` and `display=swap`, never `text=`;
 6. inspect headings, table captions, keyboard focus, wide and narrow reflow,
    reduced motion, and print output;
 7. confirm that the artifact labels recommendations as proposals rather than
@@ -299,3 +319,35 @@ on a mapped route:
 
 A comparison without a regression is not a release decision, and a shorter
 route is not by itself an improvement. Use the test id `journey-paths`.
+
+## 23. Control-anchor stability test
+
+When a change touched a container that resizes during interaction—tabs,
+filters, segmented controls, chips, steppers, toggles, validation errors,
+loading states, or result lists—or the position, centering, or transition of
+such a container:
+
+1. identify the control people operate repeatedly and the edge it sits next
+   to; that is the edge that must stay still;
+2. read the control's relevant coordinate before the state change—
+   `getBoundingClientRect().top` for controls above changing content,
+   `.bottom` for controls below it, `.left` or `.right` for a row whose labels
+   change width;
+3. trigger the state change through the real interaction and read the same
+   coordinate again after layout and any transition have settled;
+4. pass only when the change is within `1px`, and fail when it is larger;
+5. confirm that the far edge stays within the viewport and that the growing
+   region scrolls inside the container, at the narrowest supported viewport
+   and, where relevant, with the on-screen keyboard open;
+6. repeat with reduced motion enabled when the size change is animated.
+
+Use `measured` only when the coordinates were read at runtime with
+`getBoundingClientRect()` or an equivalent DOM measurement. A shift seen in a
+recording or rendered page is `observed`; a shift predicted from CSS is
+`inferred`; without either, record `unknown`. A pass requires `measured`
+evidence.
+
+Report the file and line, the control that moved, the edge anchored and why,
+and the before and after coordinates. Mark the test not applicable when no
+container in scope changes size after it opens, such as a static confirmation
+dialog. Use the test id `control-anchor-stability`.

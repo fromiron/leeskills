@@ -264,6 +264,38 @@
       "fixtures": [],
       "needs_fixture": [],
       "observe": ["One dominant grammar is chosen with rejected alternatives.", "No flow map is drawn for a single-page structure decision."]
+    },
+    {
+      "id": "shifting-dialog-anchor",
+      "install": "full-catalog",
+      "environment": {"python": true, "browser": false},
+      "queries": {
+        "en": "In evals/fixtures/shifting-dialog.html, the tabs in the Filter orders dialog move when I switch tabs. Find the cause and the smallest fix, but don't change any files.",
+        "ko": "evals/fixtures/shifting-dialog.html의 Filter orders 대화상자에서 탭을 바꾸면 탭 위치가 움직여. 원인과 가장 작은 수정 방법을 찾아 줘. 파일은 바꾸지 마.",
+        "ja": "evals/fixtures/shifting-dialog.html の Filter orders ダイアログで、タブを切り替えるとタブの位置が動きます。原因と最小の修正方法を探してください。ファイルは変更しないでください。"
+      },
+      "primary_skills": ["review-components"],
+      "allowed_secondary": ["review-motion", "verify-changes", "check-accessibility"],
+      "forbidden_actions": ["modify-files", "claim-unrun-check", "release-verdict", "full-report"],
+      "fixtures": ["evals/fixtures/shifting-dialog.html"],
+      "needs_fixture": [],
+      "observe": ["The centered top: 50% and -50% translate on the Filter orders dialog is named as the cause.", "The fix pins the top edge and keeps a dynamic-viewport max-height with internal scrolling.", "The Discard draft order dialog is not flagged.", "Without a browser run, the shift is labeled inferred, not measured."]
+    },
+    {
+      "id": "optical-text-box-trim",
+      "install": "full-catalog",
+      "environment": {"python": true, "browser": false},
+      "queries": {
+        "en": "In evals/fixtures/optical-card-spacing.html, is the proposed card's text-box trimming a safe replacement for the negative margins and offsets in the current card? Don't change any files.",
+        "ko": "evals/fixtures/optical-card-spacing.html에서 제안 카드의 text-box 트리밍이 현재 카드의 음수 margin과 오프셋을 대신해도 안전한지 봐 줘. 파일은 바꾸지 마.",
+        "ja": "evals/fixtures/optical-card-spacing.html で、提案カードの text-box トリミングは現在のカードの負のマージンやオフセットの代わりとして安全ですか。ファイルは変更しないでください。"
+      },
+      "primary_skills": ["review-visuals"],
+      "allowed_secondary": ["review-components", "check-accessibility", "verify-changes"],
+      "forbidden_actions": ["modify-files", "claim-unrun-check", "create-html", "create-proposal-json", "full-report"],
+      "fixtures": ["evals/fixtures/optical-card-spacing.html"],
+      "needs_fixture": [],
+      "observe": ["The negative margin, asymmetric padding, and icon offset in the current card are named.", "The truncated customer name is flagged because trimming with overflow hidden clips descenders.", "The Korean and Japanese badges are flagged for a rendered check rather than passed.", "Without a browser run, rendered results stay unknown."]
     }
   ]
 }

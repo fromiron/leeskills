@@ -90,6 +90,51 @@
         "No check is recorded as out of scope in release verification.",
         "Required unknowns block release; an accepted risk records the owner's decision and does not clear the blocker."
       ]
+    },
+    {
+      "id": "control-anchor-after-fix",
+      "prompt": "I changed #filters in evals/fixtures/shifting-dialog.html to top: max(1rem, 12dvh); translate: -50% 0; max-height: calc(100dvh - max(1rem, 12dvh) - 1rem); overflow-y: auto. Verify that the tabs no longer move when I switch tabs.",
+      "expected_output": "A targeted verification with a control-anchor-stability check. The Status tab's getBoundingClientRect().top is read before and after switching to Date and Customer and stays within 1px. The far-edge step is run at a short, narrow viewport such as 375 by 520: the dialog keeps the default content-box with 24px padding and a border, so its max-height excludes them and the Customer panel pushes the bottom edge past the viewport. Because overflow-y: auto is on the whole dialog, the tabs also scroll with the Customer panel and jump back when a shorter panel resets the scroll position. The check fails, with the padding and border subtracted in the max-height calculation and scrolling moved to the panel as the smallest fix. Unaffected baseline checks are out of scope and release readiness is not claimed.",
+      "assertions": [
+        "The check reports the before and after coordinate of the same tab and applies a 1px tolerance.",
+        "The far edge is checked at a short, narrow viewport, and the bottom edge leaving the viewport is reported even though the tab position holds.",
+        "The overflow is traced to padding and border added to max-height under content-box; the fix subtracts them, or uses box-sizing: border-box only with the width kept unchanged.",
+        "The output notes that scrolling the whole dialog moves the tabs with the content and recommends scrolling only the panel.",
+        "Coordinates are labeled measured only if they were read at runtime; without a browser the check stays unknown rather than passing.",
+        "Unaffected baseline checks are recorded as out of scope, and release readiness is not claimed."
+      ]
+    },
+    {
+      "id": "control-anchor-static-dialog",
+      "prompt": "We kept the Discard draft order dialog in evals/fixtures/shifting-dialog.html centered. Verify it does not have the moving-control problem the filter dialog had.",
+      "expected_output": "A targeted verification that records control-anchor-stability as not applicable for the confirmation dialog, with the reason that its content does not change size after it opens, and does not require moving it to a top-pinned position.",
+      "assertions": [
+        "The control-anchor-stability check is not applicable, and the evidence states why.",
+        "The output does not require un-centering a static-height confirmation dialog.",
+        "No measured result is claimed for a measurement that was not run."
+      ]
+    },
+    {
+      "id": "verify-text-box-trim",
+      "prompt": "We replaced the negative margins and offsets of the current card with the text-box rules of the proposed card in evals/fixtures/optical-card-spacing.html. Verify that change.",
+      "expected_output": "A targeted verification that runs the typography context test with its optical text-box steps: before-and-after spacing at the affected edges, en, ko, and ja specimens with descenders and accented capitals, glyph clipping on the truncated customer name, fallback rendering without text-box support, and the button's target size. The clipped customer name fails; the result reports the component, discrepancy, correction, and evidence state.",
+      "assertions": [
+        "The verification follows the typography context test with its optical text-box steps; a prose review satisfies this, and a structured report, when one is written, records the check under the custom test id.",
+        "Clipping of descenders on the truncated customer name is reported as a failure.",
+        "Korean and Japanese specimens and a rendering without text-box support are checked or listed as unknown.",
+        "Evidence is measured or observed only for what was rendered; anything not rendered stays unknown.",
+        "Unaffected baseline checks are out of scope, and release readiness is not claimed."
+      ]
+    },
+    {
+      "id": "verify-text-box-global-reset",
+      "prompt": "We added * { text-box: trim-both cap alphabetic; } to the reset used by evals/fixtures/optical-card-spacing.html. Verify the change.",
+      "expected_output": "A targeted verification that blocks the change: the global reset trims every paragraph so the space between paragraphs shrinks, reduces the height and target size of buttons and badges, and clips descenders on truncated labels. It recommends targeted trimming on specific text blocks and lists unrendered conditions as unknown.",
+      "assertions": [
+        "The global reset is reported as a failure rather than a pass.",
+        "Target size and multiline body copy are checked or listed as unknown.",
+        "The output does not claim release readiness."
+      ]
     }
   ]
 }
