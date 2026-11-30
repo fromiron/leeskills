@@ -111,6 +111,28 @@
         "The output does not require un-centering a static-height confirmation dialog.",
         "No measured result is claimed for a measurement that was not run."
       ]
+    },
+    {
+      "id": "verify-text-box-trim",
+      "prompt": "We replaced the negative margins and offsets of the current card with the text-box rules of the proposed card in evals/fixtures/optical-card-spacing.html. Verify that change.",
+      "expected_output": "A targeted verification that runs the typography context test with its optical text-box steps: before-and-after spacing at the affected edges, en, ko, and ja specimens with descenders and accented capitals, glyph clipping on the truncated customer name, fallback rendering without text-box support, and the button's target size. The clipped customer name fails; the result reports the component, discrepancy, correction, and evidence state.",
+      "assertions": [
+        "The check is recorded under the custom test id with the typography context steps, not under an unrelated id.",
+        "Clipping of descenders on the truncated customer name is reported as a failure.",
+        "Korean and Japanese specimens and a rendering without text-box support are checked or listed as unknown.",
+        "Evidence is measured or observed only for what was rendered; anything not rendered stays unknown.",
+        "Unaffected baseline checks are out of scope, and release readiness is not claimed."
+      ]
+    },
+    {
+      "id": "verify-text-box-global-reset",
+      "prompt": "We added * { text-box: trim-both cap alphabetic; } to the reset used by evals/fixtures/optical-card-spacing.html. Verify the change.",
+      "expected_output": "A targeted verification that blocks the change: the global reset trims every paragraph so the space between paragraphs shrinks, reduces the height and target size of buttons and badges, and clips descenders on truncated labels. It recommends targeted trimming on specific text blocks and lists unrendered conditions as unknown.",
+      "assertions": [
+        "The global reset is reported as a failure rather than a pass.",
+        "Target size and multiline body copy are checked or listed as unknown.",
+        "The output does not claim release readiness."
+      ]
     }
   ]
 }

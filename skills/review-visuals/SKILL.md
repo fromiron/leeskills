@@ -98,6 +98,8 @@ read only the sections in scope:
   and [container ownership](references/budget-rules.md#responsive-container-ownership);
 - typography:
   [type roles and typography context](references/budget-rules.md#type-roles-and-typography-context);
+  for optical spacing at card, control, and icon-label edges, also
+  [optical typography and text-box trimming](references/budget-rules.md#optical-typography-and-text-box-trimming);
 - nested rounded surfaces:
   [nested radius coherence](references/budget-rules.md#nested-radius-coherence);
 - CTA treatments or grouping:
@@ -121,7 +123,8 @@ read only the sections in scope:
    overflow or desktop-sized empty regions.
 6. Evaluate typography by semantic role and actual typeface, fallback, script,
    language, size, weight, letter spacing, line height, line length, and
-   rendered result.
+   rendered result. Where optical spacing at text edges is in scope, prefer
+   targeted `text-box` trimming over offset workarounds, within its guardrails.
 7. Classify each nested rounded pair as a shared contour, an independent
    component, or a pill or circle, then test the applicable relationship.
 8. Merge aliases, distinguish semantic variants from decorative variants, and

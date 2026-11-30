@@ -7,6 +7,7 @@
 - [Spacing roles and responsive relationships](#spacing-roles-and-responsive-relationships)
 - [Responsive container ownership](#responsive-container-ownership)
 - [Type roles and typography context](#type-roles-and-typography-context)
+  - [Optical typography and text-box trimming](#optical-typography-and-text-box-trimming)
 - [Color](#color)
 - [Iconography and icon–text pairing](#iconography-and-icon–text-pairing)
 - [Surfaces, radii, and shadows](#surfaces-radii-and-shadows)
@@ -106,6 +107,62 @@ table. Test user-applied text spacing for loss of content or functionality as a
 separate accessibility requirement; those tolerance checks do not prescribe
 ideal default typography.
 
+### Optical typography and text-box trimming
+
+A line box adds half-leading above and below the text, and the font's ascent
+and descent add space beyond the cap height and the baseline. At a card edge,
+around a heading, inside a button or badge, or beside an icon, that space can
+make values that are equal in CSS look unequal. Judge spacing and alignment by
+the design intent and the rendered result, not by line-box dimensions alone.
+
+Inspect:
+
+- the space above a card's first line and below its last line against the
+  card's declared padding;
+- the vertical centering of labels in buttons, badges, chips, and segmented
+  controls;
+- an icon's alignment with the cap height or x-height of its label.
+
+Where the extra space is the problem, prefer native trimming—for example
+`text-box: trim-both cap alphabetic;`, or the longhands `text-box-trim` and
+`text-box-edge`—over negative margins, magic-number offsets, or asymmetric
+padding. Keep the project's spacing tokens; trimming changes where the token is
+measured from, not the token.
+
+Apply these guardrails:
+
+1. **Target the text block itself.** `text-box-trim` applies to block
+   containers and inline boxes, is not inherited, and does not apply to or
+   propagate through flex, grid, or table formatting contexts; setting it on a
+   flex or grid wrapper does not trim the text of its items. Set it on the
+   specific heading, label, badge, or boundary text block. Never set it in a
+   global reset such as `*` or `body`, and do not set it on long-form body
+   copy, where line height sets the reading rhythm between lines. Untrimmed
+   text is not a defect by itself.
+2. **Leave clearance where content is clipped.** Trimming moves the box edges
+   inside the glyphs, and ink beyond them overflows like any other content.
+   Descenders (`g`, `j`, `p`, `q`, `y`) fall below the alphabetic baseline and
+   accented capitals (`Á`, `Ö`) rise above the cap height. On a tightly trimmed
+   element, `overflow: hidden`, `overflow: clip`, or single-line ellipsis
+   truncation cuts them off. Do not combine them without clearance, and test
+   with those characters.
+3. **Fit the edges to the script and font.** `cap alphabetic` follows Latin
+   metrics. Hangul, kana, and kanji glyphs often extend above the cap height
+   and below the alphabetic baseline, so in Korean, Japanese, or mixed-script
+   labels the same edges can leave glyphs outside the trimmed box or visually
+   off-center. Compare rendered specimens in each supported language and
+   fallback font, and consider `text` edges. The draft also defines
+   `ideographic` and `ideographic-ink` edges; do not rely on them without
+   rendered evidence in the supported browsers.
+4. **Treat trimming as progressive enhancement.** A browser without support
+   renders the standard line box. The layout, spacing tokens, and target sizes
+   must still work there. When a value must differ between the two renderings,
+   scope it with `@supports (text-box: trim-both cap alphabetic)` rather than
+   compensating in the base styles.
+
+Trimming a control's label reduces the control's intrinsic height; keep its
+target size through the component contract, which `review-components` owns.
+
 ## Color
 
 An accent color is a non-neutral color used for emphasis or identity. Status,
@@ -135,6 +192,11 @@ the numbers in isolation:
 Do not require arithmetic equality between font size and icon bounds. Use the
 actual typeface, weight, icon family, optical size, script, language, and
 rendered result.
+
+When the label's line box, not the icon, makes the pair look misaligned, trim
+the label as described in
+[Optical typography and text-box trimming](#optical-typography-and-text-box-trimming)
+instead of nudging the icon by a fixed pixel offset.
 
 ## Surfaces, radii, and shadows
 

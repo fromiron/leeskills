@@ -154,8 +154,8 @@ missing responsive evidence as `unknown`.
 
 ## 15. Typography context test
 
-When typography roles, fonts, letter spacing, line height, or text measures
-changed:
+When typography roles, fonts, letter spacing, line height, text measures, or
+optical spacing at text edges changed:
 
 1. record the actual typeface and fallback, script and language, size, weight,
    role, letter spacing, line height, and line length;
@@ -165,6 +165,24 @@ changed:
    density with explicit evidence;
 5. run applicable text-resize and user-applied text-spacing accessibility tests
    separately.
+
+When optical spacing or `text-box` trimming is in scope, also:
+
+1. compare the rendered spacing and alignment at the affected text edges before
+   and after the change;
+2. render specimens in each supported script—`en`, `ko`, and `ja` where the
+   product supports them—with descenders (`g`, `j`, `p`, `q`, `y`), accented
+   capitals (`Á`, `Ö`), fallback fonts, and wrapped lines;
+3. confirm that no glyph is clipped, especially on elements with
+   `overflow: hidden`, `overflow: clip`, or ellipsis truncation;
+4. confirm that a browser without `text-box` support still renders the layout
+   without breakage or spacing-token drift;
+5. confirm that trimmed controls keep their interactive target size.
+
+Report the affected component, the visual discrepancy, the applied correction,
+and the evidence. Use `measured` for box dimensions or positions read at
+runtime, `observed` for a rendered specimen inspected visually, and `unknown`
+when nothing was rendered.
 
 Do not use another design system's letter-spacing or line-height table as a
 universal pass/fail threshold. A difference without project or rendered

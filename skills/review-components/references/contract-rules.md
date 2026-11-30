@@ -134,6 +134,16 @@ When an icon and text form one label or control, inspect their optical weight,
 baseline, spacing, and state treatment together. Do not force arithmetic equality
 when the glyph's visual mass requires optical correction.
 
+Trimming a label's line box with `text-box-trim` on a button, badge, chip, or
+segmented control reduces the control's intrinsic height. Keep the interactive
+target size with an explicit `min-height` and `min-width`, and center the label
+with flex alignment rather than relying on the line box. Trimming does not
+apply through a flex container, so set it on the label element inside the
+control, not on the control itself. Check wrapped labels
+too: trimming removes space only above the first line and below the last, so
+the label's line height must still keep wrapped lines readable. The optical
+rules themselves belong to `review-visuals`.
+
 Do not copy another system's color scale, icon grid, stroke, or dimensions as a
 universal rule. Use its documentation structure only when it helps the project
 state its own contract.

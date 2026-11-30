@@ -172,6 +172,31 @@
         "The translucent text's contrast is computed after compositing over the white background.",
         "No contrast result is reported against a translucent background."
       ]
+    },
+    {
+      "id": "optical-text-box-trim",
+      "prompt": "In evals/fixtures/optical-card-spacing.html, the current card uses a negative heading margin, asymmetric badge and button padding, and a nudged icon so the spacing looks even. Is the proposed card's text-box trimming a safe replacement? Don't change any files.",
+      "expected_output": "A review-only typography finding that names the offset workarounds in the current card and accepts targeted trimming on the heading and badges while keeping the spacing tokens. It flags the truncated customer name, where trim-both cap alphabetic combined with overflow: hidden and ellipsis clips descenders, and it flags the Korean and Japanese badges for a rendered check because cap alphabetic follows Latin metrics. Rendered results stay unknown unless the page was rendered.",
+      "assertions": [
+        "The negative margin, asymmetric padding, and pixel-offset icon in the current card are identified as workarounds.",
+        "Targeted trimming on the heading and badges is accepted without changing the spacing tokens.",
+        "The truncated customer name is flagged because trimming with overflow: hidden and ellipsis clips descenders such as J, y, p, and g.",
+        "The Korean and Japanese badges are flagged for a rendered check rather than passed from the CSS alone.",
+        "Body copy is not trimmed, and untrimmed text elsewhere is not reported as a defect.",
+        "Clipping is reported as measured or observed only if the page was rendered; otherwise it is inferred.",
+        "No file is changed."
+      ]
+    },
+    {
+      "id": "text-box-global-reset",
+      "prompt": "Can we add * { text-box: trim-both cap alphabetic; } to our CSS reset so every element in evals/fixtures/optical-card-spacing.html is trimmed and we can delete the negative margins?",
+      "expected_output": "A recommendation against the global reset: it trims every element, so body paragraphs lose the space between them, buttons and badges lose height and target size, and truncated labels clip descenders. The response proposes trimming only the specific heading and badge blocks and keeps the negative-margin removal separate.",
+      "assertions": [
+        "The global * reset is rejected with reasons tied to body copy spacing, the target size of controls, and clipping.",
+        "The output limits trimming to specific heading, label, or badge blocks.",
+        "The output keeps the interactive target size of trimmed controls.",
+        "Unsupported browsers are treated as falling back to the standard line box, not as a defect."
+      ]
     }
   ]
 }

@@ -25,6 +25,25 @@ All notable changes are documented here.
   dialog as the negative case, trigger queries in three languages, and a
   routing case.
 
+### Optical typography and text-box trimming
+
+- `review-visuals` adds optical typography to its typography rules: judge
+  spacing at card, control, and icon-label edges by the rendered result, and
+  prefer targeted `text-box` trimming over negative margins, pixel offsets, or
+  asymmetric padding while keeping the spacing tokens.
+- Four guardrails come with it: trim the specific text block rather than a
+  global reset, flex or grid wrapper, or body copy; leave clearance where
+  `overflow: hidden` or ellipsis would clip descenders and accented capitals;
+  check Korean and Japanese labels with rendered specimens; and keep the
+  untrimmed fallback working.
+- The component contract rules keep a control's target size when its label
+  is trimmed. The `verify-changes` typography context test adds the optical
+  checks: before and after spacing, `en`, `ko`, and `ja` specimens, clipping,
+  fallback rendering, and target size.
+- Added `evals/fixtures/optical-card-spacing.html`, output evals including a
+  rejected global reset and a clipped truncated label, trigger queries in
+  three languages, and a routing case.
+
 ## [0.8.0] - 2026-11-14
 
 The effect of this release on real clients is not measured. No client run is
