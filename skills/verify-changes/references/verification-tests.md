@@ -5,7 +5,14 @@ untested conditions as `unknown`.
 
 Read only the tests that apply to the declared scope. In targeted
 verification, run the tests the change affects and record the others as
-`out-of-scope`; in release verification, classify every baseline test.
+`out-of-scope`; in release verification, classify every baseline test and
+execute at least one baseline check to a pass or a fail on observed or
+measured evidence.
+
+Tests 5, 7, 8, 9, 11, and 22 check behavior that has to be run. A pass on any
+of them needs `observed` or `measured` evidence; a prediction from source or
+CSS is `inferred` and leaves the test `unknown`. Test 23 needs `measured`
+evidence for a pass.
 
 ## 1. Deletion test
 
@@ -172,12 +179,19 @@ When optical spacing or `text-box` trimming is in scope, also:
    and after the change;
 2. render specimens in each supported script—`en`, `ko`, and `ja` where the
    product supports them—with descenders (`g`, `j`, `p`, `q`, `y`), accented
-   capitals (`Á`, `Ö`), fallback fonts, and wrapped lines;
+   capitals (`Á`, `Ö`), Hangul syllables with final consonants (`값`, `읽`,
+   `뷁`), kana including small kana and the long-vowel mark (`ゃ`, `っ`, `ー`),
+   ideographs (`永`, `鬱`), fallback fonts, and wrapped lines;
 3. confirm that no glyph is clipped, especially on elements with
    `overflow: hidden`, `overflow: clip`, or ellipsis truncation;
 4. confirm that a browser without `text-box` support still renders the layout
    without breakage or spacing-token drift;
 5. confirm that trimmed controls keep their interactive target size.
+
+The ideographic em box extends above cap height and below the alphabetic
+baseline, so a `cap alphabetic` trim can leave Hangul, kana, and ideograph ink
+above or below the trimmed box. Render the `ko` and `ja` specimens even when
+the Latin specimens pass.
 
 Report the affected component, the visual discrepancy, the applied correction,
 and the evidence. Use `measured` for box dimensions or positions read at
@@ -216,6 +230,11 @@ When a shared token system or token documentation page was proposed:
 
 Do not approve the artifact merely because its token tables are complete.
 Rendered specimens and project-owner adoption remain separate requirements.
+
+Step 5 assumes the single-page proposal that `review-visuals` produces. When
+`review-visuals` is not installed, run the steps that apply to the proposal as
+supplied, state step 5 as a follow-up, and do not invent delivery criteria for
+another format.
 
 ## 17. Affordance-mapping test
 
@@ -311,11 +330,20 @@ on a mapped route:
 3. compare the earlier and later map and runs with `map-flows`;
 4. fail the check when the comparison reports a regression on a required
    journey: an expected end that became unreachable, a new dead end, a failure
-   that lost its recovery, or a step a run no longer reaches;
+   that lost its recovery, or a step a run no longer reaches. A regression
+   still fails the check when it names runs in
+   `contradicted_by_uncomparable`, because those runs have no counterpart
+   under the paired conditions;
 5. record changes in route or effort as changes for an owner to judge, not as
    a pass or a failure;
 6. mark the check `unknown` when no run could be recorded at the changed
-   revision.
+   revision, or when no required run pairs with an earlier run under the same
+   journey, scenario, input method, viewport, and locale. `compare_flows.py`
+   lists runs without a counterpart under `uncomparable`; a required run
+   listed there is not paired. `runs.paired` counts the sets of conditions
+   paired across the whole map, and with `runs.paired` at 0 a
+   `no-regression` result compares no recorded run. A `no-regression` result
+   over unmatched runs is not a pass.
 
 A comparison without a regression is not a release decision, and a shorter
 route is not by itself an improvement. Use the test id `journey-paths`.
@@ -339,7 +367,12 @@ such a container:
 5. confirm that the far edge stays within the viewport and that the growing
    region scrolls inside the container, at the narrowest supported viewport
    and, where relevant, with the on-screen keyboard open;
-6. repeat with reduced motion enabled when the size change is animated.
+6. when the size change is animated, read the coordinate on each animation
+   frame during the transition as well, for example with
+   `requestAnimationFrame` (`getBoundingClientRect()` includes transforms),
+   with normal and reduced-motion preferences, and pass only if no reading
+   moves more than `1px`. A before-and-after reading of settled positions
+   misses a centered scale that moves the controls during the animation.
 
 Use `measured` only when the coordinates were read at runtime with
 `getBoundingClientRect()` or an equivalent DOM measurement. A shift seen in a

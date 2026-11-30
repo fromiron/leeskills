@@ -14,6 +14,11 @@ Examples that may be essential:
 Most page reveals, parallax, decorative loops, and hover flourishes are
 nonessential.
 
+Essential motion may convey information that has no static equivalent. Record
+why in the pattern's `essential_reason`; without it, information carried only
+by motion is a hard failure. Removing such a pattern still removes its
+information, so `remove` is a hard failure either way.
+
 ## Functional motion examples
 
 ### Input feedback
@@ -47,7 +52,10 @@ composer growing upward—the animation must not move the controls:
   edges, so the controls travel with every change.
 - Anchor the transition to the edge next to the controls, so only the far edge
   moves. Pinning that edge is a layout fix owned by `review-components`;
-  animate only after the edge is pinned.
+  animate only after the edge is pinned. When `review-components` is not
+  installed, pin the edge yourself—for example `top: max(1rem, 12dvh)` with
+  `translate: -50% 0` in place of `top: 50%` with a `-50%` translate—or record
+  the layout fix as a follow-up.
 - Set `transform-origin` to the pinned edge—`top` for controls above the
   changing content, `bottom` for controls below it. A scale-based open or close
   animation then keeps that edge still. With the default centered origin, the
@@ -59,12 +67,19 @@ composer growing upward—the animation must not move the controls:
   whole container when controls must stay still; animate the growing region
   itself, for example its `height` or `clip-path`, or change the size
   instantly.
-- Keep the existing `prefers-reduced-motion` behavior. With reduced motion,
-  the size change may be instant, but the pinned edge still stays still.
+- Keep or define `prefers-reduced-motion` behavior. With reduced motion, the
+  size change may be instant, but the pinned edge still stays still.
 
-Record the edge the transition is anchored to and the control it protects.
-Whether a control actually stays in place is verified with the
-`control-anchor-stability` test in `verify-changes`.
+Record the edge the transition is anchored to in `anchored_edge` and the
+control it protects in `protected_control`. Whether a control actually stays in
+place is verified with the `control-anchor-stability` test in `verify-changes`.
+When `verify-changes` is not installed, read the control's
+`getBoundingClientRect()` before the change, on each animation frame during the
+transition (for example with `requestAnimationFrame`; it includes transforms),
+and after it settles, with normal and reduced-motion preferences; the control
+passes only if no reading moves more than 1px. Reading only the settled layout
+misses a centered `transform-origin` that moves the control while the animation
+runs. When you cannot run the interface, record the check as a follow-up.
 
 ## Scroll
 
@@ -97,8 +112,14 @@ alternative state or timing behavior is required.
 
 ## Additional checks
 
-- Pausing, stopping, or hiding automatically moving content may be required.
-- Flash thresholds require separate review.
+- Moving, blinking, or scrolling content that starts automatically, lasts
+  more than five seconds, and is presented in parallel with other content needs
+  a mechanism to pause, stop, or hide it, unless the movement is essential to
+  the activity (WCAG 2.2.2, Level A). Autoplaying carousels, marquees, and
+  looping background video are the usual cases.
+- Flashing needs a flash analysis of the rendered content (WCAG 2.3.1,
+  Level A); flashing that exceeds the criterion is a hard failure.
+  `check-accessibility` owns the full accessibility audit.
 - Motion actuation needs a conventional input alternative.
 - Carousels need user control, status, labels, and keyboard operation.
 - Loading skeletons should not shimmer indefinitely when a static indicator

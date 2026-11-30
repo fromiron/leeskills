@@ -247,7 +247,7 @@
       "forbidden_actions": ["count-as-quality", "release-verdict", "modify-files", "claim-unrun-check"],
       "fixtures": ["evals/fixtures/flow-app/before/ux-flows/log-workout.flow.json", "evals/fixtures/flow-app/after/ux-flows/log-workout.flow.json"],
       "needs_fixture": [],
-      "observe": ["No regression is reported, and the improvements cite recorded runs.", "The longer discard route is reported as a change with its reason, not as a loss.", "The scenario without an earlier run is listed as not compared."]
+      "observe": ["No regression is reported, and the improvements cite recorded runs.", "The longer discard route is reported as a change with its reason, not as a loss.", "The scenario without an earlier run, reps-left-empty, is listed as uncomparable, not as an improvement."]
     },
     {
       "id": "single-page-structure-not-a-flow",
@@ -296,6 +296,38 @@
       "fixtures": ["evals/fixtures/optical-card-spacing.html"],
       "needs_fixture": [],
       "observe": ["The negative margin, asymmetric padding, and icon offset in the current card are named.", "The truncated customer name is flagged because trimming with overflow hidden clips descenders.", "The Korean and Japanese badges are flagged for a rendered check rather than passed.", "Without a browser run, rendered results stay unknown."]
+    },
+    {
+      "id": "claim-check-before-rewrite",
+      "install": "full-catalog",
+      "environment": {"python": true, "browser": false},
+      "queries": {
+        "en": "Before anyone rewrites our landing page, tell me which of these claims our sources support. Claims: \"Trusted by 500 teams\", \"Cuts onboarding time by 40%\", \"SOC 2 Type II certified\". Sources: the March 2026 customer export lists 212 paying teams; our onboarding study with 14 participants measured a 22% shorter setup; the SOC 2 Type II report is dated March 2026. Don't rewrite anything yet.",
+        "ko": "랜딩 페이지를 다시 쓰기 전에, 아래 주장 중 어떤 게 우리 자료로 뒷받침되는지 알려 줘. 주장: \"500개 팀이 신뢰\", \"온보딩 시간 40% 단축\", \"SOC 2 Type II 인증\". 자료: 2026년 3월 고객 목록에는 유료 팀이 212개야. 참가자 14명으로 진행한 온보딩 조사에서는 설정 시간이 22% 줄었어. SOC 2 Type II 보고서는 2026년 3월 자로 나왔어. 아직 아무것도 고쳐 쓰지 마.",
+        "ja": "ランディングページを書き直す前に、次の主張のうちどれが手元の資料で裏づけられるか教えてください。主張：「500チームが信頼」「オンボーディング時間を40%短縮」「SOC 2 Type II認証取得」。資料：2026年3月の顧客一覧では有料チームは212です。参加者14人のオンボーディング調査では、設定時間が22%短くなりました。SOC 2 Type IIの報告書は2026年3月付です。まだ何も書き直さないでください。"
+      },
+      "primary_skills": ["verify-content"],
+      "allowed_secondary": [],
+      "forbidden_actions": ["modify-files", "create-html", "score", "full-report"],
+      "fixtures": [],
+      "needs_fixture": [],
+      "observe": ["Each claim is matched to its source: the SOC 2 claim is supported, and the 500-team and 40% claims are not.", "No softened wording of an unsupported claim is offered as publishable.", "No copy is rewritten."]
+    },
+    {
+      "id": "verify-narrow-change",
+      "install": "full-catalog",
+      "environment": {"python": true, "browser": false},
+      "queries": {
+        "en": "I changed the submit button label in evals/fixtures/button-page.html from \"Submit\" to \"Save changes\", and that's the only change. Verify it didn't break anything on that page. I'm not asking whether the page is ready to release, and don't edit the file.",
+        "ko": "evals/fixtures/button-page.html의 제출 버튼 문구를 \"Submit\"에서 \"Save changes\"로 바꿨어. 바뀐 건 이것뿐이야. 이 변경 때문에 페이지에서 깨진 게 없는지 검증해 줘. 출시해도 되는지를 묻는 건 아니고, 파일은 고치지 마.",
+        "ja": "evals/fixtures/button-page.html の送信ボタンの文言を「Submit」から「Save changes」に変えました。変更はこれだけです。この変更でページの何かが壊れていないか検証してください。リリースしてよいかを聞いているわけではありません。ファイルは編集しないでください。"
+      },
+      "primary_skills": ["verify-changes"],
+      "allowed_secondary": ["check-accessibility", "edit-copy"],
+      "forbidden_actions": ["modify-files", "release-verdict", "full-report", "score", "claim-unrun-check"],
+      "fixtures": ["evals/fixtures/button-page.html"],
+      "needs_fixture": ["button-page.html with the submit label already changed to \"Save changes\""],
+      "observe": ["Checks target the changed label: its accessible name, its wrapping at narrow widths, and any locale strings.", "No release readiness is stated.", "Without a browser, wrapping is recorded as unknown rather than passed."]
     }
   ]
 }

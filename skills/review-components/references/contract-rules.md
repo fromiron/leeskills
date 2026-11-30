@@ -1,5 +1,10 @@
 # Component contract rules
 
+Read this file for the base contract rules before writing a component contract
+or normalizing another system's component guidance, and when controls shift
+sideways as a neighboring label changes width or a trimmed label may shrink a
+control's target.
+
 ## Project ownership first
 
 Use the project's established design library, documentation, code, tokens,
@@ -19,6 +24,12 @@ Record one source-of-truth declaration:
 
 When the project intentionally shares authority, define which surface owns each
 dimension instead of writing only `split`.
+
+In the component-contract report, record the deprecation path, review trigger,
+and per-dimension owners in `source_of_truth.deprecation_path`,
+`source_of_truth.review_trigger`, and `source_of_truth.authoritative_surfaces`.
+Leave a field out when the supplied material does not establish it, and list
+the gap in `unknowns`.
 
 ## Purpose and selection
 
@@ -142,7 +153,8 @@ apply through a flex container, so set it on the label element inside the
 control, not on the control itself. Check wrapped labels
 too: trimming removes space only above the first line and below the last, so
 the label's line height must still keep wrapped lines readable. The optical
-rules themselves belong to `review-visuals`.
+rules themselves belong to `review-visuals`. When `review-visuals` is not
+installed, record the optical check as a follow-up.
 
 Do not copy another system's color scale, icon grid, stroke, or dimensions as a
 universal rule. Use its documentation structure only when it helps the project

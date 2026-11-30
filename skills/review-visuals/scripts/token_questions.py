@@ -58,6 +58,25 @@ def select(bank: dict[str, Any], stage: str, skip: set[str], only: set[str]) -> 
     return questions
 
 
+def follow_up_intro(messages: dict[str, str], count: int) -> str:
+    """The follow-up header for `count` questions, so it never says "one" above two.
+
+    One question uses follow_up_intro. A count with its own sentence, such as
+    follow_up_intro_2, spells the number out; any other count uses the numeric
+    follow_up_intro_many.
+    """
+    if count == 1:
+        if "follow_up_intro" not in messages:
+            die("the question bank has no 'follow_up_intro' message")
+        return messages["follow_up_intro"]
+    worded = f"follow_up_intro_{count}"
+    if worded in messages:
+        return messages[worded]
+    if "follow_up_intro_many" not in messages:
+        die(f"the question bank has no {worded!r} or 'follow_up_intro_many' message")
+    return messages["follow_up_intro_many"].replace("{count}", str(count))
+
+
 def build(bank: dict[str, Any], questions: list[dict[str, Any]], stage: str, language: str) -> dict[str, Any]:
     messages = {key: text[language] for key, text in bank["messages"].items()}
     items = []
@@ -87,7 +106,7 @@ def build(bank: dict[str, Any], questions: list[dict[str, Any]], stage: str, lan
         intro = messages["core_intro"].replace("{count}", str(len(items)))
         hint = messages["answer_hint"].replace("{example}", example)
     else:
-        intro, hint = messages["follow_up_intro"], None
+        intro, hint = follow_up_intro(messages, len(items)), None
     return {
         "language": language,
         "stage": stage,

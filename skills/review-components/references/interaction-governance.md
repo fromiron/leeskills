@@ -44,6 +44,18 @@ operate the interface, measure real discoverability, establish conversion
 impact, or prove usability. Set `system_lifecycle.applicable` to `false` unless
 a shared system's adoption or migration is in scope.
 
+A passing action group or grouping decision needs `observed` or `measured`
+evidence, because an action group records keyboard and reading order and a
+grouping decision is tested with keyboard focus. The validator rejects an
+`inferred` pass on either, as the base validator does for other runtime
+checks. The other gates may pass on `inferred` evidence; no gate passes on
+`unknown`.
+
+A report may carry findings alone, as an anchor-only review does. Leave the
+interaction arrays empty and give each finding a location and an evidence
+state. The validator accepts the report and adds a `coverage:findings-only`
+blocker, because no gated check was recorded to establish release readiness.
+
 ## Affordance mapping
 
 Record the relationship among:
@@ -235,7 +247,8 @@ pushes content off-screen:
 When fixing an anchor-edge defect in isolation, change only the anchored edge
 and the overflow bounds it needs. Keep the existing visual design, spacing
 tokens, and animation timings; route any animated height change to
-`review-motion`.
+`review-motion`. When `review-motion` is not installed, leave the animation
+unchanged and record its review as a follow-up.
 
 ### Evidence
 
@@ -248,5 +261,27 @@ tokens, and animation timings; route any animated height change to
 
 Record each defect as a finding in the report with the file and line, the
 control that moves, the edge to pin and why, and the before and after
-coordinates when measured. Verify the fix with the `control-anchor-stability`
-test in `verify-changes`.
+coordinates when measured. A measured finding looks like this; with `observed`
+or `inferred` evidence, leave out the coordinates:
+
+```json
+{
+  "severity": "medium",
+  "location": "src/components/FilterDialog.css:14 (.filter-dialog)",
+  "problem": "The dialog is centered with top: 50% and translate: -50% -50%, so the tab row moves with every panel height change. The active tab's getBoundingClientRect().top read 212px on the Status tab and 168px after switching to the Date tab, whose panel is 88px taller.",
+  "impact": "A repeated click on the tab row can land on a different tab.",
+  "smallest_change": "Pin the top edge next to the tabs with top: max(1rem, 12dvh); translate: -50% 0; transform-origin: top; and scroll the panel body with overflow-y: auto inside a max-height bound.",
+  "verification": "Read the active tab's getBoundingClientRect().top before the switch and after it settles, and on each animation frame between them when the change is animated, with normal and reduced-motion preferences; pass only if no reading moves more than 1px.",
+  "owner": "Orders team",
+  "evidence_state": "measured",
+  "confidence": "high"
+}
+```
+
+Verify the fix with the `control-anchor-stability` test in `verify-changes`.
+When `verify-changes` is not installed, read the active control's
+`getBoundingClientRect()` before the change, on each animation frame during the
+transition when the change is animated, and after it settles, with normal and
+reduced-motion preferences; the control passes only if no reading moves more
+than 1px. When you cannot run the interface, record the verification as a
+follow-up.

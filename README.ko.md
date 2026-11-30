@@ -8,7 +8,7 @@
 <h3>근거 없는 주장, 뻔한 카피, 사용자의 작업에 도움이 되지 않는 디자인을<br>찾아내는 인터페이스 검토용 Agent Skills</h3>
 
 <a href="https://github.com/fromiron/leeskills/actions/workflows/validate.yml"><img alt="검증 상태" src="https://github.com/fromiron/leeskills/actions/workflows/validate.yml/badge.svg"></a>
-<img alt="버전 0.9.0" src="https://img.shields.io/badge/version-0.9.0-007FA8?style=flat-square">
+<img alt="버전 0.10.0" src="https://img.shields.io/badge/version-0.10.0-007FA8?style=flat-square">
 <img alt="공개 Agent Skills 형식" src="https://img.shields.io/badge/format-Agent_Skills-111111?style=flat-square">
 <a href="LICENSE"><img alt="MIT 라이선스" src="https://img.shields.io/badge/license-MIT-F4E9D8?style=flat-square"></a>
 
@@ -120,7 +120,7 @@ python skills/review-visuals/scripts/render_token_proposal.py skills/review-visu
 {
   "verdict": "targeted-pass",
   "release_ready": false,
-  "not_checked": ["deletion", "glance-hierarchy", "growth", "keyboard-focus", "provenance", "reduced-motion", "substitution"]
+  "not_checked": ["deletion", "glance-hierarchy", "growth", "keyboard-focus", "primary-task", "provenance", "reduced-motion", "substitution"]
 }
 ```
 
@@ -170,7 +170,7 @@ python skills/map-flows/scripts/compare_flows.py evals/fixtures/flow-app/before/
 | 스킬 | 결과 |
 |---|---|
 | **`design-workflow`**<br>인터페이스 전체 검토 | 범위에 맞춘 스킬 순서와 하나로 정리한 결과 |
-| **`audit-design`**<br>기존 결과물 진단 | 확인한 문제, 위험 점수, 정리 순서 |
+| **`audit-design`**<br>기존 결과물 진단 | 확인한 문제와 정리 순서, 요청하면 위험 점수까지 |
 | **`verify-content`**<br>출처가 뒷받침하는 주장 확인 | 출처가 연결된 콘텐츠 목록과 비어 있는 항목 |
 | **`plan-structure`**<br>콘텐츠 순서와 탐색 구조 결정 | 사용자 작업 기준의 구조와 제외한 대안 |
 | **`map-flows`**<br>여러 화면에 걸친 여정을 지도로 정리 | 설계와 제품 근거를 구분한 플로우 맵, 경로·복구·막다른 상태·회귀 분석, 요청하면 [렌더링한 지도](#실제-결과물) |
@@ -178,7 +178,7 @@ python skills/map-flows/scripts/compare_flows.py evals/fixtures/flow-app/before/
 | **`review-visuals`**<br>시각 체계 정리 | 시각 규칙, 반응형·타이포그래피·중첩 모서리 반경 검사, 요청하면 AI 분석이나 질문에 대한 답으로 만드는 [토큰 제안 페이지](#실제-결과물) |
 | **`edit-copy`**<br>제품 문구 다듬기 | 근거가 있고 제품 말투와 각 언어에 맞는 문구 |
 | **`review-motion`**<br>애니메이션과 전환 검토 | 유지·축소·대체·삭제 판단과 모션 감소 대응 |
-| **`check-accessibility`**<br>접근성을 지키며 단순화 | 문서 구조, 키보드, 포커스, 리플로, 대비, 상태 검사 |
+| **`check-accessibility`**<br>접근성 기준별 점검 | 문서 구조, 키보드, 포커스, 리플로, 대비, 상태 검사와 확인하지 못한 항목 |
 | **`verify-changes`**<br>수정한 결과 확인 | 좁은 변경에는 변경 범위 검사, 릴리스 판단에는 삭제·확장·리플로·출처·핵심 작업 전체 검사 |
 
 `verify-content`는 무엇을 말해도 되는지, `edit-copy`는 어떻게 말할지를

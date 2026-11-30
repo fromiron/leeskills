@@ -8,7 +8,7 @@
 <h3>Review interface work for unsupported claims, generic copy,<br>and design that does not help the user's task.</h3>
 
 <a href="https://github.com/fromiron/leeskills/actions/workflows/validate.yml"><img alt="Validation status" src="https://github.com/fromiron/leeskills/actions/workflows/validate.yml/badge.svg"></a>
-<img alt="Version 0.9.0" src="https://img.shields.io/badge/version-0.9.0-007FA8?style=flat-square">
+<img alt="Version 0.10.0" src="https://img.shields.io/badge/version-0.10.0-007FA8?style=flat-square">
 <img alt="Open Agent Skills format" src="https://img.shields.io/badge/format-Agent_Skills-111111?style=flat-square">
 <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-F4E9D8?style=flat-square"></a>
 
@@ -124,7 +124,7 @@ validator's output for that case, trimmed:
 {
   "verdict": "targeted-pass",
   "release_ready": false,
-  "not_checked": ["deletion", "glance-hierarchy", "growth", "keyboard-focus", "provenance", "reduced-motion", "substitution"]
+  "not_checked": ["deletion", "glance-hierarchy", "growth", "keyboard-focus", "primary-task", "provenance", "reduced-motion", "substitution"]
 }
 ```
 
@@ -175,7 +175,7 @@ components are in scope, and edits when you ask for them. Review-only requests l
 | Skill | Output |
 |---|---|
 | **`design-workflow`**<br>Review an interface end to end | A scoped sequence of skills and one combined result |
-| **`audit-design`**<br>Diagnose an existing artifact | Observed problems, risk scores, and a cleanup order |
+| **`audit-design`**<br>Diagnose an existing artifact | Observed problems and a cleanup order, with risk scores on request |
 | **`verify-content`**<br>Check which claims the sources support | A source-traced content inventory with gaps left visible |
 | **`plan-structure`**<br>Choose content order and navigation | A task-based structure, with rejected options recorded |
 | **`map-flows`**<br>Map a journey across screens | A flow map that separates the design from product evidence; routes, recovery, dead ends, and regressions; and, on request, a [rendered map](#see-it-in-action) |
@@ -183,7 +183,7 @@ components are in scope, and edits when you ask for them. Review-only requests l
 | **`review-visuals`**<br>Tighten the visual system | A visual budget; responsive, typography, and nested-radius checks; and, on request, a [token proposal page](#see-it-in-action) built by AI analysis or from your answers |
 | **`edit-copy`**<br>Edit product copy | Specific, supported copy in the product's voice for each locale |
 | **`review-motion`**<br>Review animation and transitions | Keep, reduce, replace, or remove decisions, with reduced-motion support |
-| **`check-accessibility`**<br>Simplify without losing access | Semantics, keyboard, focus, reflow, contrast, and status checks |
+| **`check-accessibility`**<br>Check accessibility criterion by criterion | Semantics, keyboard, focus, reflow, contrast, and status checks, with what was not checked |
 | **`verify-changes`**<br>Check the finished work | Targeted checks for a narrow change, or the full deletion, growth, reflow, provenance, and primary-task set for a release decision |
 
 `verify-content` decides what may be claimed; `edit-copy` decides how to say

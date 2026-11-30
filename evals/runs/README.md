@@ -37,7 +37,8 @@ python scripts/evaluate_routing_results.py evals/catalog-routing.json path/to/ro
 ```
 
 Both scripts require three attempts by default. Fewer attempts report
-`insufficient`. A smoke run with fewer attempts can be useful while drafting,
+`insufficient`. The routing evaluator also rejects repeated attempt numbers
+and records whose `installed_catalog` is not the case's `install` layout. A smoke run with fewer attempts can be useful while drafting,
 but it is not release evidence.
 
 ## What not to store

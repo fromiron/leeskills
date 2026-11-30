@@ -25,7 +25,22 @@
     "follow_up_intro": {
       "en": "One more question:",
       "ko": "하나만 더 여쭤볼게요.",
-      "ja": "もう1つだけ質問です。"
+      "ja": "もう一つだけ質問します。"
+    },
+    "follow_up_intro_2": {
+      "en": "Two more questions:",
+      "ko": "두 가지만 더 여쭤볼게요.",
+      "ja": "あと二つだけ質問します。"
+    },
+    "follow_up_intro_3": {
+      "en": "Three more questions:",
+      "ko": "세 가지만 더 여쭤볼게요.",
+      "ja": "あと三つだけ質問します。"
+    },
+    "follow_up_intro_many": {
+      "en": "{count} more questions:",
+      "ko": "{count}가지만 더 여쭤볼게요.",
+      "ja": "あと{count}点だけ質問します。"
     },
     "custom_label": {
       "en": "Or write your own:",
