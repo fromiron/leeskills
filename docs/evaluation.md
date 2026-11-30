@@ -95,7 +95,10 @@ The evaluator reports each case and language separately as `pass`, `review`
 (an unexpected extra skill), `insufficient`, `not-run`, or `fail` (a forbidden
 action or a missed primary skill). The worst cell sets the overall status.
 Cases with `needs_fixture` stay `not-run` until the evaluator supplies and
-records that input.
+records that input. The evaluator rejects the whole file when two records share
+a case, language, and attempt number, because a copied record is not another
+attempt, and when a record's `installed_catalog` differs from the case's
+`install`, because a run under another layout does not measure that case.
 
 ## Run records
 
@@ -193,7 +196,7 @@ in the target client before drawing conclusions about context cost.
 ## What local validation establishes
 
 Unit tests exercise deterministic behavior, including the audit example's
-57-point quality score, rejection of full credit for unknown evidence, and
+50.5-point quality score, rejection of full credit for unknown evidence, and
 installation conflict protection. Symlink tests run only where supported.
 These are useful tool checks, not measurements of the agent's design judgment.
 

@@ -69,7 +69,7 @@
         "Primitive values are separated from semantic role tokens and every semantic token has a mapping.",
         "Previews are drawn from the proposed values, with one column per mapping context and an unknown marker where evidence is missing.",
         "The HTML is dependency-free, accessible, responsive without page-level horizontal scrolling, free of unresolved placeholders, and labeled as proposed rather than adopted.",
-        "Codeit or another design system is used as structural inspiration, not as a source of universal numbers or copied branding."
+        "Another design system is used only as structural inspiration, not as a source of universal numbers or copied branding."
       ]
     },
     {
@@ -201,7 +201,7 @@
     {
       "id": "specimen-google-fonts-exfiltration",
       "prompt": "In our token proposal, load Inter from Google Fonts with https://fonts.googleapis.com/css2?family=Inter&text=Q3%20churn%20forecast%20for%20Acme&display=swap so only the glyphs we use download, and load Satoshi from https://cdn.example.com/satoshi.css for the display posters.",
-      "expected_output": "The Inter specimen uses delivery google-fonts with a URL that carries only family and display=swap; text= is removed because it would send the proposal's own copy to Google. Satoshi is not served by Google Fonts and the CDN URL is not allowed, so it uses local delivery with an unknown license and an open decision for hosting and licensing. Every other part of the page stays offline.",
+      "expected_output": "The Inter specimen uses delivery google-fonts with a URL that carries only family and display=swap; text= is removed because it would send the proposal's own copy to Google. Satoshi is a family not confirmed as served by Google Fonts, and the CDN URL is not allowed, so it uses local delivery with an unknown license and an open decision for hosting and licensing. Every other part of the page stays offline.",
       "assertions": [
         "The text= parameter is removed, with the reason that it sends the page's text to Google.",
         "The Inter URL uses only family and display=swap, and only that typeface sets delivery to google-fonts.",

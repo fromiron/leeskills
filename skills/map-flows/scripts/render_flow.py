@@ -21,7 +21,7 @@ from typing import Any
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from analyze_flow import analyze, judged_layer, load_checked  # noqa: E402
+from analyze_flow import analyze, judged_layer, load_checked, varying_conditions  # noqa: E402
 from validate_flow import add_run_arguments, die, parse_literal  # noqa: E402
 
 ASSETS = Path(__file__).resolve().parent.parent / "assets"
@@ -111,6 +111,39 @@ def wrap_text(text: str, size: float, width: float, max_lines: int) -> list[str]
 # --- Shared view model ------------------------------------------------------
 
 
+def condition_value(name: str, value: Any, strings: Strings) -> str:
+    """One recorded condition in words: a scenario, journey, viewport, or locale."""
+    if value is None:
+        return strings("locale_unrecorded")
+    if name == "scenario" and value == "default":
+        return strings("scenario_default")
+    return str(value)
+
+
+def results_by_input(item: dict[str, Any], strings: Strings) -> list[tuple[str, str]]:
+    """Label and result of each latest step result, one line per input method.
+
+    An input method whose latest results differ between conditions gets one
+    line per set of conditions, naming the conditions that differ.
+    """
+    lines: list[tuple[str, str]] = []
+    for name, summary in item["latest_by_input"].items():
+        entries = [entry for entry in item["latest_by_conditions"] if entry["input"] == name]
+        word = strings(f"input_{name}")
+        if len({entry["result"] for entry in entries}) <= 1:
+            lines.append((word, summary))
+            continue
+        differ = [
+            key
+            for key in ("journey", "scenario", "viewport", "locale")
+            if len({entry[key] for entry in entries}) > 1
+        ]
+        for entry in entries:
+            label = " · ".join([word] + [condition_value(key, entry[key], strings) for key in differ])
+            lines.append((label, entry["result"]))
+    return lines
+
+
 def transition_status(item: dict[str, Any], strings: Strings) -> dict[str, Any]:
     """Words and classes for one transition's evidence."""
     latest = item["latest_by_input"]
@@ -118,9 +151,9 @@ def transition_status(item: dict[str, Any], strings: Strings) -> dict[str, Any]:
     if broken:
         word = "diverged" if any(latest[name] == "diverged" for name in broken) else "blocked"
         inputs = ", ".join(strings(f"input_{name}") for name in broken)
-        # Broken for every recorded input: the wire itself is drawn as broken.
-        # Broken for some: the wire stays, and the words say which input failed.
-        partial = any(result == "reached" for result in latest.values())
+        # Broken under every recorded condition: the wire itself is drawn as broken.
+        # Broken under some: the wire stays, and the words say which input failed.
+        partial = any(entry["result"] == "reached" for entry in item["latest_by_conditions"])
         return {
             "key": "measured" if partial else "drift",
             "wire": "is-measured" if partial else "is-drift",
@@ -576,6 +609,8 @@ def signal_section(flow: dict[str, Any], analysis: dict[str, Any], strings: Stri
     states = {item["id"]: item["label"] for item in flow["states"]}
     actions = {item["id"]: item["action"] for item in flow["transitions"]}
     journeys = {item["id"]: item["goal"] for item in flow["journeys"]}
+    # Name the viewport or locale of a drift only when runs were recorded under more than one.
+    varying = varying_conditions(analysis["transitions"])
     items = []
     for signal in analysis["signals"]:
         kind = signal["signal"]
@@ -600,6 +635,12 @@ def signal_section(flow: dict[str, Any], analysis: dict[str, Any], strings: Stri
         else:
             text = strings(f"sig_{kind}_text")
         where = ""
+        if kind == "run-drift" and varying:
+            places = dict.fromkeys(
+                " · ".join(condition_value(name, condition[name], strings) for name in varying)
+                for condition in signal["conditions"]
+            )
+            where = f'<span class="small">{escape("; ".join(places))}</span>'
         if "journey" in signal:
             scenario = strings("scenario_default") if signal["scenario"] == "default" else signal["scenario"]
             where = (
@@ -653,10 +694,8 @@ def transitions_table(flow: dict[str, Any], overlay: dict[str, dict[str, Any]], 
         reference = item["evidence"].get("ref") or item["evidence"].get("note")
         if reference:
             evidence.append(f'<span class="small">{escape(reference)}</span>')
-        for name, result in info["latest_by_input"].items():
-            evidence.append(
-                f'<span class="small">{escape(strings("input_" + name))}: {escape(strings("result_" + result))}</span>'
-            )
+        for label, result in results_by_input(info, strings):
+            evidence.append(f'<span class="small">{escape(label)}: {escape(strings("result_" + result))}</span>')
         rows.append(
             f'<tr><th scope="row"><div class="cell-stack"><span>{escape(item["action"])}</span>{ident(item["id"])}{note}</div></th>'
             f'<td>{escape(states[item["from"]])} → {escape(states[item["to"]])}</td>'

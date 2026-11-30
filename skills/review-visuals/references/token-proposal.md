@@ -32,6 +32,16 @@ from an answer is observed, with the answer as its evidence; a value chosen
 from a direction is a design hypothesis. Follow
 [token-questions.md](token-questions.md) for the questions and the mapping.
 
+The `basis` labels and license states are separate from the four evidence
+states (`observed`, `measured`, `inferred`, `unknown`) that reviews report.
+`basis: observed` stands for `observed` or `measured` project evidence or a
+recorded user answer. `basis: hypothesis` is a design choice, not evidence, so
+anything a review reports about it stays `unknown` until a rendering or check
+gives it `observed` or `measured`. A license's `observed`, `inferred`, or
+`unknown` keeps its shared meaning, and a license has no `measured` state.
+Contrast the validator computes is `measured` for the proposal, not for the
+product.
+
 ## Decide the tokens
 
 1. Inventory current names, raw values, usage frequency, responsive mappings,
@@ -52,8 +62,8 @@ from a direction is a design hypothesis. Follow
 6. In normalize mode, derive values by clustering the project's current system
    and testing the rendered result. In new-system mode, derive each hypothesis
    from the stated requirements, content, and platform, then render and test
-   it. Do not copy Codeit or another system's numbers, token names, or
-   branding unless the project explicitly adopts that system.
+   it. Do not copy another design system's numbers, token names, or branding
+   unless the project explicitly adopts that system.
 7. For color, keep status, data, and validation colors separate from accents
    and declare the background each text or status color must meet, with the
    required contrast ratio. Write color values as hex, `rgb()`, `rgba()`, or
@@ -114,9 +124,12 @@ makes no network requests unless a typeface uses `google-fonts`.
   Plus Jakarta Sans, IBM Plex Sans, Noto Sans KR, and Noto Sans JP served, and
   Satoshi, Berkeley Mono, and PP Neue Montreal not served. Catalogs change;
   confirm again before relying on that list.
-- Never write a `fonts.googleapis.com` URL for a family Google Fonts does not
-  serve. Use `local` or `system`, record the license as `unknown` until it is
-  verified, and add an open decision for hosting and licensing.
+- Confirmation comes from the Google Fonts catalog or from the user, such as
+  a stylesheet URL they already use. The bundled scripts are network-free and
+  cannot confirm it. When you cannot confirm that Google Fonts serves a family,
+  or it does not, write no `fonts.googleapis.com` URL for it: use `local` or
+  `system` delivery, record the license `unknown` until it is verified, and add
+  an open decision that names the family for hosting and licensing.
 - `google_fonts_url` must start with `https://fonts.googleapis.com/css2?` and
   may use only `family` (repeatable) and `display=swap`. The validator refuses
   `text=`, which would send the page's own text to Google, as well as other
@@ -134,15 +147,20 @@ makes no network requests unless a typeface uses `google-fonts`.
 Prefer the data path, which keeps the page consistent and checkable:
 
 1. Write the proposal as JSON matching
-   [assets/token-proposal.schema.json](../assets/token-proposal.schema.json);
+   [assets/token-proposal.schema.json](../assets/token-proposal.schema.json).
    [assets/token-proposal-example.json](../assets/token-proposal-example.json)
-   shows every field of a normalize proposal, and
+   shows a normalize proposal: evidence for each value, unknown values,
+   changes, and two self-hosted typeface specimens, each paired with a CJK
+   fallback, one with its license left `unknown` as an open decision.
    [assets/token-proposal-new-system-example.json](../assets/token-proposal-new-system-example.json)
-   shows design hypotheses in a new-system proposal, and
+   shows design hypotheses in a new-system proposal with a system-font
+   specimen, and
    [assets/token-proposal-guided-example.json](../assets/token-proposal-guided-example.json)
-   shows a guided proposal with recorded answers. Set `language` to the
-   reader's language (`en`, `ko`, or `ja` chrome is bundled) and write titles,
-   roles, and notes in that language.
+   shows a guided proposal with recorded answers. No bundled example uses
+   `google-fonts` delivery, because opening its page would request fonts from
+   Google; a proposal that opts in follows [Font delivery](#font-delivery).
+   Set `language` to the reader's language (`en`, `ko`, or `ja` chrome is
+   bundled) and write titles, roles, and notes in that language.
 2. Validate it. The validator rejects observed values without evidence,
    hypotheses without a rationale or outside new-system mode, references to
    undefined primitives, CSS values that could inject rules or load resources,

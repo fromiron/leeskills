@@ -1,9 +1,16 @@
 # Audit rubric
 
-Score the artifact on a 100-point quality scale. Higher is better.
+In a scored audit, which runs only when the user asks for scores, score the
+artifact on a 100-point quality scale. Higher is better.
 
 In every category, evidence that is `unknown` may receive at most half of the
 category maximum and never full credit. The scorer enforces this cap.
+
+A category's evidence state is its weakest required item. When any required
+item in a category was not checked, the category is `unknown`; when one rests
+only on inference, it is at best `inferred`. A category whose checked items are
+observed or measured may keep that label and list the unchecked items in
+`unknown_items` instead; a non-empty list applies the same cap.
 
 ## 1. Content grounding — 20
 
@@ -93,7 +100,8 @@ visible focus, reflow, labels, alternatives, errors, and target usability as
 applicable.
 
 A screenshot alone cannot establish full conformance, so checks it cannot
-show stay `unknown` and fall under the cap above.
+show stay `unknown`. Label the category `unknown` or list those checks in
+`unknown_items`; either way the cap above applies.
 
 ## 8. Motion and interaction restraint — 5
 

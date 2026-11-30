@@ -8,7 +8,7 @@
 <h3>根拠のない主張、ありきたりなコピー、ユーザーのタスクに役立たないデザインを<br>見つけるための、インターフェースレビュー用 Agent Skills</h3>
 
 <a href="https://github.com/fromiron/leeskills/actions/workflows/validate.yml"><img alt="検証ステータス" src="https://github.com/fromiron/leeskills/actions/workflows/validate.yml/badge.svg"></a>
-<img alt="バージョン 0.9.0" src="https://img.shields.io/badge/version-0.9.0-007FA8?style=flat-square">
+<img alt="バージョン 0.10.0" src="https://img.shields.io/badge/version-0.10.0-007FA8?style=flat-square">
 <img alt="オープンな Agent Skills 形式" src="https://img.shields.io/badge/format-Agent_Skills-111111?style=flat-square">
 <a href="LICENSE"><img alt="MIT ライセンス" src="https://img.shields.io/badge/license-MIT-F4E9D8?style=flat-square"></a>
 
@@ -124,7 +124,7 @@ python skills/review-visuals/scripts/render_token_proposal.py examples/token-pro
 {
   "verdict": "targeted-pass",
   "release_ready": false,
-  "not_checked": ["deletion", "glance-hierarchy", "growth", "keyboard-focus", "provenance", "reduced-motion", "substitution"]
+  "not_checked": ["deletion", "glance-hierarchy", "growth", "keyboard-focus", "primary-task", "provenance", "reduced-motion", "substitution"]
 }
 ```
 
@@ -175,7 +175,7 @@ python skills/map-flows/scripts/compare_flows.py evals/fixtures/flow-app/before/
 | スキル | 得られるもの |
 |---|---|
 | **`design-workflow`**<br>インターフェース全体を見直す | 範囲に合うスキルの順序と、まとめた結果 |
-| **`audit-design`**<br>既存の成果物を診断する | 確認できた問題、リスクスコア、整理の順番 |
+| **`audit-design`**<br>既存の成果物を診断する | 確認できた問題と整理の順番。依頼があればリスクスコアも |
 | **`verify-content`**<br>出典が裏付ける主張を確かめる | 出典付きのコンテンツ一覧と、空いたままの項目 |
 | **`plan-structure`**<br>コンテンツの順序とナビゲーションを決める | タスクを基準に選んだ構造と、不採用にした案 |
 | **`map-flows`**<br>画面をまたぐジャーニーをマップにする | 設計と製品の根拠を分けたフローマップ、経路・復旧・行き止まり・リグレッションの分析、依頼があれば[レンダリングしたマップ](#実際の出力) |
@@ -183,7 +183,7 @@ python skills/map-flows/scripts/compare_flows.py evals/fixtures/flow-app/before/
 | **`review-visuals`**<br>見た目のルールを整理する | ビジュアルの基準、レスポンシブ・文字組み・入れ子の角丸のチェック、依頼があれば AI の分析または質問への回答から作る[トークン提案ページ](#実際の出力) |
 | **`edit-copy`**<br>プロダクトのコピーを整える | 根拠があり、プロダクトの語り口と各言語に合うコピー |
 | **`review-motion`**<br>アニメーションやトランジションを見直す | 残す・減らす・置き換える・削る判断と、動きを抑える設定への対応 |
-| **`check-accessibility`**<br>アクセシビリティを保って簡素化する | 文書構造、キーボード、フォーカス、リフロー、コントラスト、状態の確認 |
+| **`check-accessibility`**<br>アクセシビリティを基準ごとに確認する | 文書構造、キーボード、フォーカス、リフロー、コントラスト、状態の確認と、確認できなかった項目 |
 | **`verify-changes`**<br>修正後の成果物を確かめる | 小さな変更には変更範囲の確認、リリース判断には削除後の影響・要素の増加・リフロー・出典・主要タスクの全確認 |
 
 `verify-content` は何を言ってよいかを、`edit-copy` はどう言うかを決めます。

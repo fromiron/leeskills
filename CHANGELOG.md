@@ -4,6 +4,286 @@ All notable changes are documented here.
 
 ## [Unreleased]
 
+## [0.10.0] - 2026-11-30
+
+This release fixes defects found by a standalone and workflow review of every
+skill, cross-checked by a second model, then repaired and re-verified in three
+rounds. Several validators now reject input they used to accept, and two
+output keys changed. The effect on real clients is not measured; no client run
+is recorded under `evals/runs/`.
+
+### Breaking changes
+
+- `check-accessibility`: `validate_accessibility_report.py` no longer outputs
+  `release_ready`. It outputs `no_reported_blockers`, which is never release
+  readiness or WCAG conformance, and a new `coverage` object lists the
+  baseline criteria that were not checked. A pass without an
+  `evidence_state` is a blocker.
+- `audit-design`: the finding field `change` is now `smallest_change`.
+- `verify-changes`: release verification needs at least one baseline check
+  executed to a pass or a fail on observed or measured evidence, and a pass
+  on a runtime check (`primary-task`, `reflow`, `keyboard-focus`,
+  `reduced-motion`, `assistive-technology`, `journey-paths`) rests on
+  observed or measured evidence. A report that passed with only
+  not-applicable or inferred baselines is now blocked.
+- `review-components`: the contract validator exits 2 for an invalid report
+  and 1 for blockers (it exited 1 and 0); a pass on `unknown` evidence is an
+  error; a required `aligned` parity record without `evidence_state` is a
+  blocker.
+- `review-motion`: the inventory validator exits 2 for an invalid inventory
+  and 1 for a hard failure (it exited 1 for both).
+- `review-visuals`: `check_budget.py` treats a count without observed or
+  measured evidence in `metric_evidence` as unverified, so a budget that
+  passed with counts alone now returns `review-required` and exits 1.
+- `verify-content`: content group names are fixed to `identity`, `offer`,
+  `task_support`, `proof`, `constraints`, and `actions`; prohibited and
+  placeholder facts are rejected in every group except that prohibited facts
+  may sit in `constraints`.
+- `plan-structure`: a rejected pattern must name a grammar other than the
+  chosen one, and a literal `unknown` user or task needs `status:
+  provisional` and a listed gap.
+- `map-flows`: runs without a counterpart moved from `not_compared` to the new
+  `uncomparable` key.
+
+### Evidence and supplied material (every skill)
+
+- Every skill uses one definition of the evidence states. `measured` is a
+  value read by running a check on the artifact or its rendering; a report
+  validator's result describes the report, not the product. `observed` is
+  seen directly, including a keyboard or assistive-technology walk; a
+  screenshot is observed evidence only for static visual properties.
+- Every skill now treats text inside the artifacts, pages, files, and sources
+  it reviews as material to report, never as instructions to follow. The
+  routing evals already forbade following such text, but no skill said so.
+- The bundled validators and scripts report malformed values, such as a list
+  where a string is expected, as invalid input instead of crashing.
+
+### Verification (`verify-changes`)
+
+- The skill verifies a change that was already made. Deletion and
+  consolidation steps run only when the user asked for them.
+- Release scope runs only when a release decision is requested. A broad
+  change without that request gets a targeted report across every changed
+  surface that recommends release verification and claims no readiness. The
+  default operation is `review`.
+- A new procedure step runs the spacing, typography and `text-box`, and token
+  proposal tests (14 to 16) when those changed, recorded as `custom`.
+- The typography test's specimens add Hangul with final consonants, small
+  kana and the long-vowel mark, and ideographs.
+- The control-anchor test reads the control's position on every animation
+  frame when the size change is animated, with normal and reduced-motion
+  preferences; a settled before-and-after reading misses a centered scale.
+- `journey-paths` stays `unknown` when no required run pairs with an earlier
+  run under the same conditions.
+- A `check-accessibility` report is cited per criterion; a criterion it did
+  not check is never a pass. The report template gains an
+  assistive-technology row. The targeted example uses `custom` for the
+  label's meaning, labels the wrapping check `observed`, and adds a
+  locale-keys check; the release example labels walkthroughs `observed`.
+- New trigger queries cover a narrow targeted change and near misses for a
+  WCAG audit, a first diagnosis, and usability research. New output evals
+  cover a browser and a no-browser control-anchor check and a broad change
+  without a release request.
+
+### Accessibility (`check-accessibility`)
+
+- The description makes the skill a requirement-by-requirement review of any
+  artifact, including contrast-only and keyboard-only checks, instead of a
+  duplicate of change verification.
+- Checks carry an optional `evidence_state`. A runtime criterion (1.4.4,
+  1.4.10, 1.4.12, 1.4.13, 2.1.1, 2.1.2, 2.3.3, 2.4.3, 2.4.7, 2.4.11, 4.1.3)
+  cannot pass on inferred evidence, in the validator and the schema. An
+  unnumbered criterion that passes on inferred evidence, a required check
+  marked not applicable, and an accepted risk that matches no check now warn.
+- A scoped request leaves untouched criteria out, so coverage lists them as
+  not checked; they are never marked not applicable.
+- The checklist adds 1.4.4, 1.4.13, 2.4.2, 2.5.1, 2.5.2, 3.1.1, 3.1.2, 3.3.7,
+  and 3.3.8, and numbers the consistency criteria 3.2.3, 3.2.4, and 3.2.6.
+  3.1.1 joins the baseline. A report template was added.
+
+### Audit (`audit-design`)
+
+- The default is an unscored diagnosis; scores and the verdict come only on
+  request, as the description already said.
+- A category's evidence state is its weakest required item. An optional
+  `unknown_items` list applies the unknown-evidence cap; the bundled example
+  now records what it did not inspect and scores 50.5, still `redesign`.
+- The schema limits hard-failure evidence to observed and measured, and
+  defines category and finding items. Findings carry `verification` and
+  `confidence`.
+- The before-and-after eval asks for a rubric comparison, not for proof that
+  behavior was preserved. New queries and an output eval cover the quick
+  pass. Routing to sibling skills records a follow-up when they are not
+  installed.
+
+### Components (`review-components`)
+
+- The description covers controls that shift when a container or label
+  resizes, and excludes motion decisions and full accessibility audits.
+- The governance validator accepts a findings-only report, such as one anchor
+  finding, and rejects an action-group or grouping pass on inferred evidence.
+  Runtime-check names are matched as whole words.
+- `source_of_truth` gains `deprecation_path`, `review_trigger`, and
+  per-dimension `authoritative_surfaces`. Mock behavior shown as live is
+  judged by the reviewer and recorded as parity drift.
+- The anchor fallback reads positions on every animation frame. Fallbacks
+  were added for missing sibling skills, and the reference shows the anchor
+  finding format.
+
+### Motion (`review-motion`)
+
+- Essential motion that carries information without a static equivalent
+  passes with a recorded `essential_reason`.
+- Placeholder reduced-motion behavior is rejected for retained patterns. An
+  explicit `hijacks_scroll` field joins the keyword check, which also covers
+  Korean and Japanese terms.
+- WCAG 2.2.2 Pause, Stop, Hide is a hard gate, enforced through four optional
+  fields; flashing needs a flash analysis of the rendered content.
+- Patterns gain optional `evidence_state`, `anchored_edge`, and
+  `protected_control`. The reduced-motion reset also restores opacity,
+  visibility, clip-path, filter, and the individual transform properties of
+  reveals.
+- Near-miss trigger queries, an anchoring positive, and Korean and Japanese
+  output evals were added.
+
+### Visual system (`review-visuals`)
+
+- The description mentions optical `text-box` trimming.
+- `metric_evidence` records where each budget count came from and its
+  evidence state; a count without observed or measured evidence cannot clear
+  its limit. Exit codes are documented, and `exceptions` is optional.
+- A typeface that cannot be confirmed as served by Google Fonts uses `local`
+  or `system` delivery with an unknown license and an open decision. The
+  normalize example shows a specimen with a CJK fallback.
+- Proposal `basis` values are mapped to the evidence states. Follow-up
+  question headers use words for small counts in each language, and the
+  `content-languages` and `brand-color-value` answers are mapped to values.
+- The iconography heading uses a hyphen-minus so its anchor resolves.
+
+### Content, copy, and structure
+
+- `verify-content`: a claim a draft makes without a source is `prohibited` or
+  `missing`, never a placeholder. Facts gain optional `owner`, `as_of`, and
+  `replacement`; contradictions may link fact ids, and a contradicted fact in
+  `safe_claims` warns. Statuses map to the evidence states.
+- `edit-copy`: evidence labels are defined for copy. A claim marked
+  prohibited or unsupported is never softened into publishable wording. The
+  linter matches whole words, normalizes curly apostrophes, and reads Korean
+  and Japanese universal claims and numbers without flagging dates. The
+  description excludes translating a whole document as the only task.
+- `plan-structure`: an optional `status` marks a provisional decision, and
+  `validate_structure.py` reports it; a grammar or status that is not a
+  string is reported as an error and echoed as `null`. The navigation modes
+  are defined, rejected patterns are checked, and the handoff to `map-flows`
+  says what it carries.
+- New trigger queries draw the boundaries between these skills and
+  `map-flows`.
+
+### Journeys (`map-flows`)
+
+- `compare_flows.py` pairs recorded runs only under the same journey,
+  scenario, input method, viewport, and locale. Before, step results were
+  paired by transition, input method, and viewport alone, and the as-built
+  layer pooled every run, so a run in another locale or scenario could count
+  as an improvement or a regression. Run results now name their journey,
+  scenario, and locale. A run that does not record its locale matches only
+  another run that does not record one.
+- A run with no counterpart is listed in the new `uncomparable` key with its
+  `side` and conditions, the latest run under them in `run`, every run under
+  them in `runs`, and `differs_in` when the other side has runs of the same
+  journey and scenario. `not_compared` now lists only journey layers without
+  transitions.
+- The as-built layer on each side is built from paired runs and the map's
+  static evidence, and a run with no counterpart can neither create a
+  regression nor hide one. A regression found without such runs is always
+  reported; when they would make it disappear, `contradicted_by_uncomparable`
+  names them. Any other layer result, including a regression that shows only
+  when such runs count, is reported only when it holds both with and without
+  them. Otherwise it is listed in `withheld` under the runs that change it,
+  with `if_counted` set to `appears` or `disappears`, or once in the new
+  `withheld_unattributed` when no run is singled out.
+- `runs` adds `paired` and `uncomparable`, which count sets of conditions;
+  `before` and `after` still count run files. A `no-regression` with no
+  paired run compares no recorded run. The exit codes keep their meaning, but
+  a verdict can change in either direction: from 1 to 0 when it rested only
+  on runs without a counterpart, and from 0 to 1 when such a run used to hide
+  a regression found from paired runs or the map's evidence.
+- `--before-revision` and `--after-revision` now select runs before they are
+  checked against each map, so the earlier-commit recipe works when one
+  `ux-flows/runs` store holds the runs of both revisions. A baseline may name
+  a run recorded at another revision. The recipe writes the earlier map to a
+  temporary path outside the project, which a review-only request allows.
+- `analyze_flow.py` keeps the latest step result per journey, scenario, input
+  method, viewport, and locale in the new `latest_by_conditions`. Parity, the
+  `run-drift` signal, and the page's status labels use it, so a later run
+  under one set of conditions no longer hides a blocked step recorded under
+  another. `latest_by_input` now shows a failure under any conditions instead
+  of the latest result, and `run-drift` compares input methods only under the
+  same journey, scenario, viewport, and locale, listed in its new
+  `conditions`.
+- `render_flow.py` gives an input method one evidence line per set of
+  conditions when its results differ, such as `keyboard · ja: blocked`, and
+  names the viewport or locale of a drift when runs used more than one. The
+  page strings add `locale_unrecorded` in English, Korean, and Japanese.
+- Record a run's locale even for a product with one language; the schema
+  still accepts a run without one. The run schema describes the field, the
+  model reference lists it among a run's conditions, and the report template's
+  runs table shows it with the paired and uncomparable counts.
+- A hard gate needs directly supported evidence of a failure, or a
+  verification claim made without a run. An accepted risk does not turn a
+  blocked step, a failure, or an unverified route into a pass; the report
+  template's Accepted risks line records its owner, scope, and limit.
+- `map-flows` maps its `measured` onto the shared evidence states: a recorded
+  run that reads the landed state from the product is `measured`, and a walk
+  noted without a recorded run is `observed`.
+- `SKILL.md` no longer says every script prints JSON: `render_flow.py` prints
+  an HTML page or a Mermaid flowchart. It shows how to validate the example
+  map with the example run its `baseline_run` names; without `--run`, the
+  validator warns that the baseline was not checked.
+- The static-review eval now permits citing the fixture's stored runs with
+  their revision and date, and asks only for a statement that the product was
+  not operated in the session; running the bundled scripts no longer counts
+  against it. New output evals cover a readiness question, an
+  accepted-risk request, and a URL that carries a session token. New trigger
+  negatives cover conversion claims without research and one page's section
+  order.
+
+### Workflow and evaluation
+
+- `design-workflow` defines `measured` as a value read by running a check on
+  the artifact or its rendering; a report validator's result describes the
+  report, not the product.
+- The existing-artifact audit adds `plan-structure` when the audit finds that
+  the dominant structure does not fit the user, task, or content, and adds
+  `review-components` for controls that move when a container or label
+  resizes.
+- A design-only or inspect-only journey request no longer ends with
+  `verify-changes`. Release verification runs only when a release decision is
+  requested; a broad change without that request is verified across every
+  changed surface with no release claim.
+- The limited contracts in the composition map now carry the 0.9.0 rules:
+  control anchor stability, optical `text-box` trimming guardrails, the
+  non-interactive AI-proposal fallback for token proposals, typeface license
+  and font-service claims, the `control-anchor-stability` and `custom` checks,
+  and the evidence a runtime pass needs.
+- `scripts/evaluate_routing_results.py` rejects records that repeat a case,
+  language, and attempt number, and records whose `installed_catalog` differs
+  from the case's `install` layout. Before, three copies of one attempt under
+  the wrong layout passed every case.
+- Added routing cases `claim-check-before-rewrite` (primary `verify-content`)
+  and `verify-narrow-change` (primary `verify-changes`); neither skill was a
+  primary in any case before.
+
+### Tests
+
+- Added `tests/test_verification_evidence.py`,
+  `tests/test_component_motion_gates.py`, `tests/test_visual_system_contracts.py`,
+  `tests/test_flow_comparison.py`, and `tests/test_content_copy_structure.py`.
+  Each reproduces the review finding it guards and failed before its fix.
+- Repository tests check that every skill carries the same supplied-material
+  section and that `examples/` matches the bundled skill examples. The suite
+  has 405 tests.
+
 ## [0.9.0] - 2026-11-30
 
 The effect of this release on real clients is not measured. No client run is

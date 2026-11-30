@@ -383,7 +383,8 @@ class FlowTests(unittest.TestCase):
             if item["change"] == "effort-changed" and item["journey"] == "discard-workout" and item["layer"] == "as-built"
         )
         self.assertEqual(discard["effort"]["user_actions"], {"before": 2, "after": 3})
-        self.assertTrue(any(item.get("scenario") == "reps-left-empty" for item in forward["not_compared"]))
+        # A scenario recorded only after the change has no counterpart: uncomparable, not a gain.
+        self.assertTrue(any(item.get("scenario") == "reps-left-empty" for item in forward["uncomparable"]))
 
         backward = self.run_json("compare_flows.py", str(AFTER), str(BEFORE), expected=1)
         self.assertEqual(backward["verdict"], "regression")
@@ -478,6 +479,19 @@ class FlowTests(unittest.TestCase):
         # One-letter words keep their spaces; only an over-long word breaks per character.
         self.assertEqual(module.wrap_text("Enter a value in I/O", 13, 300, 2), ["Enter a value in I/O"])
         self.assertEqual(module.wrap_text("Pick a plan, then confirm it on the next screen", 13, 150, 3)[0], "Pick a plan, then")
+
+    # --- Wording the fix list prescribes ---------------------------------
+
+    def test_instructions_state_the_gate_rule_and_what_each_script_prints(self) -> None:
+        skill = " ".join((SKILL / "SKILL.md").read_text(encoding="utf-8").split())
+        # Not every script prints JSON: the renderer prints a page or a flowchart.
+        self.assertNotIn("Each script prints JSON", skill)
+        self.assertIn("`render_flow.py` prints an HTML page or a Mermaid flowchart", skill)
+        # A gate rests on evidence of a failure, or on a verification claim made without a run.
+        self.assertNotIn("Only `observed` or `measured` evidence creates a gate", skill)
+        self.assertIn(
+            "A gate needs directly supported evidence of a failure, or a verification claim made without a run.", skill
+        )
 
     # --- Contracts shared with the rest of the catalog --------------------
 

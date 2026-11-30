@@ -30,4 +30,21 @@
     transition: none;
     transform: none;
   }
+
+  /*
+    A reveal often starts hidden through opacity, visibility, a transform
+    offset (set with transform or with the individual translate, scale, and
+    rotate properties), clip-path, or filter; show its content in the final
+    state. Adjust the translate, scale, rotate, clip-path, and filter values if
+    the element's final state uses any of them.
+  */
+  .scroll-reveal-placeholder {
+    opacity: 1;
+    visibility: visible;
+    translate: none;
+    scale: none;
+    rotate: none;
+    clip-path: none;
+    filter: none;
+  }
 }

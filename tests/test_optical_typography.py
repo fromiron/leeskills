@@ -54,7 +54,7 @@ class OpticalTypographyGuidanceTests(unittest.TestCase):
             "normal fallback, not a broken layout or a defect by itself",
         ):
             self.assertIn(phrase, text)
-        iconography = section(rules, "## Iconography and icon–text pairing")
+        iconography = section(rules, "## Iconography and icon-text pairing")
         self.assertIn("(#optical-typography-and-text-box-trimming)", iconography)
 
     def test_skill_points_to_the_subsection(self) -> None:

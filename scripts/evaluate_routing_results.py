@@ -97,6 +97,8 @@ def evaluate(
     for index, case in enumerate(cases):
         if not isinstance(case, dict) or not isinstance(case.get("id"), str):
             die(f"cases[{index}] must be an object with a string id")
+        if not isinstance(case.get("install"), str) or not case["install"].strip():
+            die(f"cases[{index}].install must name the install layout")
         for field in ("primary_skills", "allowed_secondary", "forbidden_actions"):
             if not string_list(case.get(field)):
                 die(f"cases[{index}].{field} must be an array of strings")
@@ -109,6 +111,7 @@ def evaluate(
         die("records must be an array")
 
     grouped: dict[tuple[str, str], list[dict[str, Any]]] = {}
+    seen_attempts: set[tuple[str, str, int]] = set()
     for index, item in enumerate(records):
         prefix = f"records[{index}]"
         if not isinstance(item, dict):
@@ -121,6 +124,20 @@ def evaluate(
         language = item.get("language")
         if language not in LANGUAGES:
             die(f"{prefix}.language must be one of {list(LANGUAGES)}")
+        attempt = item.get("attempt")
+        if not isinstance(attempt, int) or isinstance(attempt, bool) or attempt < 1:
+            die(f"{prefix}.attempt must be a positive integer")
+        # A repeated attempt number is a copy of one observation, not another attempt.
+        if (case_id, language, attempt) in seen_attempts:
+            die(f"{prefix}: duplicate attempt {attempt} for {case_id} ({language})")
+        seen_attempts.add((case_id, language, attempt))
+        # A run under another install layout does not measure this case.
+        expected_install = case_by_id[case_id].get("install")
+        if item.get("installed_catalog") != expected_install:
+            die(
+                f"{prefix}.installed_catalog must be {expected_install!r}, "
+                f"the install layout routing case {case_id} assumes"
+            )
         status = item.get("status")
         if status not in ("executed", "not-run"):
             die(f"{prefix}.status must be 'executed' or 'not-run'")
@@ -158,7 +175,9 @@ def evaluate(
         "cases": case_results,
         "note": (
             "Aggregates recorded observations only. It does not run a client or "
-            "verify that the records are genuine. Not-run cells never pass."
+            "verify that the records are genuine. Each attempt number counts once, "
+            "every record must name the case's install layout, and not-run cells "
+            "never pass."
         ),
     }
 

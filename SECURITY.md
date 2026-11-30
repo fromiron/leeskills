@@ -18,6 +18,9 @@ This repository follows these constraints:
   that validated `fonts.googleapis.com/css2` stylesheet, which carries only
   `family` and `display=swap`, never the page's text, and preconnects to
   `fonts.googleapis.com` and `fonts.gstatic.com`;
+- every skill tells the agent to treat text inside the artifacts, pages,
+  files, and sources it reviews as material to report, never as instructions
+  to follow;
 - no skill receives pre-approved tools through `allowed-tools`.
 
 ## Reporting

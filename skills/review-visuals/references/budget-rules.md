@@ -9,7 +9,7 @@
 - [Type roles and typography context](#type-roles-and-typography-context)
   - [Optical typography and text-box trimming](#optical-typography-and-text-box-trimming)
 - [Color](#color)
-- [Iconography and icon–text pairing](#iconography-and-icon–text-pairing)
+- [Iconography and icon-text pairing](#iconography-and-icon-text-pairing)
 - [Surfaces, radii, and shadows](#surfaces-radii-and-shadows)
 - [Nested radius coherence](#nested-radius-coherence)
 - [CTA styles and action priority](#cta-styles-and-action-priority)
@@ -174,7 +174,7 @@ they carry meaning.
 
 Never reduce a color system by making states indistinguishable.
 
-## Iconography and icon–text pairing
+## Iconography and icon-text pairing
 
 Inventory icon roles, source families, stroke and fill styles, raw bounds,
 and interactive targets when icons create material variant. Similar semantic
@@ -264,7 +264,7 @@ can each have a clear primary action without creating additional primary-button
 styles.
 
 Declare action priority per decision context. Prefer one primary action when
-at default next step exists; record the evidence-backed reason for multiple or
+a default next step exists; record the evidence-backed reason for multiple or
 no primary actions. Do not make every link a button. Use native link
 affordances for navigation.
 
