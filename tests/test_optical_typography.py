@@ -87,7 +87,13 @@ class OpticalTypographyGuidanceTests(unittest.TestCase):
         fixture = read(ROOT / "evals" / "fixtures" / "optical-card-spacing.html")
         self.assertIn(".current h2 { margin: -6px", fixture)
         self.assertIn("text-box: trim-both cap alphabetic", fixture)
-        self.assertRegex(fixture, r"\.customer \{[^}]*overflow: hidden[^}]*text-box:")
+        # Both cards truncate the customer line; only the proposed card trims it,
+        # so trimming is the one difference behind the clipped descenders.
+        self.assertRegex(fixture, r"\.card \.customer \{[^}]*overflow: hidden[^}]*text-overflow: ellipsis")
+        self.assertRegex(fixture, r"\.proposed \.customer \{[^}]*text-box: trim-both cap alphabetic")
+        self.assertNotIn(".current .customer", fixture)
+        # The card grid fits a 320px viewport.
+        self.assertIn("minmax(min(18rem, 100%), 1fr)", fixture)
         self.assertIn('lang="ko"', fixture)
         self.assertIn('lang="ja"', fixture)
         self.assertNotRegex(fixture, r"(?m)^\s*\*\s*\{[^}]*text-box")
