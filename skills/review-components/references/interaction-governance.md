@@ -203,7 +203,10 @@ pushes content off-screen:
 
 - bound the container with a `max-height` in dynamic viewport units that
   subtracts the pinned offset and a margin at the far edge, such as
-  `max-height: calc(100dvh - max(1rem, 12dvh) - 1rem)`;
+  `max-height: calc(100dvh - max(1rem, 12dvh) - 1rem)`, with
+  `box-sizing: border-box` so the container's padding and border stay inside
+  that bound; under the default `content-box`, they are added to it and the
+  far edge can still leave the viewport;
 - scroll inside the region that grows, for example `overflow-y: auto` on the
   panel body, rather than letting the page or the pinned controls scroll;
 - where an on-screen keyboard can cover the container, test with the keyboard

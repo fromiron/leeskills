@@ -163,6 +163,7 @@ class ControlAnchorGuidanceTests(unittest.TestCase):
         for phrase in (
             "Centering a static confirmation or alert dialog is not a defect",
             "top: max(1rem, 12dvh); translate: -50% 0;",
+            "`box-sizing: border-box`",
             "overflow-y: auto",
             "change only the anchored edge",
             "`measured` only when",
