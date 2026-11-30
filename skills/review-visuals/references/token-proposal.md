@@ -67,6 +67,68 @@ from a direction is a design hypothesis. Follow
    actual font, fallback, script, language, size, weight, and role. Do not
    extrapolate one font's values across unrelated roles.
 
+## Typeface specimen posters
+
+When the proposal names typefaces, add an optional `typeface_specimens` array.
+The Typography section then opens with one poster card per typeface, above the
+type tables. A card is a preview of the proposal, so it uses only the
+proposal's own tokens:
+
+- `poster_surface` binds the card to color tokens in the same JSON:
+  `background` and `foreground`, and optionally `muted`, `border`, `display`
+  for the large glyph, and `radius` for a radius token. Semantic colors
+  resolve in their light (or default) mapping; bind a primitive for a fixed
+  surface.
+- `light_surface` and `light_text`, and `dark_surface` and `dark_text`, draw
+  regular and bold "Aa" pills on each surface. Give a pair only when the
+  proposal defines that theme; leave the dark pair out when the dark theme is
+  undecided rather than inventing one.
+- The validator requires 4.5:1 for every text pair and 3:1 for the display
+  glyph, and fails a pair whose contrast cannot be computed.
+- `headline_specimen` and `body_specimen` are the product's own copy, or
+  `{"from": "<typography primitive>"}` to reuse a primitive's specimen. Generic
+  typography slogans are rejected.
+- A Latin family shown on a Korean or Japanese page, or with Hangul, kana, or
+  kanji in its specimens, needs a `cjk_fallback` such as `Noto Sans KR` or
+  `Noto Sans JP`, or `scripts` that list what the family itself covers. A CSS
+  keyword such as `system-ui` is exempt.
+- `license` records a `name` and an `evidence_state` (`observed`, `inferred`,
+  or `unknown`). An observed license needs evidence. An unknown license needs
+  an open decision that names the family, so hosting and licensing are
+  settled before adoption.
+
+The card shows the family, its role badge and token, a large glyph sample
+(`Aa`, `Aa 가`, or `Aa あ`), the alphabet, numerals, `Il1O0` with tabular
+figures, the headline and body copy, the surface pills, and the designer,
+weights, delivery, and license. It does not draw tonal ramps behind small
+labels. The renderer adds cards only when `typeface_specimens` is present; it
+does not invent them from the type tables.
+
+## Font delivery
+
+`delivery` is `system`, `local` (self-hosted), or `google-fonts`. The page
+makes no network requests unless a typeface uses `google-fonts`.
+
+- Use `google-fonts` only for a family you have confirmed that Google Fonts
+  serves. A check on 2026-11-30 found Inter, Geist, Geist Mono, Cal Sans,
+  Plus Jakarta Sans, IBM Plex Sans, Noto Sans KR, and Noto Sans JP served, and
+  Satoshi, Berkeley Mono, and PP Neue Montreal not served. Catalogs change;
+  confirm again before relying on that list.
+- Never write a `fonts.googleapis.com` URL for a family Google Fonts does not
+  serve. Use `local` or `system`, record the license as `unknown` until it is
+  verified, and add an open decision for hosting and licensing.
+- `google_fonts_url` must start with `https://fonts.googleapis.com/css2?` and
+  may use only `family` (repeatable) and `display=swap`. The validator refuses
+  `text=`, which would send the page's own text to Google, as well as other
+  parameters, percent-encoding, and any family the specimen does not declare.
+- The rendered page then loads only that stylesheet and preconnects to
+  `fonts.googleapis.com` and `fonts.gstatic.com`. Opening it sends the
+  viewer's IP address and the font request to Google; the page says so above
+  the cards.
+- Self-hosted and system fonts show only on a device that has them; otherwise
+  the card falls back to the next font in its stack. Check the rendered card
+  on the platforms the product targets before reporting how a face looks.
+
 ## Build the page
 
 Prefer the data path, which keeps the page consistent and checkable:
@@ -84,7 +146,9 @@ Prefer the data path, which keeps the page consistent and checkable:
 2. Validate it. The validator rejects observed values without evidence,
    hypotheses without a rationale or outside new-system mode, references to
    undefined primitives, CSS values that could inject rules or load resources,
-   and computable contrast below the declared minimum:
+   computable contrast below the declared minimum, and specimen posters with
+   low contrast, placeholder copy, a missing CJK fallback, or an unsafe font
+   URL:
 
    ```bash
    python scripts/validate_token_proposal.py proposal.json
@@ -125,9 +189,12 @@ mapping context; the unknown marker instead of guessed values; the
 "Newly chosen" prefix on design hypotheses; the changes and
 decisions sections; semantic headings, table captions, keyboard-scrollable
 table regions, visible focus, reflow, reduced-motion behavior, and print
-readability; and no network requests. The template's own chrome follows the
-default budget in `SKILL.md`; do not add decorative gradients, glows, or
-shadows to it.
+readability; and no network requests other than the Google Fonts stylesheets
+of typefaces that opt into them. A hand-filled page stays fully offline: the
+validator allows those links only when it checks the page together with its
+proposal JSON. The template's own chrome follows the default budget in
+`SKILL.md`; do not add decorative gradients, glows, or shadows to it. Specimen
+posters take their colors and radius from the proposal, not from the chrome.
 
 When the user requested the files, write them where the user asked, or to an
 established project documentation or artifact directory; otherwise write

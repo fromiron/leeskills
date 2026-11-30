@@ -60,6 +60,45 @@ COLOR_COMPONENT = re.compile(r"^([+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?)(%|deg|g
 GAMUT_JND = 0.02
 GAMUT_EPSILON = 0.0001
 
+# Typeface specimen posters. A page stays offline unless a typeface opts into
+# Google Fonts; then only the stylesheet URL checked below and the two
+# preconnect origins may be loaded.
+DELIVERIES = ("system", "local", "google-fonts")
+GENERIC_STACKS = ("sans-serif", "serif", "monospace")
+CSS_GENERIC_FAMILIES = {
+    "system-ui", "ui-sans-serif", "ui-serif", "ui-monospace", "ui-rounded",
+    "sans-serif", "serif", "monospace", "cursive", "fantasy", "math", "emoji", "fangsong",
+}
+LICENSE_STATES = ("observed", "inferred", "unknown")
+SCRIPTS = ("latin", "hangul", "kana", "han")
+SPECIMEN_ID = re.compile(r"^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$")
+FAMILY_NAME = re.compile(r"^[A-Za-z0-9][A-Za-z0-9 .\-]{0,63}$")
+CSS_CUSTOM_PROPERTY = re.compile(r"^--[a-z][a-z0-9]*(?:-[a-z0-9]+)*$")
+WEIGHT_RANGE = re.compile(r"^(\d{1,4})\s*(?:\.\.|–|-)\s*(\d{1,4})$")
+GOOGLE_FONTS_CSS2 = "https://fonts.googleapis.com/css2?"
+GOOGLE_FONTS_PRECONNECT = ("https://fonts.googleapis.com", "https://fonts.gstatic.com")
+# Spaces are written as "+", so "%" is never needed; refusing it also refuses
+# percent-encoded tricks.
+GOOGLE_QUERY = re.compile(r"^[A-Za-z0-9+:;,.@=&]+$")
+GOOGLE_FAMILY = re.compile(r"^[A-Za-z0-9 ]{1,64}(?::[A-Za-z]{4}(?:,[A-Za-z]{4})*@[0-9.,;]{1,200})?$")
+TEXT_CONTRAST = 4.5
+DISPLAY_CONTRAST = 3.0
+HANGUL = re.compile(r"[ᄀ-ᇿ㄰-㆏가-힯]")
+KANA = re.compile(r"[぀-ヿｦ-ﾟ]")
+HAN = re.compile(r"[㐀-䶿一-鿿]")
+# Typography clichés that say nothing about the product. Matched as lowercase substrings.
+PLACEHOLDER_SPECIMENS = (
+    "a clean product starts with clean type",
+    "good typography is invisible",
+    "the quick brown fox",
+    "lorem ipsum",
+    "sphinx of black quartz",
+    "pack my box with five dozen",
+    "typography is the voice",
+    "design is not just what it looks like",
+    "hamburgefonstiv",
+)
+
 
 def die(message: str) -> NoReturn:
     print(f"error: {message}", file=sys.stderr)
@@ -384,6 +423,331 @@ def resolve_color(name: str, primitives: dict[str, Any], semantic: dict[str, Any
     if parse_color(value) is not None:
         return value
     return None
+
+
+def google_fonts_families(url: Any) -> tuple[list[str], str | None]:
+    """Check a Google Fonts CSS2 stylesheet URL; return its family names or a problem.
+
+    The query is split by hand: family values contain ";" (wght@400;700),
+    which some Python versions treat as a query separator.
+    """
+    if not isinstance(url, str) or not url.startswith(GOOGLE_FONTS_CSS2):
+        return [], f"must start with {GOOGLE_FONTS_CSS2}"
+    query = url[len(GOOGLE_FONTS_CSS2):]
+    if not query or not GOOGLE_QUERY.match(query):
+        return [], (
+            "the query may contain only letters, digits, and + : ; , . @ = & "
+            "(write spaces as +; no %, #, or whitespace)"
+        )
+    families: list[str] = []
+    display: list[str] = []
+    for part in query.split("&"):
+        name, separator, value = part.partition("=")
+        if not separator or not value:
+            return [], f"query part {part!r} must be name=value"
+        if name == "family":
+            family = value.replace("+", " ")
+            if not GOOGLE_FAMILY.match(family):
+                return [], f"family {family!r} must be a name with an optional axis list such as Inter:wght@400;700"
+            families.append(family.split(":", 1)[0])
+        elif name == "display":
+            display.append(value)
+        else:
+            return [], (
+                f"query parameter {name!r} is not allowed; use only family and display=swap "
+                "(text= would send the page's text to Google)"
+            )
+    if not families:
+        return [], "needs at least one family parameter"
+    if len(display) > 1 or (display and display[0] != "swap"):
+        return [], "display may appear once, as display=swap"
+    return families, None
+
+
+def font_stack(family: str, fallbacks: list[str], generic: str) -> str:
+    """A CSS font-family value; named families are quoted, CSS keywords are not."""
+    names = []
+    for name in [family, *fallbacks]:
+        if name in names:
+            continue
+        names.append(name)
+    parts = [name if name in CSS_GENERIC_FAMILIES else f'"{name}"' for name in names]
+    if generic not in names:
+        parts.append(generic)
+    return ", ".join(parts)
+
+
+def needed_scripts(texts: list[str], language: str) -> set[str]:
+    """CJK scripts a specimen card will show, from its text and the page language."""
+    needed = set()
+    if language == "ko":
+        needed.add("hangul")
+    if language == "ja":
+        needed.add("kana")
+    for text in texts:
+        if HANGUL.search(text):
+            needed.add("hangul")
+        if KANA.search(text):
+            needed.add("kana")
+        if HAN.search(text):
+            needed.add("han")
+    return needed
+
+
+def check_specimens(
+    data: dict[str, Any],
+    context: dict[str, Any],
+    errors: list[str],
+    warnings: list[str],
+) -> tuple[list[dict[str, Any]], list[str], list[dict[str, Any]]]:
+    """Check typeface specimen posters; return resolved cards, stylesheets, and contrast."""
+    specimens = data.get("typeface_specimens")
+    if specimens is None:
+        return [], [], []
+    if not isinstance(specimens, list):
+        errors.append("typeface_specimens must be an array")
+        return [], [], []
+    color_primitives = context["color_primitives"]
+    color_semantic = context["color_semantic"]
+    primitive_values = context["primitive_values"]
+    primitive_foundation = context["primitive_foundation"]
+    semantic_tokens = context["semantic_tokens"]
+    typography_primitives = context["typography_primitives"]
+    language = str(data.get("language", "")).lower().split("-")[0]
+    open_items = [item.lower() for item in (data.get("decisions") or {}).get("open") or [] if isinstance(item, str)]
+
+    resolved: list[dict[str, Any]] = []
+    stylesheets: list[str] = []
+    checks: list[dict[str, Any]] = []
+    seen: set[str] = set()
+    for index, item in enumerate(specimens):
+        prefix = f"typeface_specimens[{index}]"
+        if not isinstance(item, dict):
+            errors.append(f"{prefix} must be an object")
+            continue
+        start = len(errors)
+        ident = item.get("id")
+        if not isinstance(ident, str) or not SPECIMEN_ID.match(ident):
+            errors.append(f"{prefix}.id must be a lowercase slug such as sans")
+        elif ident in seen:
+            errors.append(f"{prefix}: duplicate id {ident!r}")
+        else:
+            seen.add(ident)
+        family = item.get("family")
+        if not isinstance(family, str) or not FAMILY_NAME.match(family):
+            errors.append(f"{prefix}.family must be a font family name of letters, digits, spaces, dots, or hyphens")
+            family = None
+        label = item.get("category_label")
+        if not non_empty_string(label) or len(label) > 32:
+            errors.append(f"{prefix}.category_label must be a short role label such as UI Sans")
+        token_ref = item.get("token_ref")
+        typography_names = {
+            name for name, foundation in primitive_foundation.items() if foundation == "typography"
+        } | {name for name, token in semantic_tokens.items() if token["_foundation"] == "typography"}
+        if not isinstance(token_ref, str) or not (
+            token_ref in typography_names or CSS_CUSTOM_PROPERTY.match(token_ref)
+        ):
+            errors.append(f"{prefix}.token_ref must name a typography token in this proposal or a CSS custom property such as --font-sans")
+
+        delivery = item.get("delivery", "local")
+        if delivery not in DELIVERIES:
+            errors.append(f"{prefix}.delivery must be one of {list(DELIVERIES)}")
+        generic = item.get("generic", "sans-serif")
+        if generic not in GENERIC_STACKS:
+            errors.append(f"{prefix}.generic must be one of {list(GENERIC_STACKS)}")
+            generic = "sans-serif"
+        fallbacks = item.get("cjk_fallback", [])
+        if not isinstance(fallbacks, list) or not all(
+            isinstance(name, str) and FAMILY_NAME.match(name) for name in fallbacks
+        ):
+            errors.append(f"{prefix}.cjk_fallback must be an array of font family names")
+            fallbacks = []
+        scripts = item.get("scripts", [])
+        if not isinstance(scripts, list) or not all(script in SCRIPTS for script in scripts):
+            errors.append(f"{prefix}.scripts must list scripts from {list(SCRIPTS)}")
+            scripts = []
+
+        url = item.get("google_fonts_url")
+        if delivery == "google-fonts":
+            families, problem = google_fonts_families(url)
+            if problem:
+                errors.append(f"{prefix}.google_fonts_url {problem}")
+            elif family:
+                if family not in families:
+                    errors.append(f"{prefix}.google_fonts_url must request {family!r}")
+                extra = sorted(set(families) - {family, *fallbacks})
+                if extra:
+                    errors.append(
+                        f"{prefix}.google_fonts_url requests {', '.join(extra)}, which this specimen does not declare"
+                    )
+                if url not in stylesheets:
+                    stylesheets.append(url)
+        elif url is not None:
+            errors.append(
+                f'{prefix}.google_fonts_url is only allowed with "delivery": "google-fonts"; '
+                "a family Google Fonts does not serve uses local or system delivery"
+            )
+
+        weights = item.get("weights")
+        weight_values: list[int] = []
+        if isinstance(weights, list) and weights and all(
+            isinstance(weight, int) and not isinstance(weight, bool) and 1 <= weight <= 1000 for weight in weights
+        ) and len(set(weights)) == len(weights):
+            weight_values = sorted(weights)
+            weights_text = " · ".join(str(weight) for weight in weight_values)
+        elif isinstance(weights, str) and WEIGHT_RANGE.match(weights.strip()):
+            low, high = (int(part) for part in WEIGHT_RANGE.match(weights.strip()).groups())
+            if not 1 <= low < high <= 1000:
+                errors.append(f"{prefix}.weights range must rise within 1–1000")
+            weight_values = [low, high]
+            weights_text = f"{low}–{high}"
+        else:
+            errors.append(f"{prefix}.weights must be an array of unique weights from 1 to 1000 or a range such as 400..700")
+            weights_text = ""
+        if "designer" in item and not non_empty_string(item["designer"]):
+            errors.append(f"{prefix}.designer must be a non-empty string when present")
+
+        license_ = item.get("license")
+        if not isinstance(license_, dict) or not non_empty_string(license_.get("name")):
+            errors.append(f"{prefix}.license must be an object with a name")
+            license_ = {}
+        state = license_.get("evidence_state")
+        if license_ and state not in LICENSE_STATES:
+            errors.append(f"{prefix}.license.evidence_state must be one of {list(LICENSE_STATES)}")
+        license_evidence = license_.get("evidence", [])
+        if not string_list(license_evidence):
+            errors.append(f"{prefix}.license.evidence must be an array of strings")
+        elif state == "observed" and not license_evidence:
+            errors.append(f"{prefix}.license: an observed license requires evidence")
+        if license_ and (state == "unknown" or license_.get("name") == UNKNOWN) and family:
+            if not any(family.lower() in entry for entry in open_items):
+                errors.append(
+                    f"{prefix}.license is unknown; add an open decision that names {family!r} "
+                    "so its hosting and license are settled before adoption"
+                )
+
+        texts: dict[str, str] = {}
+        for field in ("headline_specimen", "body_specimen"):
+            value = item.get(field)
+            if isinstance(value, dict) and set(value) == {"from"}:
+                source = value["from"]
+                text = typography_primitives.get(source, {}).get("specimen") if isinstance(source, str) else None
+                if not non_empty_string(text):
+                    errors.append(f"{prefix}.{field}.from must name a typography primitive that has a specimen")
+                    continue
+                value = text
+            if not non_empty_string(value):
+                errors.append(f"{prefix}.{field} must be product copy or {{\"from\": <typography primitive>}}")
+                continue
+            lowered = value.lower()
+            cliche = next((phrase for phrase in PLACEHOLDER_SPECIMENS if phrase in lowered), None)
+            if cliche:
+                errors.append(
+                    f"{prefix}.{field} reads like a generic typography placeholder ({cliche!r}); "
+                    "use the product's own copy"
+                )
+            texts[field] = value
+
+        if family and family not in CSS_GENERIC_FAMILIES:
+            needed = needed_scripts(list(texts.values()), language)
+            if needed - set(scripts) and not fallbacks:
+                errors.append(
+                    f"{prefix}: the card shows {', '.join(sorted(needed - set(scripts)))} text; pair {family!r} "
+                    "with a cjk_fallback such as a Noto Sans KR or JP stack, or list the scripts the family covers"
+                )
+
+        surface = item.get("poster_surface")
+        colors: dict[str, str] = {}
+        radius = None
+        if not isinstance(surface, dict):
+            errors.append(f"{prefix}.poster_surface must be an object that binds the card to color tokens")
+            surface = {}
+
+        def bind(field: str, theme: str) -> None:
+            name = surface.get(field)
+            target = name if name in color_primitives else (
+                context_target(name, theme, color_semantic) if name in color_semantic else None
+            )
+            if not isinstance(name, str) or (name not in color_primitives and name not in color_semantic):
+                errors.append(f"{prefix}.poster_surface.{field} must name a color token in this proposal")
+                return
+            value = color_primitives.get(target) if isinstance(target, str) else None
+            if value in (None, UNKNOWN) or parse_color(value) is None:
+                errors.append(
+                    f"{prefix}.poster_surface.{field} ({name}) has no known hex, rgb(), or oklch() value in the {theme} context"
+                )
+                return
+            colors[field] = value
+
+        for field in ("background", "foreground"):
+            bind(field, "light")
+        for field in ("muted", "border", "display"):
+            if field in surface:
+                bind(field, "light")
+        for pair, theme in ((("light_surface", "light_text"), "light"), (("dark_surface", "dark_text"), "dark")):
+            present = [field for field in pair if field in surface]
+            if len(present) == 1:
+                errors.append(f"{prefix}.poster_surface needs both {pair[0]} and {pair[1]}, or neither")
+            elif present:
+                for field in pair:
+                    bind(field, theme)
+        if "radius" in surface:
+            name = surface["radius"]
+            target = name
+            token = semantic_tokens.get(name) if isinstance(name, str) else None
+            if token is not None and token["_foundation"] == "radius":
+                references = token.get("references") or {}
+                target = references.get("default") or next(iter(references.values()), None)
+            if not isinstance(name, str) or (
+                primitive_foundation.get(target) != "radius"
+            ):
+                errors.append(f"{prefix}.poster_surface.radius must name a radius token in this proposal")
+            elif primitive_values.get(target) in (None, UNKNOWN):
+                errors.append(f"{prefix}.poster_surface.radius ({name}) has no known value")
+            else:
+                radius = primitive_values[target]
+
+        pairs = [
+            ("foreground", "background", TEXT_CONTRAST),
+            ("muted", "background", TEXT_CONTRAST),
+            ("display", "background", DISPLAY_CONTRAST),
+            ("light_text", "light_surface", TEXT_CONTRAST),
+            ("dark_text", "dark_surface", TEXT_CONTRAST),
+        ]
+        for front, back, minimum in pairs:
+            if front not in colors or back not in colors:
+                continue
+            ratio = contrast_ratio(colors[front], colors[back])
+            entry = {
+                "specimen": ident, "foreground": surface[front], "background": surface[back],
+                "ratio": ratio, "minimum": minimum,
+                "status": "unknown" if ratio is None else ("pass" if ratio >= minimum else "fail"),
+            }
+            checks.append(entry)
+            if ratio is None:
+                errors.append(
+                    f"{prefix}.poster_surface: contrast of {front} on {back} cannot be computed; "
+                    "use opaque colors"
+                )
+            elif ratio < minimum:
+                errors.append(
+                    f"{prefix}.poster_surface: {front} ({surface[front]}) on {back} ({surface[back]}) "
+                    f"is {ratio}:1, below {minimum}:1"
+                )
+
+        stack = font_stack(family, fallbacks, generic) if family else ""
+        if stack and css_value_error(stack):
+            errors.append(f"{prefix}: the font stack {css_value_error(stack)}")
+        if len(errors) == start:
+            resolved.append({
+                "id": ident, "family": family, "stack": stack, "category_label": label,
+                "token_ref": token_ref, "delivery": delivery, "weights": weight_values,
+                "weights_text": weights_text, "designer": item.get("designer"),
+                "license": {"name": license_.get("name"), "evidence_state": state},
+                "colors": colors, "radius": radius, "headline": texts.get("headline_specimen"),
+                "body": texts.get("body_specimen"), "basis": item.get("basis", "observed"),
+            })
+    return resolved, stylesheets, checks
 
 
 def check_preferences(preferences: Any, approach: str, errors: list[str]) -> dict[str, dict[str, Any]]:
@@ -733,6 +1097,29 @@ def validate(data: dict[str, Any]) -> dict[str, Any]:
                     f"{' or '.join(filled)}; remove that mapping instead of filling it"
                 )
 
+    typography_primitives = {
+        item["name"]: item
+        for item in (foundations.get("typography") or {}).get("primitives", [])
+        if isinstance(item, dict) and isinstance(item.get("name"), str)
+    }
+    specimens, font_stylesheets, specimen_contrast = check_specimens(
+        data,
+        {
+            "color_primitives": color_primitives,
+            "color_semantic": color_semantic,
+            "primitive_values": primitive_values,
+            "primitive_foundation": primitive_foundation,
+            "semantic_tokens": semantic_tokens,
+            "typography_primitives": typography_primitives,
+        },
+        errors,
+        warnings,
+    )
+    for index, item in enumerate(data.get("typeface_specimens") or []):
+        if isinstance(item, dict):
+            label = f"typeface:{item.get('id')}"
+            check_basis(item, f"typeface_specimens[{index}]", label, True, mode, errors, hypotheses, citations)
+
     for prefix, label, cited in citations:
         if not isinstance(cited, list) or not cited or not all(isinstance(entry, str) for entry in cited):
             errors.append(f"{prefix}.based_on must be a non-empty array of question IDs")
@@ -815,7 +1202,17 @@ def validate(data: dict[str, Any]) -> dict[str, Any]:
         "color_formats": formats,
         "approach": approach,
         "choices": choices,
+        "specimens": specimens,
+        "font_stylesheets": font_stylesheets,
+        "specimen_contrast": specimen_contrast,
     }
+
+
+# Attributes that make a browser fetch a URL. <a href> navigates only when
+# followed, so it is not a resource load.
+RESOURCE_ATTRIBUTES = ("src", "href", "srcset", "imagesrcset", "data", "poster", "action", "formaction", "background")
+REMOTE_URL = re.compile(r"(?:^|[\s,])(?:[a-z][a-z0-9+.\-]*:)?//", re.I)
+REMOTE_CSS = re.compile(r"@import|url\(\s*[\"']?\s*(?:[a-z][a-z0-9+.\-]*:)?//", re.I)
 
 
 class _PageScan(HTMLParser):
@@ -824,7 +1221,10 @@ class _PageScan(HTMLParser):
         self.lang = ""
         self.title = ""
         self.status = ""
+        self.problems: list[str] = []
+        self.remote_links: list[dict[str, Any]] = []
         self._in_title = False
+        self._in_style = False
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         attributes = dict(attrs)
@@ -834,17 +1234,40 @@ class _PageScan(HTMLParser):
             self.status = attributes.get("data-proposal-status") or ""
         elif tag == "title":
             self._in_title = True
+        elif tag == "style":
+            self._in_style = True
+        elif tag == "base":
+            self.problems.append("<base> is not allowed; it redirects every relative URL on the page")
+        if REMOTE_CSS.search(attributes.get("style") or ""):
+            self.problems.append(f"a style attribute on <{tag}> loads an external resource")
+        if tag == "a":
+            return
+        for name in RESOURCE_ATTRIBUTES:
+            value = attributes.get(name)
+            if not value or not REMOTE_URL.search(value.strip()):
+                continue
+            if tag == "link" and name == "href":
+                self.remote_links.append(attributes)
+            else:
+                self.problems.append(f"<{tag} {name}> loads an external resource: {value[:80]}")
 
     def handle_endtag(self, tag: str) -> None:
         if tag == "title":
             self._in_title = False
+        elif tag == "style":
+            self._in_style = False
 
     def handle_data(self, data: str) -> None:
         if self._in_title:
             self.title += data
+        if self._in_style and REMOTE_CSS.search(data):
+            self.problems.append("a <style> block loads an external resource with @import or url()")
 
 
-def validate_html(text: str) -> dict[str, Any]:
+def validate_html(text: str, font_stylesheets: list[str] | tuple[str, ...] = ()) -> dict[str, Any]:
+    """Check a proposal page. External resources are refused, except the Google
+    Fonts stylesheets the proposal JSON declared and validated, plus their two
+    preconnect origins."""
     errors: list[str] = []
     placeholders = sorted(set(PLACEHOLDER.findall(text)))
     if placeholders:
@@ -857,9 +1280,24 @@ def validate_html(text: str) -> dict[str, Any]:
         errors.append("<title> must not be empty")
     if scan.status != "proposed":
         errors.append('<body data-proposal-status="proposed"> is required until owners adopt the tokens')
-    if re.search(r"<(?:link|script|img|iframe)[^>]+(?:src|href)\s*=\s*[\"']?(?:https?:)?//", text, re.I):
-        errors.append("the page must not load external resources")
-    return {"valid": not errors, "errors": errors, "placeholders": placeholders}
+    for problem in scan.problems:
+        errors.append(f"the page must not load external resources: {problem}")
+    allowed = {url for url in font_stylesheets if google_fonts_families(url)[1] is None}
+    loaded = []
+    for attributes in scan.remote_links:
+        rels = set((attributes.get("rel") or "").lower().split())
+        href = (attributes.get("href") or "").strip()
+        if allowed and rels == {"preconnect"} and href in GOOGLE_FONTS_PRECONNECT:
+            continue
+        if rels == {"stylesheet"} and href in allowed:
+            loaded.append(href)
+            continue
+        if href.startswith("https://fonts.googleapis.com") and not allowed:
+            reason = "Google Fonts links are allowed only for typefaces whose proposal opts into google-fonts delivery"
+        else:
+            reason = "only the declared Google Fonts stylesheets and their preconnect origins may load"
+        errors.append(f"the page must not load external resources: <link rel=\"{' '.join(sorted(rels))}\" href=\"{href[:80]}\">; {reason}")
+    return {"valid": not errors, "errors": errors, "placeholders": placeholders, "font_stylesheets": sorted(set(loaded))}
 
 
 def parse_args() -> argparse.Namespace:
@@ -887,7 +1325,9 @@ def main() -> int:
             text = args.html.read_text(encoding="utf-8")
         except FileNotFoundError:
             die(f"file not found: {args.html}")
-        result["html"] = validate_html(text)
+        # Only a proposal that opts into Google Fonts can allow its stylesheets;
+        # a page checked on its own stays offline.
+        result["html"] = validate_html(text, result.get("proposal", {}).get("font_stylesheets", []))
         hypotheses = result.get("proposal", {}).get("hypothesis_values", [])
         marked = len(re.findall(r'data-basis="hypothesis"', text))
         if hypotheses and marked < len(hypotheses):

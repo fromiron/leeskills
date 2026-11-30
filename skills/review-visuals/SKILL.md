@@ -165,6 +165,10 @@ token definitions or a proposal page, or explicitly chooses that deliverable.
 Then read [references/token-proposal.md](references/token-proposal.md) for the
 normalize and new-system evidence gates, token decisions, the
 write → validate → render → inspect procedure, and the page requirements.
+The same reference covers optional typeface specimen posters, which draw each
+proposed typeface with the proposal's own color and radius tokens, and font
+delivery: the page stays offline unless a typeface opts into Google Fonts for
+a family Google Fonts actually serves.
 
 Before proposing token values, choose how to gather the direction. If the
 request does not say, ask the approach question from

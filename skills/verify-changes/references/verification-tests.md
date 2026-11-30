@@ -203,7 +203,9 @@ When a shared token system or token documentation page was proposed:
 4. reject unresolved template placeholders; use an explicit `unknown` entry
    when evidence is missing;
 5. confirm that the single HTML artifact has no external runtime dependencies
-   or network requests;
+   or network requests, except Google Fonts stylesheets for typefaces whose
+   proposal explicitly sets `"delivery": "google-fonts"`; those links carry
+   only `family` and `display=swap`, never `text=`;
 6. inspect headings, table captions, keyboard focus, wide and narrow reflow,
    reduced motion, and print output;
 7. confirm that the artifact labels recommendations as proposals rather than

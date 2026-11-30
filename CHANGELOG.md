@@ -64,10 +64,39 @@ runs are not release evidence.
   the `custom` test id only in a structured report. Trigger queries in three
   languages and a routing case use the fixture.
 
+### Typeface specimen posters and opt-in Google Fonts
+
+- `review-visuals` token proposals accept an optional `typeface_specimens`
+  array. The Typography section then opens with one poster per typeface,
+  drawn with the proposal's own surface, text, and radius tokens. A poster
+  shows the role badge and token, a large `Aa` (with `가` or `あ` on Korean
+  and Japanese pages), the alphabet, numerals, `Il1O0` with tabular figures,
+  product headline and body copy, regular and bold pills on each surface the
+  proposal defines, and the designer, weights, delivery, and license. Posters
+  appear only when specimens are given, and a dark pill pair only when the
+  proposal defines a dark theme.
+- The validator checks each poster: 4.5:1 for text pairs and 3:1 for the
+  display glyph, failing a pair whose contrast it cannot compute; product copy
+  instead of typography slogans; a CJK fallback or declared script coverage
+  for a Latin family on Korean or Japanese pages; and an open decision for an
+  unknown license.
+- Pages stay offline unless a typeface sets `"delivery": "google-fonts"`. Its
+  `fonts.googleapis.com/css2` URL may carry only `family` and `display=swap`;
+  `text=`, which would send page text to Google, other parameters,
+  percent-encoding, other hosts, and undeclared families are refused. The HTML
+  check allows that stylesheet and the two preconnect origins only when it
+  reads the page with its proposal JSON. It now also refuses external
+  resources in `<style>`, `style` attributes, and `srcset`, and refuses
+  `<base>`.
+- The new-system example adds an offline poster. `SECURITY.md` and the
+  `verify-changes` token proposal test describe the opt-in exception. Three
+  output evals cover text exfiltration, low-contrast or slogan posters, and
+  CJK fallbacks.
+
 ### Tests
 
-- Added `tests/test_control_anchor_stability.py` and
-  `tests/test_optical_typography.py`.
+- Added `tests/test_control_anchor_stability.py`,
+  `tests/test_optical_typography.py`, and `tests/test_typeface_specimens.py`.
 
 ## [0.8.0] - 2026-11-14
 

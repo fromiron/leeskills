@@ -13,6 +13,11 @@ This repository follows these constraints:
 - scripts do not mutate product files unless an explicit output path is given;
 - install operations refuse to overwrite an existing skill unless `--force`
   is supplied;
+- a generated token proposal page makes no network requests unless a
+  typeface in its proposal opts into Google Fonts; the page then loads only
+  that validated `fonts.googleapis.com/css2` stylesheet, which carries only
+  `family` and `display=swap`, never the page's text, and preconnects to
+  `fonts.googleapis.com` and `fonts.gstatic.com`;
 - no skill receives pre-approved tools through `allowed-tools`.
 
 ## Reporting

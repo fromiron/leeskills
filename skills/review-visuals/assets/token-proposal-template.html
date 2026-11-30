@@ -583,6 +583,92 @@
     .type-values dt { color: var(--c-muted); }
     .type-values dd { font-family: var(--font-mono); }
 
+    /* Typeface specimen posters. A poster previews proposed tokens: its
+       surface, text, radius, and font come from the proposal through inline
+       custom properties (--poster-*, --pill-*), not from this page's chrome.
+       No shadows; a hairline border only when the proposal names one. */
+    .posters {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(19rem, 100%), 1fr));
+      gap: var(--space-4);
+      margin-top: var(--space-4);
+    }
+
+    .poster {
+      --preview-hero: clamp(4rem, 2.5rem + 4vw, 6rem);
+      display: grid;
+      gap: var(--space-4);
+      align-content: start;
+      min-width: 0;
+      padding: var(--space-5);
+      border: 1px solid var(--poster-line, transparent);
+      border-radius: var(--poster-radius, var(--radius-surface));
+      background: var(--poster-bg);
+      color: var(--poster-fg);
+      font-family: var(--poster-font);
+    }
+
+    .poster :is(h4, p, dl, dd) { margin: 0; }
+
+    .poster-top,
+    .poster-label,
+    .poster-facts dt {
+      font-family: var(--font-mono);
+      font-size: var(--text-small);
+      color: var(--poster-muted, var(--poster-fg));
+    }
+
+    .poster-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-2); }
+    .poster-labels { display: inline-flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; }
+    .poster-badge { padding: 1px var(--space-2); border: 1px solid currentColor; border-radius: 999px; text-transform: uppercase; letter-spacing: 0.06em; }
+    .poster-token { color: inherit; }
+    .poster-family { font-size: var(--text-heading); font-weight: 600; line-height: 1.3; overflow-wrap: anywhere; }
+
+    .poster-hero {
+      font-size: var(--preview-hero);
+      font-weight: 600;
+      line-height: 1;
+      color: var(--poster-display, var(--poster-fg));
+    }
+
+    /* Latin-only glyphs trim to cap height and baseline where supported; a
+       Korean or Japanese hero keeps its line box so no glyph is cut. */
+    .poster-hero.is-latin { text-box: trim-both cap alphabetic; }
+
+    .poster-block { display: grid; gap: var(--space-1); }
+    /* Wide uppercase tracking suits Latin labels only. */
+    html:lang(en) .poster-label { text-transform: uppercase; letter-spacing: 0.06em; }
+    .poster-glyphs { font-size: var(--text-body); line-height: 1.5; overflow-wrap: anywhere; }
+    .poster-tnum { font-variant-numeric: tabular-nums; }
+    .poster-headline { font-size: var(--text-title); font-weight: 600; line-height: 1.25; overflow-wrap: anywhere; }
+    .poster-body { font-size: var(--text-body); line-height: 1.6; }
+    .poster-polarity { display: flex; flex-wrap: wrap; gap: var(--space-4); }
+    .poster-pair { display: grid; gap: var(--space-1); }
+    .poster-pills { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+
+    .poster-pill {
+      display: inline-flex;
+      align-items: center;
+      min-height: 2.5rem;
+      padding: 0 var(--space-3);
+      border: 1px solid var(--pill-fg);
+      border-radius: 999px;
+      background: var(--pill-bg);
+      color: var(--pill-fg);
+      font-size: var(--text-heading);
+      font-weight: var(--pill-weight);
+    }
+
+    .poster-facts {
+      display: grid;
+      gap: var(--space-1);
+      padding-top: var(--space-3);
+      border-top: 1px solid var(--poster-line, currentColor);
+      font-size: var(--text-small);
+    }
+
+    .poster-facts div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-1) var(--space-3); }
+
     /* Layout frames */
     .frames {
       display: grid;
@@ -703,7 +789,7 @@
       .sidebar { position: static; padding: 0 0 var(--space-5); }
       .panel { margin: 0; padding: 0; }
       .table-wrap, .ramp { overflow: visible; }
-      tr, .stage, .frame, .decision, .stat, .ramp-group { break-inside: avoid; }
+      tr, .stage, .frame, .decision, .stat, .ramp-group, .poster { break-inside: avoid; }
       h2, h3, h4 { break-after: avoid; }
       * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     }
@@ -1105,7 +1191,27 @@
     "open_count": "Open values",
     "space_note": "Bars are drawn at the proposed size, capped at 160 px.",
     "radius_note": "Each corner is drawn with the proposed radius.",
-    "ramp_label": "Palette"
+    "ramp_label": "Palette",
+    "posters_title": "Typeface specimens",
+    "posters_intro": "Each card draws a proposed typeface on the proposal's own surface, text, and radius tokens. The cards preview the proposal; they are not adopted styles.",
+    "poster_glyphs": "Glyphs",
+    "poster_headline": "Headline",
+    "poster_body": "Body",
+    "poster_light": "Light surface",
+    "poster_dark": "Dark surface",
+    "poster_designer": "Designer",
+    "poster_weights": "Weights",
+    "poster_delivery": "Delivery",
+    "poster_license": "License",
+    "delivery_system": "System font",
+    "delivery_local": "Self-hosted",
+    "delivery_google_fonts": "Google Fonts",
+    "state_observed": "observed",
+    "state_inferred": "inferred",
+    "poster_hero_cjk": "",
+    "poster_cjk_line": "",
+    "poster_network_note": "Cards delivered by Google Fonts load their font from fonts.googleapis.com and fonts.gstatic.com, which sends the viewer's IP address and the font request to Google. The rest of the page makes no network requests.",
+    "poster_local_note": "Self-hosted and system fonts appear only when they are installed on the device showing this page; otherwise a card falls back to the next font in its stack."
   },
   "ko": {
     "skip": "토큰 제안 본문으로 건너뛰기",
@@ -1232,7 +1338,27 @@
     "open_count": "미확정 값",
     "space_note": "막대는 제안 크기 그대로 그리며, 최대 160px까지 표시합니다.",
     "radius_note": "각 모서리는 제안한 반경으로 그렸습니다.",
-    "ramp_label": "팔레트"
+    "ramp_label": "팔레트",
+    "posters_title": "서체 견본",
+    "posters_intro": "각 카드는 제안한 서체를 이 제안서의 표면·글자·모서리 토큰 위에 그립니다. 카드는 제안을 미리 보여 줄 뿐, 채택된 스타일이 아닙니다.",
+    "poster_glyphs": "글리프",
+    "poster_headline": "제목",
+    "poster_body": "본문",
+    "poster_light": "밝은 표면",
+    "poster_dark": "어두운 표면",
+    "poster_designer": "디자이너",
+    "poster_weights": "굵기",
+    "poster_delivery": "제공 방식",
+    "poster_license": "라이선스",
+    "delivery_system": "시스템 글꼴",
+    "delivery_local": "자체 호스팅",
+    "delivery_google_fonts": "Google Fonts",
+    "state_observed": "확인됨",
+    "state_inferred": "추정",
+    "poster_hero_cjk": "가",
+    "poster_cjk_line": "가나다라마바사 아자차카타파하",
+    "poster_network_note": "제공 방식이 Google Fonts인 카드는 fonts.googleapis.com과 fonts.gstatic.com에서 글꼴을 불러오며, 이때 보는 사람의 IP 주소와 글꼴 요청이 Google로 전송됩니다. 페이지의 나머지 부분은 네트워크 요청을 하지 않습니다.",
+    "poster_local_note": "자체 호스팅 글꼴과 시스템 글꼴은 이 페이지를 보는 기기에 설치된 경우에만 보입니다. 없으면 카드는 글꼴 목록의 다음 글꼴로 표시됩니다."
   },
   "ja": {
     "skip": "トークン提案の本文へ移動",
@@ -1359,7 +1485,27 @@
     "open_count": "未確定の値",
     "space_note": "バーは提案サイズのまま描画し、最大160pxまで表示します。",
     "radius_note": "各角は提案した角丸で描画しています。",
-    "ramp_label": "パレット"
+    "ramp_label": "パレット",
+    "posters_title": "書体見本",
+    "posters_intro": "各カードは、提案した書体をこの提案の面・文字・角丸トークンで描きます。カードは提案のプレビューであり、採用済みのスタイルではありません。",
+    "poster_glyphs": "グリフ",
+    "poster_headline": "見出し",
+    "poster_body": "本文",
+    "poster_light": "明るい面",
+    "poster_dark": "暗い面",
+    "poster_designer": "デザイナー",
+    "poster_weights": "ウェイト",
+    "poster_delivery": "配信方法",
+    "poster_license": "ライセンス",
+    "delivery_system": "システムフォント",
+    "delivery_local": "セルフホスト",
+    "delivery_google_fonts": "Google Fonts",
+    "state_observed": "確認済み",
+    "state_inferred": "推定",
+    "poster_hero_cjk": "あ",
+    "poster_cjk_line": "あいうえお アイウエオ 漢字",
+    "poster_network_note": "配信方法が Google Fonts のカードは fonts.googleapis.com と fonts.gstatic.com からフォントを読み込み、閲覧者の IP アドレスとフォントのリクエストが Google に送られます。ページのその他の部分はネットワーク通信を行いません。",
+    "poster_local_note": "セルフホストのフォントとシステムフォントは、このページを表示している端末にインストールされている場合にのみ表示されます。ない場合は、フォント指定の次のフォントで表示されます。"
   }
 }
   </script>

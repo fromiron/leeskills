@@ -21,6 +21,7 @@ sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from validate_token_proposal import (  # noqa: E402
+    CSS_GENERIC_FAMILIES,
     FOUNDATIONS,
     TYPE_FIELDS,
     UNKNOWN,
@@ -420,6 +421,88 @@ class Page:
             "color", self.sub("primitives", primitives, "color_formats_note") + self.sub("semantic", semantic),
         )
 
+    def posters(self) -> str:
+        """Typeface specimen posters drawn with the proposal's own color and radius tokens."""
+        specimens = self.report.get("specimens") or []
+        if not specimens:
+            return ""
+        total = len(specimens)
+        cards = "".join(self.poster(index, total, spec) for index, spec in enumerate(specimens, start=1))
+        notes = []
+        if any(spec["delivery"] == "google-fonts" for spec in specimens):
+            notes.append(f'<p class="muted-small">{self.t("poster_network_note")}</p>')
+        if any(spec["delivery"] != "google-fonts" and spec["family"] not in CSS_GENERIC_FAMILIES for spec in specimens):
+            notes.append(f'<p class="muted-small">{self.t("poster_local_note")}</p>')
+        return (
+            f'<div class="sub"><h3>{self.t("posters_title")}</h3><p>{self.t("posters_intro")}</p>'
+            f'{"".join(notes)}<div class="posters">{cards}</div></div>'
+        )
+
+    def poster(self, index: int, total: int, spec: dict[str, Any]) -> str:
+        colors = spec["colors"]
+        ident = f'poster-{spec["id"]}'
+        style = self.style(
+            poster_bg=colors["background"], poster_fg=colors["foreground"], poster_muted=colors.get("muted"),
+            poster_line=colors.get("border"), poster_display=colors.get("display"), poster_radius=spec.get("radius"),
+            poster_font=spec["stack"],
+        )
+        cjk = self.s.get("poster_hero_cjk", "") if self.question_language in ("ko", "ja") else ""
+        hero_class = "poster-hero" if cjk else "poster-hero is-latin"
+        hero = "Aa" + (f" {escape(cjk)}" if cjk else "")
+        marker = ""
+        if spec["basis"] == "hypothesis":
+            marker = f' <span class="tag" data-basis="hypothesis">{self.t("hypothesis")}</span>'
+        cjk_line = self.s.get("poster_cjk_line", "") if self.question_language in ("ko", "ja") else ""
+        glyphs = (
+            "ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz<br>0123456789 &amp;@#%?!"
+            '<br><span class="poster-tnum">Il1O0 · 0123456789</span>'
+            + (f"<br>{escape(cjk_line)}" if cjk_line else "")
+        )
+        weights = spec["weights"]
+        bold = max(weights) if weights and max(weights) >= 600 else 700
+        pills = []
+        for theme in ("light", "dark"):
+            if f"{theme}_surface" not in colors:
+                continue
+            chips = "".join(
+                f'<span class="poster-pill" style="{self.style(pill_bg=colors[theme + "_surface"], pill_fg=colors[theme + "_text"], pill_weight=str(weight))}">'
+                f"Aa {weight}</span>"
+                for weight in (400, bold)
+            )
+            pills.append(
+                f'<div class="poster-pair"><p class="poster-label">{self.t("poster_" + theme)}</p>'
+                f'<div class="poster-pills">{chips}</div></div>'
+            )
+        polarity = f'<div class="poster-polarity">{"".join(pills)}</div>' if pills else ""
+        license_ = spec["license"]
+        state = license_.get("evidence_state")
+        state_label = self.t("unknown") if state == "unknown" else self.t(f"state_{state}")
+        facts = []
+        if spec.get("designer"):
+            facts.append(("poster_designer", escape(spec["designer"])))
+        facts.append(("poster_weights", escape(spec["weights_text"])))
+        facts.append(("poster_delivery", self.t("delivery_" + spec["delivery"].replace("-", "_"))))
+        if license_.get("name") == UNKNOWN:
+            facts.append(("poster_license", self.unknown()))
+        else:
+            facts.append(("poster_license", f"{escape(license_['name'])} [{state_label}]"))
+        rows = "".join(f"<div><dt>{self.t(key)}</dt><dd>{value}</dd></div>" for key, value in facts)
+        return (
+            f'<article class="poster" style="{style}" aria-labelledby="{ident}">'
+            f'<div class="poster-top"><span>{index:02d} / {total:02d}</span><span class="poster-labels">'
+            f'<span class="poster-badge">{escape(spec["category_label"])}</span>'
+            f'<code class="poster-token">{escape(spec["token_ref"])}</code></span></div>'
+            f'<h4 class="poster-family" id="{ident}">{escape(spec["family"])}{marker}</h4>'
+            f'<p class="{hero_class}" aria-hidden="true">{hero}</p>'
+            f'<div class="poster-block"><p class="poster-label">{self.t("poster_glyphs")}</p>'
+            f'<p class="poster-glyphs">{glyphs}</p></div>'
+            f'<div class="poster-block"><p class="poster-label">{self.t("poster_headline")}</p>'
+            f'<p class="poster-headline">{escape(spec["headline"])}</p></div>'
+            f'<div class="poster-block"><p class="poster-label">{self.t("poster_body")}</p>'
+            f'<p class="poster-body">{escape(spec["body"])}</p></div>'
+            f"{polarity}<dl class=\"poster-facts\">{rows}</dl></article>"
+        )
+
     def typography(self) -> str:
         block = self.foundations["typography"]
         default_text = self.data.get("specimen_text") or self.s.get("specimen_text", "")
@@ -441,7 +524,9 @@ class Page:
             "type-primitives", "type_primitives_caption", ["th_name", "th_specimen"], rows,
         )
         semantic = self.semantic_table("typography", "type-semantic", "type_semantic_caption")
-        return self.section("typography", self.sub("primitives", primitives) + self.sub("semantic", semantic))
+        return self.section(
+            "typography", self.posters() + self.sub("primitives", primitives) + self.sub("semantic", semantic),
+        )
 
     def spacing(self) -> str:
         primitives = self.table(
@@ -586,6 +671,15 @@ def render(data: dict[str, Any], template: str, report: dict[str, Any]) -> str:
     html = html.replace("{{DOCUMENT_TITLE}}", escape(data["title"]), 1)
     # The hand-fill instructions mention placeholders; the rendered page does not need them.
     html = re.sub(r"\n  <!--\n    Manual fill:.*?-->", "", html, count=1, flags=re.S)
+    stylesheets = report.get("font_stylesheets") or []
+    if stylesheets:
+        # Only a typeface that opted into Google Fonts adds network requests, and
+        # only these validated URLs; validate_html() refuses anything else.
+        links = [
+            '<link rel="preconnect" href="https://fonts.googleapis.com">',
+            '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>',
+        ] + [f'<link rel="stylesheet" href="{escape(url, quote=True)}">' for url in stylesheets]
+        html = html.replace("</title>", "</title>\n  " + "\n  ".join(links), 1)
     return html
 
 
@@ -609,7 +703,7 @@ def main() -> int:
     except FileNotFoundError:
         die(f"template not found: {args.template}")
     html = render(data, template, report)
-    page_check = validate_html(html)
+    page_check = validate_html(html, report["font_stylesheets"])
     if page_check["valid"]:
         args.output.parent.mkdir(parents=True, exist_ok=True)
         args.output.write_text(html, encoding="utf-8")
