@@ -301,6 +301,9 @@ class PosterRenderTests(unittest.TestCase):
         }
         for language, (title, hero, labels) in expectations.items():
             document = google_fonts_example(language)
+            # The hero draws the page language's glyph only from a face that
+            # declares that script; system-ui declares Latin, Hangul, and kana here.
+            document["typeface_specimens"][0]["scripts"] = ["latin", "hangul", "kana", "han"]
             if language == "ja":
                 document["typeface_specimens"][1]["cjk_fallback"] = ["Noto Sans JP"]
                 document["typeface_specimens"][1]["google_fonts_url"] = (

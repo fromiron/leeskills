@@ -1,0 +1,1399 @@
+{
+  "project": "クリニック予約ショーケース（例）",
+  "language": "ja",
+  "title": "クリニック予約のトークン（例）",
+  "summary": "ニュートラルの基本テーマに、例の青いブランドと、よく使われる文字・余白・ブレークポイントを加えた新規システムの提案です。すべてのテキストの組み合わせをライトとダークで確認しました。例のデータです。",
+  "status": "proposed",
+  "mode": "new-system",
+  "prepared": "サンプルデータ",
+  "evidence_basis": [
+    "ライトとダークの値を持つニュートラルの基本テーマ（例）",
+    "よく使われる文字サイズ、0.25rem の余白単位、ブレークポイントをデザイン仮説として使用（例）",
+    "このファイルの背後に製品、ブランド、ユーザー調査はありません。提案の形式を示すためのファイルです（例）"
+  ],
+  "brand_colors": [
+    {
+      "token": "blue-700",
+      "name": "ブランドブルー",
+      "role": "ライトテーマの主要な操作（例の色相のため、プロジェクトのブランドカラーに置き換えてください）"
+    },
+    {
+      "token": "neutral-950",
+      "name": "インク",
+      "role": "ライトテーマの文字、ダークテーマのページ背景"
+    },
+    {
+      "token": "neutral-0",
+      "name": "ペーパー",
+      "role": "ライトテーマのページ・カード・ポップオーバーの背景"
+    }
+  ],
+  "specimen_text": "メンバー招待 · お支払い · 役割 · 設定",
+  "typeface_specimens": [
+    {
+      "id": "system-ui",
+      "family": "system-ui",
+      "category_label": "UI サンセリフ",
+      "token_ref": "text-body",
+      "delivery": "system",
+      "scripts": [
+        "latin"
+      ],
+      "weights": [
+        400,
+        500,
+        600,
+        700
+      ],
+      "license": {
+        "name": "OS に付属",
+        "evidence_state": "inferred",
+        "evidence": []
+      },
+      "poster_surface": {
+        "background": "primary",
+        "foreground": "primary-foreground",
+        "muted": "blue-100",
+        "radius": "corner-card",
+        "light_surface": "background",
+        "light_text": "foreground",
+        "dark_surface": "background",
+        "dark_text": "foreground"
+      },
+      "poster_surfaces": [
+        {
+          "id": "primary-light",
+          "label": "プライマリ · ライト",
+          "context": "light",
+          "background": "primary",
+          "foreground": "primary-foreground",
+          "muted": "blue-100"
+        },
+        {
+          "id": "neutral-light",
+          "label": "ニュートラル · ライト",
+          "context": "light",
+          "background": "muted",
+          "foreground": "foreground",
+          "muted": "muted-foreground",
+          "border": "border"
+        },
+        {
+          "id": "primary-dark",
+          "label": "プライマリ · ダーク",
+          "context": "dark",
+          "background": "primary",
+          "foreground": "primary-foreground",
+          "muted": "blue-900"
+        },
+        {
+          "id": "neutral-dark",
+          "label": "ニュートラル · ダーク",
+          "context": "dark",
+          "background": "muted",
+          "foreground": "foreground",
+          "muted": "muted-foreground",
+          "border": "border"
+        }
+      ],
+      "headline_specimen": "チームメンバーを招待しましょう",
+      "body_specimen": "メンバーはプロジェクトを編集できます。オーナーは設定でお支払いと役割も管理できます。",
+      "evidence": [],
+      "basis": "hypothesis",
+      "rationale": "すべてのタイプトークンと同じスタックです。フォントをダウンロードせず、文字サイズの体系が使う 400〜700 の太さを使います。両テーマのプライマリ・ニュートラルの面に置いて確認します。"
+    },
+    {
+      "id": "noto-sans-jp",
+      "family": "Noto Sans JP",
+      "category_label": "日本語 UI 候補",
+      "token_ref": "--font-sans-ja",
+      "delivery": "local",
+      "scripts": [
+        "latin",
+        "kana",
+        "han"
+      ],
+      "weights": [
+        400,
+        500,
+        600,
+        700
+      ],
+      "license": {
+        "name": "SIL Open Font License 1.1",
+        "evidence_state": "inferred",
+        "evidence": [
+          "Noto Sans JP は SIL OFL 1.1 で配布されているとされますが、この例にはフォントファイルも LICENSE ファイルもないため未確認です（例）"
+        ]
+      },
+      "poster_surface": {
+        "background": "primary",
+        "foreground": "primary-foreground",
+        "muted": "blue-100",
+        "radius": "corner-card",
+        "light_surface": "background",
+        "light_text": "foreground",
+        "dark_surface": "background",
+        "dark_text": "foreground"
+      },
+      "poster_surfaces": [
+        {
+          "id": "primary-light",
+          "label": "プライマリ · ライト",
+          "context": "light",
+          "background": "primary",
+          "foreground": "primary-foreground",
+          "muted": "blue-100"
+        },
+        {
+          "id": "neutral-light",
+          "label": "ニュートラル · ライト",
+          "context": "light",
+          "background": "muted",
+          "foreground": "foreground",
+          "muted": "muted-foreground",
+          "border": "border"
+        },
+        {
+          "id": "primary-dark",
+          "label": "プライマリ · ダーク",
+          "context": "dark",
+          "background": "primary",
+          "foreground": "primary-foreground",
+          "muted": "blue-900"
+        },
+        {
+          "id": "neutral-dark",
+          "label": "ニュートラル · ダーク",
+          "context": "dark",
+          "background": "muted",
+          "foreground": "foreground",
+          "muted": "muted-foreground",
+          "border": "border"
+        }
+      ],
+      "headline_specimen": "お支払い方法をご確認ください",
+      "body_specimen": "次回のお支払い日は 12 月 15 日です。カード情報は「設定 › お支払い」で変更できます。",
+      "evidence": [],
+      "basis": "hypothesis",
+      "rationale": "日本語の UI の文字を Noto Sans JP に切り替えるかを検討するための候補です。タイプトークンはまだ system-ui を使い、--font-sans-ja で結び付けます。自前で配信する太さは、文字サイズの体系が使う 400〜700 です。"
+    }
+  ],
+  "naming": {
+    "primitive": {
+      "separator": "-",
+      "parts": [
+        {
+          "text": "blue",
+          "label": "色の系統"
+        },
+        {
+          "text": "700",
+          "label": "段階"
+        }
+      ]
+    },
+    "semantic": {
+      "separator": "-",
+      "parts": [
+        {
+          "text": "card",
+          "label": "役割"
+        },
+        {
+          "text": "foreground",
+          "label": "その上の内容"
+        }
+      ]
+    }
+  },
+  "breakpoints": [
+    {
+      "name": "sm",
+      "min_width": "40rem",
+      "basis": "hypothesis",
+      "rationale": "よく使われる sm ブレークポイントで、なじみのある幅でレイアウトが切り替わります。"
+    },
+    {
+      "name": "md",
+      "min_width": "48rem",
+      "basis": "hypothesis",
+      "rationale": "よく使われる md ブレークポイントで、なじみのある幅でレイアウトが切り替わります。"
+    },
+    {
+      "name": "lg",
+      "min_width": "64rem",
+      "basis": "hypothesis",
+      "rationale": "よく使われる lg ブレークポイントで、なじみのある幅でレイアウトが切り替わります。"
+    },
+    {
+      "name": "xl",
+      "min_width": "80rem",
+      "basis": "hypothesis",
+      "rationale": "よく使われる xl ブレークポイントで、なじみのある幅でレイアウトが切り替わります。"
+    }
+  ],
+  "foundations": {
+    "color": {
+      "primitives": [
+        {
+          "name": "neutral-0",
+          "group": "neutral",
+          "step": "0",
+          "value": "oklch(1 0 0)",
+          "current_values": [],
+          "evidence": [
+            "ニュートラルの基本テーマ（例）",
+            "使用箇所：ライト：background, card, popover"
+          ]
+        },
+        {
+          "name": "neutral-50",
+          "group": "neutral",
+          "step": "50",
+          "value": "oklch(0.985 0 0)",
+          "current_values": [],
+          "evidence": [
+            "ニュートラルの基本テーマ（例）",
+            "使用箇所：ライト：primary-foreground · ダーク：foreground, card-foreground, popover-foreground, secondary-foreground, accent-foreground"
+          ]
+        },
+        {
+          "name": "neutral-100",
+          "group": "neutral",
+          "step": "100",
+          "value": "oklch(0.97 0 0)",
+          "current_values": [],
+          "evidence": [
+            "ニュートラルの基本テーマ（例）",
+            "使用箇所：ライト：secondary, muted, accent"
+          ]
+        },
+        {
+          "name": "neutral-200",
+          "group": "neutral",
+          "step": "200",
+          "value": "oklch(0.922 0 0)",
+          "current_values": [],
+          "evidence": [
+            "ニュートラルの基本テーマ（例）",
+            "使用箇所：ライト：border, input · ダーク：primary"
+          ]
+        },
+        {
+          "name": "neutral-400",
+          "group": "neutral",
+          "step": "400",
+          "value": "oklch(0.708 0 0)",
+          "current_values": [],
+          "evidence": [
+            "ニュートラルの基本テーマ（例）",
+            "使用箇所：ライト：ring · ダーク：muted-foreground"
+          ]
+        },
+        {
+          "name": "neutral-500",
+          "group": "neutral",
+          "step": "500",
+          "value": "oklch(0.556 0 0)",
+          "current_values": [],
+          "evidence": [
+            "ニュートラルの基本テーマ（例）",
+            "使用箇所：ライト：muted-foreground · ダーク：ring"
+          ]
+        },
+        {
+          "name": "neutral-550",
+          "group": "neutral",
+          "step": "550",
+          "value": "oklch(0.535 0 0)",
+          "current_values": [],
+          "evidence": [],
+          "basis": "hypothesis",
+          "rationale": "ライトテーマの muted-foreground は muted の上で 4.5:1 が必要です。neutral-500（oklch(0.556 0 0)）はそこで 4.34:1 のため、ライトテーマに限って少し暗い段階を提案します。未決事項を参照してください。"
+        },
+        {
+          "name": "neutral-800",
+          "group": "neutral",
+          "step": "800",
+          "value": "oklch(0.269 0 0)",
+          "current_values": [],
+          "evidence": [
+            "ニュートラルの基本テーマ（例）",
+            "使用箇所：ダーク：secondary, muted, accent"
+          ]
+        },
+        {
+          "name": "neutral-900",
+          "group": "neutral",
+          "step": "900",
+          "value": "oklch(0.205 0 0)",
+          "current_values": [],
+          "evidence": [
+            "ニュートラルの基本テーマ（例）",
+            "使用箇所：ライト：primary, secondary-foreground, accent-foreground · ダーク：card, popover, primary-foreground"
+          ]
+        },
+        {
+          "name": "neutral-950",
+          "group": "neutral",
+          "step": "950",
+          "value": "oklch(0.145 0 0)",
+          "current_values": [],
+          "evidence": [
+            "ニュートラルの基本テーマ（例）",
+            "使用箇所：ライト：foreground, card-foreground, popover-foreground · ダーク：background"
+          ]
+        },
+        {
+          "name": "neutral-0-a10",
+          "group": "neutral-alpha",
+          "step": "10",
+          "value": "oklch(1 0 0 / 10%)",
+          "current_values": [],
+          "evidence": [
+            "ニュートラルの基本テーマ（例）",
+            "使用箇所：ダーク：border"
+          ]
+        },
+        {
+          "name": "neutral-0-a15",
+          "group": "neutral-alpha",
+          "step": "15",
+          "value": "oklch(1 0 0 / 15%)",
+          "current_values": [],
+          "evidence": [
+            "ニュートラルの基本テーマ（例）",
+            "使用箇所：ダーク：input"
+          ]
+        },
+        {
+          "name": "red-600",
+          "group": "red",
+          "step": "600",
+          "value": "oklch(0.577 0.245 27.325)",
+          "current_values": [],
+          "evidence": [
+            "ニュートラルの基本テーマ（例）",
+            "使用箇所：ライト：destructive"
+          ]
+        },
+        {
+          "name": "red-400",
+          "group": "red",
+          "step": "400",
+          "value": "oklch(0.704 0.191 22.216)",
+          "current_values": [],
+          "evidence": [
+            "ニュートラルの基本テーマ（例）",
+            "使用箇所：ダーク：destructive"
+          ]
+        },
+        {
+          "name": "chart-light-1",
+          "group": "chart-light",
+          "step": "1",
+          "value": "oklch(0.646 0.222 41.116)",
+          "current_values": [],
+          "evidence": [
+            "ニュートラルの基本テーマ（例）",
+            "使用箇所：ライト：chart-1"
+          ]
+        },
+        {
+          "name": "chart-light-2",
+          "group": "chart-light",
+          "step": "2",
+          "value": "oklch(0.6 0.118 184.704)",
+          "current_values": [],
+          "evidence": [
+            "ニュートラルの基本テーマ（例）",
+            "使用箇所：ライト：chart-2"
+          ]
+        },
+        {
+          "name": "chart-light-3",
+          "group": "chart-light",
+          "step": "3",
+          "value": "oklch(0.398 0.07 227.392)",
+          "current_values": [],
+          "evidence": [
+            "ニュートラルの基本テーマ（例）",
+            "使用箇所：ライト：chart-3"
+          ]
+        },
+        {
+          "name": "chart-light-4",
+          "group": "chart-light",
+          "step": "4",
+          "value": "oklch(0.828 0.189 84.429)",
+          "current_values": [],
+          "evidence": [
+            "ニュートラルの基本テーマ（例）",
+            "使用箇所：ライト：chart-4"
+          ]
+        },
+        {
+          "name": "chart-light-5",
+          "group": "chart-light",
+          "step": "5",
+          "value": "oklch(0.769 0.188 70.08)",
+          "current_values": [],
+          "evidence": [
+            "ニュートラルの基本テーマ（例）",
+            "使用箇所：ライト：chart-5 · ダーク：chart-3"
+          ]
+        },
+        {
+          "name": "chart-dark-1",
+          "group": "chart-dark",
+          "step": "1",
+          "value": "oklch(0.488 0.243 264.376)",
+          "current_values": [],
+          "evidence": [
+            "ニュートラルの基本テーマ（例）",
+            "使用箇所：ダーク：chart-1"
+          ]
+        },
+        {
+          "name": "chart-dark-2",
+          "group": "chart-dark",
+          "step": "2",
+          "value": "oklch(0.696 0.17 162.48)",
+          "current_values": [],
+          "evidence": [
+            "ニュートラルの基本テーマ（例）",
+            "使用箇所：ダーク：chart-2"
+          ]
+        },
+        {
+          "name": "chart-dark-3",
+          "group": "chart-dark",
+          "step": "3",
+          "value": "oklch(0.769 0.188 70.08)",
+          "current_values": [],
+          "evidence": [
+            "ニュートラルの基本テーマ（例）",
+            "使用箇所：ライト：chart-5 · ダーク：chart-3"
+          ]
+        },
+        {
+          "name": "chart-dark-4",
+          "group": "chart-dark",
+          "step": "4",
+          "value": "oklch(0.627 0.265 303.9)",
+          "current_values": [],
+          "evidence": [
+            "ニュートラルの基本テーマ（例）",
+            "使用箇所：ダーク：chart-4"
+          ]
+        },
+        {
+          "name": "chart-dark-5",
+          "group": "chart-dark",
+          "step": "5",
+          "value": "oklch(0.645 0.246 16.439)",
+          "current_values": [],
+          "evidence": [
+            "ニュートラルの基本テーマ（例）",
+            "使用箇所：ダーク：chart-5"
+          ]
+        },
+        {
+          "name": "blue-50",
+          "group": "blue",
+          "step": "50",
+          "value": "oklch(0.97 0.013 259)",
+          "current_values": [],
+          "evidence": [],
+          "basis": "hypothesis",
+          "rationale": "色のある primary を示すために選んだ例のブランド色相です。プロジェクトのブランドカラーに置き換えてください。色相は 1 つ（259）、明度は 0.97 から 0.28 まで 0.069 ずつ均等に下げ、彩度は sRGB の内側に収めました。"
+        },
+        {
+          "name": "blue-100",
+          "group": "blue",
+          "step": "100",
+          "value": "oklch(0.901 0.04 259)",
+          "current_values": [],
+          "evidence": [],
+          "basis": "hypothesis",
+          "rationale": "色のある primary を示すために選んだ例のブランド色相です。プロジェクトのブランドカラーに置き換えてください。色相は 1 つ（259）、明度は 0.97 から 0.28 まで 0.069 ずつ均等に下げ、彩度は sRGB の内側に収めました。"
+        },
+        {
+          "name": "blue-200",
+          "group": "blue",
+          "step": "200",
+          "value": "oklch(0.832 0.075 259)",
+          "current_values": [],
+          "evidence": [],
+          "basis": "hypothesis",
+          "rationale": "色のある primary を示すために選んだ例のブランド色相です。プロジェクトのブランドカラーに置き換えてください。色相は 1 つ（259）、明度は 0.97 から 0.28 まで 0.069 ずつ均等に下げ、彩度は sRGB の内側に収めました。"
+        },
+        {
+          "name": "blue-300",
+          "group": "blue",
+          "step": "300",
+          "value": "oklch(0.763 0.11 259)",
+          "current_values": [],
+          "evidence": [],
+          "basis": "hypothesis",
+          "rationale": "色のある primary を示すために選んだ例のブランド色相です。プロジェクトのブランドカラーに置き換えてください。色相は 1 つ（259）、明度は 0.97 から 0.28 まで 0.069 ずつ均等に下げ、彩度は sRGB の内側に収めました。"
+        },
+        {
+          "name": "blue-400",
+          "group": "blue",
+          "step": "400",
+          "value": "oklch(0.694 0.15 259)",
+          "current_values": [],
+          "evidence": [],
+          "basis": "hypothesis",
+          "rationale": "色のある primary を示すために選んだ例のブランド色相です。プロジェクトのブランドカラーに置き換えてください。色相は 1 つ（259）、明度は 0.97 から 0.28 まで 0.069 ずつ均等に下げ、彩度は sRGB の内側に収めました。"
+        },
+        {
+          "name": "blue-500",
+          "group": "blue",
+          "step": "500",
+          "value": "oklch(0.625 0.185 259)",
+          "current_values": [],
+          "evidence": [],
+          "basis": "hypothesis",
+          "rationale": "色のある primary を示すために選んだ例のブランド色相です。プロジェクトのブランドカラーに置き換えてください。色相は 1 つ（259）、明度は 0.97 から 0.28 まで 0.069 ずつ均等に下げ、彩度は sRGB の内側に収めました。"
+        },
+        {
+          "name": "blue-600",
+          "group": "blue",
+          "step": "600",
+          "value": "oklch(0.556 0.2 259)",
+          "current_values": [],
+          "evidence": [],
+          "basis": "hypothesis",
+          "rationale": "色のある primary を示すために選んだ例のブランド色相です。プロジェクトのブランドカラーに置き換えてください。色相は 1 つ（259）、明度は 0.97 から 0.28 まで 0.069 ずつ均等に下げ、彩度は sRGB の内側に収めました。"
+        },
+        {
+          "name": "blue-700",
+          "group": "blue",
+          "step": "700",
+          "value": "oklch(0.487 0.18 259)",
+          "current_values": [],
+          "evidence": [],
+          "basis": "hypothesis",
+          "rationale": "色のある primary を示すために選んだ例のブランド色相です。プロジェクトのブランドカラーに置き換えてください。色相は 1 つ（259）、明度は 0.97 から 0.28 まで 0.069 ずつ均等に下げ、彩度は sRGB の内側に収めました。"
+        },
+        {
+          "name": "blue-800",
+          "group": "blue",
+          "step": "800",
+          "value": "oklch(0.418 0.155 259)",
+          "current_values": [],
+          "evidence": [],
+          "basis": "hypothesis",
+          "rationale": "色のある primary を示すために選んだ例のブランド色相です。プロジェクトのブランドカラーに置き換えてください。色相は 1 つ（259）、明度は 0.97 から 0.28 まで 0.069 ずつ均等に下げ、彩度は sRGB の内側に収めました。"
+        },
+        {
+          "name": "blue-900",
+          "group": "blue",
+          "step": "900",
+          "value": "oklch(0.349 0.125 259)",
+          "current_values": [],
+          "evidence": [],
+          "basis": "hypothesis",
+          "rationale": "色のある primary を示すために選んだ例のブランド色相です。プロジェクトのブランドカラーに置き換えてください。色相は 1 つ（259）、明度は 0.97 から 0.28 まで 0.069 ずつ均等に下げ、彩度は sRGB の内側に収めました。"
+        },
+        {
+          "name": "blue-950",
+          "group": "blue",
+          "step": "950",
+          "value": "oklch(0.28 0.1 259)",
+          "current_values": [],
+          "evidence": [],
+          "basis": "hypothesis",
+          "rationale": "色のある primary を示すために選んだ例のブランド色相です。プロジェクトのブランドカラーに置き換えてください。色相は 1 つ（259）、明度は 0.97 から 0.28 まで 0.069 ずつ均等に下げ、彩度は sRGB の内側に収めました。"
+        }
+      ],
+      "semantic": [
+        {
+          "name": "background",
+          "role": "ページの背景",
+          "references": {
+            "light": "neutral-0",
+            "dark": "neutral-950"
+          },
+          "status": "proposed"
+        },
+        {
+          "name": "foreground",
+          "role": "ページの本文の文字",
+          "references": {
+            "light": "neutral-950",
+            "dark": "neutral-50"
+          },
+          "status": "proposed",
+          "contrast": {
+            "against": "background",
+            "minimum": 4.5
+          }
+        },
+        {
+          "name": "card",
+          "role": "カードの面",
+          "references": {
+            "light": "neutral-0",
+            "dark": "neutral-900"
+          },
+          "status": "proposed"
+        },
+        {
+          "name": "card-foreground",
+          "role": "カード上の文字",
+          "references": {
+            "light": "neutral-950",
+            "dark": "neutral-50"
+          },
+          "status": "proposed",
+          "contrast": {
+            "against": "card",
+            "minimum": 4.5
+          }
+        },
+        {
+          "name": "popover",
+          "role": "ポップオーバーとメニューの面",
+          "references": {
+            "light": "neutral-0",
+            "dark": "neutral-900"
+          },
+          "status": "proposed"
+        },
+        {
+          "name": "popover-foreground",
+          "role": "ポップオーバーとメニュー内の文字",
+          "references": {
+            "light": "neutral-950",
+            "dark": "neutral-50"
+          },
+          "status": "proposed",
+          "contrast": {
+            "against": "popover",
+            "minimum": 4.5
+          }
+        },
+        {
+          "name": "primary",
+          "role": "主要な操作の背景",
+          "references": {
+            "light": "blue-700",
+            "dark": "blue-300"
+          },
+          "status": "proposed"
+        },
+        {
+          "name": "primary-foreground",
+          "role": "主要な操作の上の文字とアイコン",
+          "references": {
+            "light": "blue-50",
+            "dark": "blue-950"
+          },
+          "status": "proposed",
+          "contrast": {
+            "against": "primary",
+            "minimum": 4.5
+          }
+        },
+        {
+          "name": "secondary",
+          "role": "補助的な操作の背景",
+          "references": {
+            "light": "neutral-100",
+            "dark": "neutral-800"
+          },
+          "status": "proposed"
+        },
+        {
+          "name": "secondary-foreground",
+          "role": "補助的な操作の上の文字",
+          "references": {
+            "light": "neutral-900",
+            "dark": "neutral-50"
+          },
+          "status": "proposed",
+          "contrast": {
+            "against": "secondary",
+            "minimum": 4.5
+          }
+        },
+        {
+          "name": "muted",
+          "role": "タブの一覧や表の見出し行のような控えめな面",
+          "references": {
+            "light": "neutral-100",
+            "dark": "neutral-800"
+          },
+          "status": "proposed"
+        },
+        {
+          "name": "muted-foreground",
+          "role": "説明文やプレースホルダーなどの補助的な文字",
+          "references": {
+            "light": "neutral-550",
+            "dark": "neutral-400"
+          },
+          "status": "proposed",
+          "contrast": [
+            {
+              "against": "muted",
+              "kind": "text"
+            },
+            {
+              "against": "background",
+              "kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "accent",
+          "role": "メニューや一覧のホバー・選択時の背景",
+          "references": {
+            "light": "neutral-100",
+            "dark": "neutral-800"
+          },
+          "status": "proposed"
+        },
+        {
+          "name": "accent-foreground",
+          "role": "アクセント背景の上の文字",
+          "references": {
+            "light": "neutral-900",
+            "dark": "neutral-50"
+          },
+          "status": "proposed",
+          "contrast": {
+            "against": "accent",
+            "minimum": 4.5
+          }
+        },
+        {
+          "name": "destructive",
+          "role": "削除などの破壊的な操作とエラーの文字",
+          "references": {
+            "light": "red-600",
+            "dark": "red-400"
+          },
+          "status": "proposed",
+          "contrast": {
+            "against": "background",
+            "minimum": 4.5
+          }
+        },
+        {
+          "name": "border",
+          "role": "区切り線とカードの枠線",
+          "references": {
+            "light": "neutral-200",
+            "dark": "neutral-0-a10"
+          },
+          "status": "proposed"
+        },
+        {
+          "name": "input",
+          "role": "入力欄の枠線",
+          "references": {
+            "light": "neutral-200",
+            "dark": "neutral-0-a15"
+          },
+          "status": "proposed"
+        },
+        {
+          "name": "ring",
+          "role": "フォーカスリング",
+          "references": {
+            "light": "neutral-500",
+            "dark": "neutral-500"
+          },
+          "status": "proposed",
+          "contrast": [
+            {
+              "against": "background",
+              "kind": "non-text",
+              "minimum": 3
+            }
+          ]
+        },
+        {
+          "name": "chart-1",
+          "role": "グラフの系列 1",
+          "references": {
+            "light": "chart-light-1",
+            "dark": "chart-dark-1"
+          },
+          "status": "proposed"
+        },
+        {
+          "name": "chart-2",
+          "role": "グラフの系列 2",
+          "references": {
+            "light": "chart-light-2",
+            "dark": "chart-dark-2"
+          },
+          "status": "proposed"
+        },
+        {
+          "name": "chart-3",
+          "role": "グラフの系列 3",
+          "references": {
+            "light": "chart-light-3",
+            "dark": "chart-dark-3"
+          },
+          "status": "proposed"
+        },
+        {
+          "name": "chart-4",
+          "role": "グラフの系列 4",
+          "references": {
+            "light": "chart-light-4",
+            "dark": "chart-dark-4"
+          },
+          "status": "proposed"
+        },
+        {
+          "name": "chart-5",
+          "role": "グラフの系列 5",
+          "references": {
+            "light": "chart-light-5",
+            "dark": "chart-dark-5"
+          },
+          "status": "proposed"
+        }
+      ]
+    },
+    "typography": {
+      "primitives": [
+        {
+          "name": "type-xs",
+          "value": {
+            "font_family": "system-ui, sans-serif",
+            "font_size": "0.75rem",
+            "font_weight": "400",
+            "line_height": "1rem",
+            "letter_spacing": "normal"
+          },
+          "current_values": [],
+          "evidence": [],
+          "basis": "hypothesis",
+          "rationale": "よく使われるタイプスケールの一段階（0.75rem / 1rem）です。キャプションと補足説明に使う標準の太さです。"
+        },
+        {
+          "name": "type-sm",
+          "value": {
+            "font_family": "system-ui, sans-serif",
+            "font_size": "0.875rem",
+            "font_weight": "400",
+            "line_height": "1.25rem",
+            "letter_spacing": "normal"
+          },
+          "current_values": [],
+          "evidence": [],
+          "basis": "hypothesis",
+          "rationale": "よく使われるタイプスケールの一段階（0.875rem / 1.25rem）です。表やメニューの詰まった本文に使う標準の太さです。"
+        },
+        {
+          "name": "type-sm-medium",
+          "value": {
+            "font_family": "system-ui, sans-serif",
+            "font_size": "0.875rem",
+            "font_weight": "500",
+            "line_height": "1.25rem",
+            "letter_spacing": "normal"
+          },
+          "current_values": [],
+          "evidence": [],
+          "basis": "hypothesis",
+          "rationale": "よく使われるタイプスケールの一段階（0.875rem / 1.25rem）です。同じサイズの本文と区別できるよう、ラベルとボタンの文字は 500 の太さにします。"
+        },
+        {
+          "name": "type-base",
+          "value": {
+            "font_family": "system-ui, sans-serif",
+            "font_size": "1rem",
+            "font_weight": "400",
+            "line_height": "1.5rem",
+            "letter_spacing": "normal"
+          },
+          "current_values": [],
+          "evidence": [],
+          "basis": "hypothesis",
+          "rationale": "よく使われるタイプスケールの一段階（1rem / 1.5rem）です。本文に使う標準の太さです。"
+        },
+        {
+          "name": "type-lg",
+          "value": {
+            "font_family": "system-ui, sans-serif",
+            "font_size": "1.125rem",
+            "font_weight": "400",
+            "line_height": "1.75rem",
+            "letter_spacing": "normal"
+          },
+          "current_values": [],
+          "evidence": [],
+          "basis": "hypothesis",
+          "rationale": "よく使われるタイプスケールの一段階（1.125rem / 1.75rem）です。リード文に使う標準の太さです。"
+        },
+        {
+          "name": "type-xl",
+          "value": {
+            "font_family": "system-ui, sans-serif",
+            "font_size": "1.25rem",
+            "font_weight": "600",
+            "line_height": "1.75rem",
+            "letter_spacing": "normal"
+          },
+          "current_values": [],
+          "evidence": [],
+          "basis": "hypothesis",
+          "rationale": "よく使われるタイプスケールの一段階（1.25rem / 1.75rem）です。いちばん小さい見出しに 600 の太さを使います。"
+        },
+        {
+          "name": "type-2xl",
+          "value": {
+            "font_family": "system-ui, sans-serif",
+            "font_size": "1.5rem",
+            "font_weight": "600",
+            "line_height": "2rem",
+            "letter_spacing": "normal"
+          },
+          "current_values": [],
+          "evidence": [],
+          "basis": "hypothesis",
+          "rationale": "よく使われるタイプスケールの一段階（1.5rem / 2rem）です。セクション見出しに 600 の太さを使います。"
+        },
+        {
+          "name": "type-3xl",
+          "value": {
+            "font_family": "system-ui, sans-serif",
+            "font_size": "1.875rem",
+            "font_weight": "600",
+            "line_height": "2.25rem",
+            "letter_spacing": "-0.025em"
+          },
+          "current_values": [],
+          "evidence": [],
+          "basis": "hypothesis",
+          "rationale": "よく使われるタイプスケールの一段階（1.875rem / 2.25rem）です。600 の太さに、大きなラテン文字の見出しを詰める -0.025em の字間を加えます。"
+        },
+        {
+          "name": "type-4xl",
+          "value": {
+            "font_family": "system-ui, sans-serif",
+            "font_size": "2.25rem",
+            "font_weight": "700",
+            "line_height": "2.5rem",
+            "letter_spacing": "-0.025em"
+          },
+          "current_values": [],
+          "evidence": [],
+          "basis": "hypothesis",
+          "rationale": "よく使われるタイプスケールの一段階（2.25rem / 2.5rem）です。広い画面のページタイトルに 700 の太さと -0.025em の字間を使います。"
+        },
+        {
+          "name": "type-5xl",
+          "value": {
+            "font_family": "system-ui, sans-serif",
+            "font_size": "3rem",
+            "font_weight": "700",
+            "line_height": "1",
+            "letter_spacing": "-0.025em"
+          },
+          "current_values": [],
+          "evidence": [],
+          "basis": "hypothesis",
+          "rationale": "よく使われるタイプスケールの一段階（3rem / 1）です。行の高さ 1 のディスプレイサイズに 700 の太さと -0.025em の字間を使います。"
+        }
+      ],
+      "semantic": [
+        {
+          "name": "text-body",
+          "role": "本文",
+          "references": {
+            "default": "type-base"
+          },
+          "status": "proposed"
+        },
+        {
+          "name": "text-body-sm",
+          "role": "表、メニュー、項目の多いフォームの本文",
+          "references": {
+            "default": "type-sm"
+          },
+          "status": "proposed"
+        },
+        {
+          "name": "text-caption",
+          "role": "キャプションと入力欄の下の補足説明",
+          "references": {
+            "default": "type-xs"
+          },
+          "status": "proposed"
+        },
+        {
+          "name": "text-label",
+          "role": "フォームのラベルとボタンの文字",
+          "references": {
+            "default": "type-sm-medium"
+          },
+          "status": "proposed"
+        },
+        {
+          "name": "text-lead",
+          "role": "ページタイトルの下のリード文",
+          "references": {
+            "default": "type-lg"
+          },
+          "status": "proposed"
+        },
+        {
+          "name": "text-h4",
+          "role": "4 番目の見出し",
+          "references": {
+            "default": "type-xl"
+          },
+          "status": "proposed"
+        },
+        {
+          "name": "text-h3",
+          "role": "3 番目の見出し",
+          "references": {
+            "default": "type-2xl"
+          },
+          "status": "proposed"
+        },
+        {
+          "name": "text-h2",
+          "role": "セクション見出し",
+          "references": {
+            "default": "type-3xl"
+          },
+          "status": "proposed"
+        },
+        {
+          "name": "text-h1",
+          "role": "ページタイトル。md から 1 段階大きくなります",
+          "references": {
+            "default": "type-3xl",
+            "md": "type-4xl"
+          },
+          "status": "proposed"
+        },
+        {
+          "name": "text-display",
+          "role": "ランディングセクションの大見出し。lg から 1 段階大きくなります",
+          "references": {
+            "default": "type-4xl",
+            "lg": "type-5xl"
+          },
+          "status": "proposed"
+        }
+      ]
+    },
+    "spacing": {
+      "primitives": [
+        {
+          "name": "space-1",
+          "group": "space",
+          "step": "1",
+          "value": "0.25rem",
+          "current_values": [],
+          "evidence": [],
+          "basis": "hypothesis",
+          "rationale": "0.25rem 単位の 1 段階（0.25rem）で、余白が一つの格子にそろいます。"
+        },
+        {
+          "name": "space-2",
+          "group": "space",
+          "step": "2",
+          "value": "0.5rem",
+          "current_values": [],
+          "evidence": [],
+          "basis": "hypothesis",
+          "rationale": "0.25rem 単位の 2 段階（0.5rem）で、余白が一つの格子にそろいます。"
+        },
+        {
+          "name": "space-3",
+          "group": "space",
+          "step": "3",
+          "value": "0.75rem",
+          "current_values": [],
+          "evidence": [],
+          "basis": "hypothesis",
+          "rationale": "0.25rem 単位の 3 段階（0.75rem）で、余白が一つの格子にそろいます。"
+        },
+        {
+          "name": "space-4",
+          "group": "space",
+          "step": "4",
+          "value": "1rem",
+          "current_values": [],
+          "evidence": [],
+          "basis": "hypothesis",
+          "rationale": "0.25rem 単位の 4 段階（1rem）で、余白が一つの格子にそろいます。"
+        },
+        {
+          "name": "space-6",
+          "group": "space",
+          "step": "6",
+          "value": "1.5rem",
+          "current_values": [],
+          "evidence": [],
+          "basis": "hypothesis",
+          "rationale": "0.25rem 単位の 6 段階（1.5rem）で、余白が一つの格子にそろいます。"
+        },
+        {
+          "name": "space-8",
+          "group": "space",
+          "step": "8",
+          "value": "2rem",
+          "current_values": [],
+          "evidence": [],
+          "basis": "hypothesis",
+          "rationale": "0.25rem 単位の 8 段階（2rem）で、余白が一つの格子にそろいます。"
+        },
+        {
+          "name": "space-12",
+          "group": "space",
+          "step": "12",
+          "value": "3rem",
+          "current_values": [],
+          "evidence": [],
+          "basis": "hypothesis",
+          "rationale": "0.25rem 単位の 12 段階（3rem）で、余白が一つの格子にそろいます。"
+        },
+        {
+          "name": "space-16",
+          "group": "space",
+          "step": "16",
+          "value": "4rem",
+          "current_values": [],
+          "evidence": [],
+          "basis": "hypothesis",
+          "rationale": "0.25rem 単位の 16 段階（4rem）で、余白が一つの格子にそろいます。"
+        }
+      ],
+      "semantic": [
+        {
+          "name": "inline-gap",
+          "role": "アイコンとラベルの間、横に並んだボタンの間の余白",
+          "references": {
+            "default": "space-2"
+          },
+          "status": "proposed"
+        },
+        {
+          "name": "stack-gap",
+          "role": "縦に並ぶ入力欄や段落の間の余白",
+          "references": {
+            "default": "space-4"
+          },
+          "status": "proposed"
+        },
+        {
+          "name": "section-gap",
+          "role": "ページのセクション間の余白。lg から広がります",
+          "references": {
+            "default": "space-12",
+            "lg": "space-16"
+          },
+          "status": "proposed"
+        },
+        {
+          "name": "card-padding",
+          "role": "カードの内側の余白。md から広がります",
+          "references": {
+            "default": "space-4",
+            "md": "space-6"
+          },
+          "status": "proposed"
+        }
+      ]
+    },
+    "layout": {
+      "primitives": [
+        {
+          "name": "page-padding-narrow",
+          "value": "1rem",
+          "current_values": [],
+          "evidence": [],
+          "basis": "hypothesis",
+          "rationale": "スマートフォンの画面端から内容とタップ領域を離します。"
+        },
+        {
+          "name": "page-padding-wide",
+          "value": "2rem",
+          "current_values": [],
+          "evidence": [],
+          "basis": "hypothesis",
+          "rationale": "タブレットの幅からは端の余白を広げます。"
+        },
+        {
+          "name": "container-72",
+          "value": "72rem",
+          "current_values": [],
+          "evidence": [],
+          "basis": "hypothesis",
+          "rationale": "広い画面でも行や表が読みやすいよう、ページコンテナの幅を制限します。"
+        }
+      ],
+      "semantic": [
+        {
+          "name": "page-padding",
+          "role": "ページコンテナの左右の余白",
+          "owner": "ページコンテナ",
+          "diagram": "page-padding",
+          "references": {
+            "default": "page-padding-narrow",
+            "md": "page-padding-wide",
+            "lg": "page-padding-wide",
+            "xl": "page-padding-wide"
+          },
+          "status": "proposed"
+        },
+        {
+          "name": "content-width",
+          "role": "ページ内容の最大幅",
+          "owner": "ページコンテナ",
+          "diagram": "content-width",
+          "references": {
+            "default": "container-72"
+          },
+          "status": "proposed"
+        }
+      ]
+    },
+    "radius": {
+      "primitives": [
+        {
+          "name": "radius-sm",
+          "group": "radius",
+          "step": "sm",
+          "value": "0.375rem",
+          "current_values": [],
+          "evidence": [
+            "ニュートラルの基本テーマ（例）",
+            "--radius 0.625rem × 0.6"
+          ]
+        },
+        {
+          "name": "radius-md",
+          "group": "radius",
+          "step": "md",
+          "value": "0.5rem",
+          "current_values": [],
+          "evidence": [
+            "ニュートラルの基本テーマ（例）",
+            "--radius 0.625rem × 0.8"
+          ]
+        },
+        {
+          "name": "radius-lg",
+          "group": "radius",
+          "step": "lg",
+          "value": "0.625rem",
+          "current_values": [],
+          "evidence": [
+            "ニュートラルの基本テーマ（例）",
+            "--radius 0.625rem"
+          ]
+        },
+        {
+          "name": "radius-xl",
+          "group": "radius",
+          "step": "xl",
+          "value": "0.875rem",
+          "current_values": [],
+          "evidence": [
+            "ニュートラルの基本テーマ（例）",
+            "--radius 0.625rem × 1.4"
+          ]
+        },
+        {
+          "name": "radius-full",
+          "group": "radius",
+          "step": "full",
+          "value": "9999px",
+          "current_values": [],
+          "evidence": [],
+          "basis": "hypothesis",
+          "rationale": "バッジ、スイッチ、アバターを高さに関係なくピル形や円形にします。"
+        }
+      ],
+      "semantic": [
+        {
+          "name": "corner-control",
+          "role": "ボタン、入力欄、セレクト",
+          "references": {
+            "default": "radius-md"
+          },
+          "status": "proposed",
+          "relationship": "independent"
+        },
+        {
+          "name": "corner-overlay",
+          "role": "ポップオーバー、メニュー、ダイアログ",
+          "references": {
+            "default": "radius-lg"
+          },
+          "status": "proposed",
+          "relationship": "independent"
+        },
+        {
+          "name": "corner-nested",
+          "role": "オーバーレイの内側に 0.25rem 入った項目：0.625rem − 0.25rem = 0.375rem",
+          "references": {
+            "default": "radius-sm"
+          },
+          "status": "proposed",
+          "relationship": "shared-contour"
+        },
+        {
+          "name": "corner-card",
+          "role": "カード",
+          "references": {
+            "default": "radius-xl"
+          },
+          "status": "proposed",
+          "relationship": "independent"
+        },
+        {
+          "name": "corner-pill",
+          "role": "バッジ、スイッチ、アバター",
+          "references": {
+            "default": "radius-full"
+          },
+          "status": "proposed",
+          "relationship": "pill-or-circle"
+        }
+      ]
+    }
+  },
+  "changes": [],
+  "decisions": {
+    "proposed": [
+      "セマンティックカラーの名前は、よく使われる面と文字の組み合わせ（background と foreground、card、popover、primary など）に合わせるため、この名前を使うコンポーネントライブラリが名前を変えずにトークンを読み込めます。",
+      "基本テーマのニュートラルの値はプリミティブとしてそのまま使います。異なるのは primary の組み合わせとライトテーマの対応付け 2 つだけです。",
+      "primary は両テーマで例の青のランプを使います。ライトでは blue-700 の上に blue-50 の文字、ダークでは blue-300 の上に blue-950 の文字です。",
+      "文字サイズ、余白、ブレークポイントはよく使われる標準値に合わせ、ユーティリティクラスとトークンをそろえます。"
+    ],
+    "retained": [],
+    "rejected": [
+      "Google Fonts での配信：ページがネットワークからフォントを読み込むことになるため、書体はシステムフォントか自前の配信にします。",
+      "2 つ目のブランド色相：この例には必要とする根拠がありません。"
+    ],
+    "open": [
+      "ブランド色相：青のランプは例です。プロジェクトのブランドカラーに置き換え、両テーマでコントラストを検査し直してください。",
+      "muted-foreground（ライト）：基本テーマは neutral-500（oklch(0.556 0 0)）を使いますが、muted（oklch(0.97 0 0)）の上で 4.34:1 となり 4.5:1 に届きません。background の上では 4.73:1 です。この提案では neutral-550（oklch(0.535 0 0)、仮説）に置き換えました。neutral-500 を残して muted の面に補助の文字を置かないか、より暗い段階を採用するかを決める必要があります。",
+      "ring（ライト）：基本テーマは neutral-400（oklch(0.708 0 0)）を使いますが、background に対して 2.59:1 で、フォーカス表示に必要な 3:1 に届きません。この提案ではライトのリングを、基本テーマがダークのリングに使う neutral-500（oklch(0.556 0 0)、4.73:1）に置き換えました。コンポーネントがリングを半透明で描くと実際のコントラストは下がるため、描画したコンポーネントでフォーカス状態を測ってください。",
+      "input（ライト）：入力欄の枠線 oklch(0.922 0 0) は background に対して 1.26:1 です。枠線だけで入力欄を見分ける場合は 3:1 に届かないため、より暗い枠線か別の手がかりを決める必要があります。ダークでは border と input が半透明の白（10%、15%）で、背後の色によってコントラストが変わるため、ここでは計算しません。",
+      "グラフの色：ライトの chart-4（1.72:1）と chart-5（2.15:1）、ダークの chart-1（2.9:1）は background に対して 3:1 に届きません。色だけで区別せず、系列のラベルやパターンを加えてください。グラフと destructive の値の一部は sRGB の外にあり、hex の値とコントラストは sRGB に写した色で計算しています。",
+      "字間：3xl 以上の -0.025em はラテン文字の見出しに合わせた値です。採用前に日本語と韓国語の見出しで確認してください。",
+      "system-ui はプラットフォームごとに異なる書体で描かれます。製品が対応するプラットフォームで文字サイズの体系を確認してください。",
+      "Noto Sans JP：日本語の UI の文字に採用して 400〜700 を自前で配信するか、system-ui のままにするかを決める必要があります。公開前にフォントの LICENSE ファイルを確認してください。"
+    ]
+  }
+}

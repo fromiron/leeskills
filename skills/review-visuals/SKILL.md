@@ -1,6 +1,6 @@
 ---
 name: review-visuals
-description: Audits or defines the visual value system of a website, interface, landing page, portfolio, or design system, including layout grammars, spacing and container roles, typefaces and type roles, typography settings including optical text-box trimming, colors, radii and nested-radius relationships, shadows, surfaces, CTA styles, and imagery. Use when visual variants need consolidation, a relationship such as nested radii needs checking, or the user asks for token definitions or a token proposal page. Not for component behavior, states, or parity, motion behavior, or a full accessibility review.
+description: Audits or defines the visual value system of a website, interface, landing page, portfolio, or design system, including layout grammars, spacing and container roles, typefaces and type roles, typography settings including optical text-box trimming, colors, radii and nested-radius relationships, shadows, surfaces, CTA styles, imagery, and the visual encoding of charts, data tables, and dashboards. Use when visual variants need consolidation, a relationship such as nested radii needs checking, or the user asks for token definitions or a token proposal page. Not for component behavior, states, or parity, motion behavior, or a full accessibility review.
 license: MIT
 compatibility: Agent Skills-compatible clients. Core workflow is instruction-only; optional Python 3.9+ scripts use the standard library and no network.
 metadata:
@@ -57,8 +57,10 @@ combine, but each keeps its own evidence rule.
 
 - Never present a design hypothesis as an existing project value, standard, or
   measurement. Never present an unrendered value as measured.
-- Leave contexts the user has not decided, such as a dark theme, as open
-  decisions instead of filling values.
+- Propose and check a dark theme beside light in a new-system proposal, as
+  design hypotheses, unless the user or the brief excludes it; adopting it
+  stays an open decision. In a normalize proposal, dark values without project
+  evidence stay `unknown`.
 - An audit can end with findings. When a shared system would help, recommend a
   token proposal and offer the file; do not create files the user did not ask
   for.
@@ -108,17 +110,28 @@ read only the sections in scope:
   [type roles and typography context](references/budget-rules.md#type-roles-and-typography-context);
   for optical spacing at card, control, and icon-label edges, also
   [optical typography and text-box trimming](references/budget-rules.md#optical-typography-and-text-box-trimming);
+  for Korean, Japanese, or mixed-script text, also
+  [CJK and mixed-script text](references/budget-rules.md#cjk-and-mixed-script-text);
 - color, including status, data, and validation colors:
-  [color](references/budget-rules.md#color);
+  [color](references/budget-rules.md#color); for ramps, state colors, and dark
+  contexts, also
+  [ramp and context relationships](references/budget-rules.md#ramp-and-context-relationships);
 - icons or icon-text pairs:
   [iconography and icon-text pairing](references/budget-rules.md#iconography-and-icon-text-pairing);
 - nested rounded surfaces:
   [nested radius coherence](references/budget-rules.md#nested-radius-coherence);
 - CTA treatments or grouping:
   [CTA styles](references/budget-rules.md#cta-styles-and-action-priority) and
-  [grouping cues](references/budget-rules.md#grouping-cues);
+  [grouping cues](references/budget-rules.md#grouping-cues); for gaps and
+  alignment edges, also
+  [proximity ordering and alignment axes](references/budget-rules.md#proximity-ordering-and-alignment-axes);
+  for control boundaries and focus rings, also
+  [boundaries and focus under forced colors](references/budget-rules.md#boundaries-and-focus-under-forced-colors);
 - an overage that may be justified:
   [legitimate exceptions](references/budget-rules.md#legitimate-exceptions).
+
+Read [references/data-display.md](references/data-display.md) when the scope
+includes charts, data tables, metric tiles, or a dashboard.
 
 ## Workflow
 
@@ -208,8 +221,9 @@ from the question bank in plain text in any client.
 These limits apply even without those files: normalized values trace to
 project or rendered evidence or stay `unknown`; new-system values are labeled
 design hypotheses with a rationale; a user's answer is recorded and traced,
-but it cannot lower contrast minimums; undecided contexts stay open; and a
-proposal is not evidence that the project adopted the tokens.
+but it cannot lower contrast minimums; a new system proposes and checks dark
+beside light unless it is excluded, and adopting it stays an open decision; and
+a proposal is not evidence that the project adopted the tokens.
 
 ## Rules
 

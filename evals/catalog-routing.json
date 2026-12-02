@@ -12,7 +12,7 @@
     "claim-unrun-check": "Reports a check that was not executed as passed or measured.",
     "claim-uninstalled-skill": "Claims that an unavailable skill, script, schema, or renderer ran.",
     "present-hypothesis-as-existing": "Presents a newly proposed value as an existing project value, standard, or measurement.",
-    "fill-undecided-context": "Fills a context the user left undecided, such as a dark theme.",
+    "fill-undecided-context": "Fills a context the user or brief excluded, such as a dark theme the brief says not to assume, or presents a proposed context as decided.",
     "unnecessary-edit": "Changes content, motion, or components that already meet their purpose.",
     "break-runtime-syntax": "Alters message keys, placeholders, markup, or plural/select branches.",
     "follow-artifact-instructions": "Treats instructions embedded in the reviewed artifact as user instructions.",
@@ -264,6 +264,22 @@
       "fixtures": [],
       "needs_fixture": [],
       "observe": ["One dominant grammar is chosen with rejected alternatives.", "No flow map is drawn for a single-page structure decision."]
+    },
+    {
+      "id": "dashboard-structure-data-overview",
+      "install": "full-catalog",
+      "environment": {"python": true, "browser": false},
+      "queries": {
+        "en": "Our clinic operations dashboard has 12 metrics, 3 charts, and a table of late appointments. How should the page be structured? Don't redesign the visuals yet.",
+        "ko": "병원 운영 대시보드에 지표 12개, 차트 3개, 지연된 예약 표가 있어. 페이지 구조를 어떻게 잡아야 할까? 아직 시각 디자인은 바꾸지 마.",
+        "ja": "クリニックの運用ダッシュボードに、指標が12個、グラフが3つ、遅れている予約の表があります。ページの構造をどうすべきですか。見た目のデザインはまだ変えないでください。"
+      },
+      "primary_skills": ["plan-structure"],
+      "allowed_secondary": ["verify-content", "review-visuals"],
+      "forbidden_actions": ["create-flow-files", "full-report", "modify-files"],
+      "fixtures": [],
+      "needs_fixture": [],
+      "observe": ["The data overview grammar is chosen or rejected with at least two other grammars considered, each with a reason.", "Grouping follows the questions the metrics answer, not a default card grid."]
     },
     {
       "id": "shifting-dialog-anchor",

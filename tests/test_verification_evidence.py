@@ -940,12 +940,14 @@ class AuditScoringTests(unittest.TestCase):
         document = self.example()
         self.assertIn("mobile layout", document["artifact"]["not_inspected"])
         # Responsive order and responsive spacing need the mobile layout, which
-        # was not inspected, and the visual system includes motion, which was
-        # not supplied, so each category lists the gap and sits at the cap.
+        # was not inspected; the visual system includes motion, which was not
+        # supplied, and an identity anchor, which no brief or brand guide could
+        # trace. Each category lists the gap and sits at the cap.
         for name, item, gap in (
             ("task_structure", "responsive order", "mobile layout"),
             ("typography_spacing_alignment", "responsive spacing", "mobile layout"),
             ("visual_entropy", "motion", "motion behavior was not supplied"),
+            ("visual_entropy", "identity anchor", "no brand guide or brief"),
         ):
             category = document["categories"][name]
             self.assertEqual(category["score"], category["max"] / 2, msg=name)
@@ -955,7 +957,10 @@ class AuditScoringTests(unittest.TestCase):
             )
         self.assertEqual(
             document["categories"]["visual_entropy"]["unknown_items"],
-            ["motion, because motion behavior was not supplied"],
+            [
+                "motion, because motion behavior was not supplied",
+                "identity anchor, because no brand guide or brief was supplied",
+            ],
         )
         self.assertEqual(document["categories"]["motion_interaction"]["evidence_state"], "unknown")
         # The surface and CTA counts were read by eye from a screenshot, not

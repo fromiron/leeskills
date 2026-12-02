@@ -35,7 +35,8 @@
       "evidence_state": "observed",
       "evidence": "Four surface styles and three CTA treatments were counted.",
       "unknown_items": [
-        "motion, because motion behavior was not supplied"
+        "motion, because motion behavior was not supplied",
+        "identity anchor, because no brand guide or brief was supplied"
       ]
     },
     "typography_spacing_alignment": {

@@ -288,10 +288,12 @@ class CommandTests(unittest.TestCase):
         self.assertIn("text-secondary@dark", proposal["unknown_values"])
         statuses = {(item["token"], item["context"]): item["status"] for item in proposal["contrast"]}
         self.assertNotIn("fail", statuses.values())
-        # The unmapped dark value leaves only that context's contrast unknown.
+        # The unmapped dark value leaves only that context's contrast unknown. A
+        # token mapped only in light still meets the surface's dark value, so its
+        # dark contrast stays unknown too until a dark mapping is stated.
         self.assertEqual(
             [key for key, status in statuses.items() if status == "unknown"],
-            [("text-secondary", "dark")],
+            [("text-secondary", "dark"), ("status-negative", "dark")],
         )
 
     def test_token_proposal_rejects_unsupported_or_unsafe_values(self) -> None:
@@ -1728,6 +1730,7 @@ class CommandTests(unittest.TestCase):
             components / "references" / "system-lifecycle.md": components,
             visuals / "references" / "token-proposal.md": visuals,
             visuals / "references" / "token-questions.md": visuals,
+            visuals / "references" / "data-display.md": visuals,
         }
         for reference, package in conditional.items():
             text = reference.read_text(encoding="utf-8")

@@ -77,6 +77,16 @@ shape, semantics, or status messaging when those are required. A disabled state
 needs a reason and an alternative path when the user still must complete the
 task.
 
+A focus indicator reaches at least 3:1 against each color it touches: the
+control's own fill where the ring sits on or directly against the control, and
+the surface wherever the ring borders it. A ring drawn outside with an offset
+that shows the surface in between is measured against the surface alone. The
+indicator stays visible in forced-colors mode: draw it with `outline`, which
+forced colors keeps, not `box-shadow`, which forced colors removes. Give a
+filled control a border, transparent if the design needs none, so its boundary
+also survives forced colors. These are project guardrails, not WCAG
+conformance claims; `check-accessibility` owns the WCAG verdicts.
+
 ## Content and localization
 
 Test representative content, not only ideal labels:
@@ -84,6 +94,8 @@ Test representative content, not only ideal labels:
 - shortest and longest supported labels;
 - multiple scripts and language expansion;
 - multiline wrapping;
+- line breaking in each script, including headings and buttons, checked with
+  the CJK and mixed-script text rules in `review-visuals`;
 - truncation and full-value access;
 - empty and missing values;
 - helper, error, status, and limit text;
@@ -121,7 +133,7 @@ Record what changes at each project-relevant condition:
 - orientation;
 - zoom or text enlargement;
 - reduced motion;
-- contrast or theme preference;
+- contrast or theme preference, including forced colors;
 - virtual keyboard or safe area when relevant.
 
 Responsive behavior may change layout, order, density, width, or presentation.

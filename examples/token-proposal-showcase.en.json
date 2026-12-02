@@ -1,0 +1,1322 @@
+{
+  "project": "Clinic scheduling showcase (example)",
+  "language": "en",
+  "title": "Clinic scheduling tokens (example)",
+  "summary": "A new-system proposal on a neutral base theme, with an example blue brand, a common type scale, spacing, and breakpoints, and every text pair checked in light and dark. Example data.",
+  "status": "proposed",
+  "mode": "new-system",
+  "prepared": "Example data",
+  "evidence_basis": [
+    "Neutral base theme with light and dark values (example)",
+    "Common type scale, 0.25rem spacing step, and breakpoints, used as design hypotheses (example)",
+    "No product, brand, or user research stands behind this file; it shows the proposal format (example)"
+  ],
+  "brand_colors": [
+    {
+      "token": "blue-700",
+      "name": "Brand Blue",
+      "role": "Primary actions in the light theme (example hue; replace with the project's brand)"
+    },
+    {
+      "token": "neutral-950",
+      "name": "Ink",
+      "role": "Text in the light theme and the page in the dark theme"
+    },
+    {
+      "token": "neutral-0",
+      "name": "Paper",
+      "role": "Page, card, and popover background in the light theme"
+    }
+  ],
+  "specimen_text": "Invite members · Billing · Roles · Settings",
+  "typeface_specimens": [
+    {
+      "id": "system-ui",
+      "family": "system-ui",
+      "category_label": "UI Sans",
+      "token_ref": "text-body",
+      "delivery": "system",
+      "scripts": [
+        "latin"
+      ],
+      "weights": [
+        400,
+        500,
+        600,
+        700
+      ],
+      "license": {
+        "name": "Bundled with the operating system",
+        "evidence_state": "inferred",
+        "evidence": []
+      },
+      "poster_surface": {
+        "background": "primary",
+        "foreground": "primary-foreground",
+        "muted": "blue-100",
+        "radius": "corner-card",
+        "light_surface": "background",
+        "light_text": "foreground",
+        "dark_surface": "background",
+        "dark_text": "foreground"
+      },
+      "poster_surfaces": [
+        {
+          "id": "primary-light",
+          "label": "Primary · light",
+          "context": "light",
+          "background": "primary",
+          "foreground": "primary-foreground",
+          "muted": "blue-100"
+        },
+        {
+          "id": "neutral-light",
+          "label": "Neutral · light",
+          "context": "light",
+          "background": "muted",
+          "foreground": "foreground",
+          "muted": "muted-foreground",
+          "border": "border"
+        },
+        {
+          "id": "primary-dark",
+          "label": "Primary · dark",
+          "context": "dark",
+          "background": "primary",
+          "foreground": "primary-foreground",
+          "muted": "blue-900"
+        },
+        {
+          "id": "neutral-dark",
+          "label": "Neutral · dark",
+          "context": "dark",
+          "background": "muted",
+          "foreground": "foreground",
+          "muted": "muted-foreground",
+          "border": "border"
+        }
+      ],
+      "headline_specimen": "Invite your team",
+      "body_specimen": "Members can edit projects. Owners also manage billing and roles in Settings.",
+      "evidence": [],
+      "basis": "hypothesis",
+      "rationale": "Same stack as every type token: no font download, and the weights 400 to 700 that the scale uses. Shown on the primary and neutral surfaces in both themes."
+    }
+  ],
+  "naming": {
+    "primitive": {
+      "separator": "-",
+      "parts": [
+        {
+          "text": "blue",
+          "label": "family"
+        },
+        {
+          "text": "700",
+          "label": "step"
+        }
+      ]
+    },
+    "semantic": {
+      "separator": "-",
+      "parts": [
+        {
+          "text": "card",
+          "label": "role"
+        },
+        {
+          "text": "foreground",
+          "label": "content on it"
+        }
+      ]
+    }
+  },
+  "breakpoints": [
+    {
+      "name": "sm",
+      "min_width": "40rem",
+      "basis": "hypothesis",
+      "rationale": "A common sm breakpoint, so layouts switch at a familiar width."
+    },
+    {
+      "name": "md",
+      "min_width": "48rem",
+      "basis": "hypothesis",
+      "rationale": "A common md breakpoint, so layouts switch at a familiar width."
+    },
+    {
+      "name": "lg",
+      "min_width": "64rem",
+      "basis": "hypothesis",
+      "rationale": "A common lg breakpoint, so layouts switch at a familiar width."
+    },
+    {
+      "name": "xl",
+      "min_width": "80rem",
+      "basis": "hypothesis",
+      "rationale": "A common xl breakpoint, so layouts switch at a familiar width."
+    }
+  ],
+  "foundations": {
+    "color": {
+      "primitives": [
+        {
+          "name": "neutral-0",
+          "group": "neutral",
+          "step": "0",
+          "value": "oklch(1 0 0)",
+          "current_values": [],
+          "evidence": [
+            "Neutral base theme (example)",
+            "Used by light: background"
+          ]
+        },
+        {
+          "name": "neutral-50",
+          "group": "neutral",
+          "step": "50",
+          "value": "oklch(0.985 0 0)",
+          "current_values": [],
+          "evidence": [
+            "Neutral base theme (example)",
+            "Used by light: primary-foreground · dark: foreground"
+          ]
+        },
+        {
+          "name": "neutral-100",
+          "group": "neutral",
+          "step": "100",
+          "value": "oklch(0.97 0 0)",
+          "current_values": [],
+          "evidence": [
+            "Neutral base theme (example)",
+            "Used by light: secondary"
+          ]
+        },
+        {
+          "name": "neutral-200",
+          "group": "neutral",
+          "step": "200",
+          "value": "oklch(0.922 0 0)",
+          "current_values": [],
+          "evidence": [
+            "Neutral base theme (example)",
+            "Used by light: border"
+          ]
+        },
+        {
+          "name": "neutral-400",
+          "group": "neutral",
+          "step": "400",
+          "value": "oklch(0.708 0 0)",
+          "current_values": [],
+          "evidence": [
+            "Neutral base theme (example)",
+            "Used by light: ring · dark: muted-foreground"
+          ]
+        },
+        {
+          "name": "neutral-500",
+          "group": "neutral",
+          "step": "500",
+          "value": "oklch(0.556 0 0)",
+          "current_values": [],
+          "evidence": [
+            "Neutral base theme (example)",
+            "Used by light: muted-foreground · dark: ring"
+          ]
+        },
+        {
+          "name": "neutral-550",
+          "group": "neutral",
+          "step": "550",
+          "value": "oklch(0.535 0 0)",
+          "current_values": [],
+          "evidence": [],
+          "basis": "hypothesis",
+          "rationale": "Light muted-foreground needs 4.5:1 on muted. neutral-500 (oklch(0.556 0 0)) measures 4.34:1 there, so this slightly darker step is proposed for the light theme only; see the open decision."
+        },
+        {
+          "name": "neutral-800",
+          "group": "neutral",
+          "step": "800",
+          "value": "oklch(0.269 0 0)",
+          "current_values": [],
+          "evidence": [
+            "Neutral base theme (example)",
+            "Used by dark: secondary"
+          ]
+        },
+        {
+          "name": "neutral-900",
+          "group": "neutral",
+          "step": "900",
+          "value": "oklch(0.205 0 0)",
+          "current_values": [],
+          "evidence": [
+            "Neutral base theme (example)",
+            "Used by light: primary"
+          ]
+        },
+        {
+          "name": "neutral-950",
+          "group": "neutral",
+          "step": "950",
+          "value": "oklch(0.145 0 0)",
+          "current_values": [],
+          "evidence": [
+            "Neutral base theme (example)",
+            "Used by light: foreground"
+          ]
+        },
+        {
+          "name": "neutral-0-a10",
+          "group": "neutral-alpha",
+          "step": "10",
+          "value": "oklch(1 0 0 / 10%)",
+          "current_values": [],
+          "evidence": [
+            "Neutral base theme (example)",
+            "Used by dark: border"
+          ]
+        },
+        {
+          "name": "neutral-0-a15",
+          "group": "neutral-alpha",
+          "step": "15",
+          "value": "oklch(1 0 0 / 15%)",
+          "current_values": [],
+          "evidence": [
+            "Neutral base theme (example)",
+            "Used by dark: input"
+          ]
+        },
+        {
+          "name": "red-600",
+          "group": "red",
+          "step": "600",
+          "value": "oklch(0.577 0.245 27.325)",
+          "current_values": [],
+          "evidence": [
+            "Neutral base theme (example)",
+            "Used by light: destructive"
+          ]
+        },
+        {
+          "name": "red-400",
+          "group": "red",
+          "step": "400",
+          "value": "oklch(0.704 0.191 22.216)",
+          "current_values": [],
+          "evidence": [
+            "Neutral base theme (example)",
+            "Used by dark: destructive"
+          ]
+        },
+        {
+          "name": "chart-light-1",
+          "group": "chart-light",
+          "step": "1",
+          "value": "oklch(0.646 0.222 41.116)",
+          "current_values": [],
+          "evidence": [
+            "Neutral base theme (example)",
+            "Used by light: chart-1"
+          ]
+        },
+        {
+          "name": "chart-light-2",
+          "group": "chart-light",
+          "step": "2",
+          "value": "oklch(0.6 0.118 184.704)",
+          "current_values": [],
+          "evidence": [
+            "Neutral base theme (example)",
+            "Used by light: chart-2"
+          ]
+        },
+        {
+          "name": "chart-light-3",
+          "group": "chart-light",
+          "step": "3",
+          "value": "oklch(0.398 0.07 227.392)",
+          "current_values": [],
+          "evidence": [
+            "Neutral base theme (example)",
+            "Used by light: chart-3"
+          ]
+        },
+        {
+          "name": "chart-light-4",
+          "group": "chart-light",
+          "step": "4",
+          "value": "oklch(0.828 0.189 84.429)",
+          "current_values": [],
+          "evidence": [
+            "Neutral base theme (example)",
+            "Used by light: chart-4"
+          ]
+        },
+        {
+          "name": "chart-light-5",
+          "group": "chart-light",
+          "step": "5",
+          "value": "oklch(0.769 0.188 70.08)",
+          "current_values": [],
+          "evidence": [
+            "Neutral base theme (example)",
+            "Used by light: chart-5 · dark: chart-3"
+          ]
+        },
+        {
+          "name": "chart-dark-1",
+          "group": "chart-dark",
+          "step": "1",
+          "value": "oklch(0.488 0.243 264.376)",
+          "current_values": [],
+          "evidence": [
+            "Neutral base theme (example)",
+            "Used by dark: chart-1"
+          ]
+        },
+        {
+          "name": "chart-dark-2",
+          "group": "chart-dark",
+          "step": "2",
+          "value": "oklch(0.696 0.17 162.48)",
+          "current_values": [],
+          "evidence": [
+            "Neutral base theme (example)",
+            "Used by dark: chart-2"
+          ]
+        },
+        {
+          "name": "chart-dark-3",
+          "group": "chart-dark",
+          "step": "3",
+          "value": "oklch(0.769 0.188 70.08)",
+          "current_values": [],
+          "evidence": [
+            "Neutral base theme (example)",
+            "Used by light: chart-5 · dark: chart-3"
+          ]
+        },
+        {
+          "name": "chart-dark-4",
+          "group": "chart-dark",
+          "step": "4",
+          "value": "oklch(0.627 0.265 303.9)",
+          "current_values": [],
+          "evidence": [
+            "Neutral base theme (example)",
+            "Used by dark: chart-4"
+          ]
+        },
+        {
+          "name": "chart-dark-5",
+          "group": "chart-dark",
+          "step": "5",
+          "value": "oklch(0.645 0.246 16.439)",
+          "current_values": [],
+          "evidence": [
+            "Neutral base theme (example)",
+            "Used by dark: chart-5"
+          ]
+        },
+        {
+          "name": "blue-50",
+          "group": "blue",
+          "step": "50",
+          "value": "oklch(0.97 0.013 259)",
+          "current_values": [],
+          "evidence": [],
+          "basis": "hypothesis",
+          "rationale": "Example brand hue chosen to demonstrate a colored primary; replace with the project's brand. One hue (259), lightness in even 0.069 steps from 0.97 to 0.28, chroma kept inside sRGB."
+        },
+        {
+          "name": "blue-100",
+          "group": "blue",
+          "step": "100",
+          "value": "oklch(0.901 0.04 259)",
+          "current_values": [],
+          "evidence": [],
+          "basis": "hypothesis",
+          "rationale": "Example brand hue chosen to demonstrate a colored primary; replace with the project's brand. One hue (259), lightness in even 0.069 steps from 0.97 to 0.28, chroma kept inside sRGB."
+        },
+        {
+          "name": "blue-200",
+          "group": "blue",
+          "step": "200",
+          "value": "oklch(0.832 0.075 259)",
+          "current_values": [],
+          "evidence": [],
+          "basis": "hypothesis",
+          "rationale": "Example brand hue chosen to demonstrate a colored primary; replace with the project's brand. One hue (259), lightness in even 0.069 steps from 0.97 to 0.28, chroma kept inside sRGB."
+        },
+        {
+          "name": "blue-300",
+          "group": "blue",
+          "step": "300",
+          "value": "oklch(0.763 0.11 259)",
+          "current_values": [],
+          "evidence": [],
+          "basis": "hypothesis",
+          "rationale": "Example brand hue chosen to demonstrate a colored primary; replace with the project's brand. One hue (259), lightness in even 0.069 steps from 0.97 to 0.28, chroma kept inside sRGB."
+        },
+        {
+          "name": "blue-400",
+          "group": "blue",
+          "step": "400",
+          "value": "oklch(0.694 0.15 259)",
+          "current_values": [],
+          "evidence": [],
+          "basis": "hypothesis",
+          "rationale": "Example brand hue chosen to demonstrate a colored primary; replace with the project's brand. One hue (259), lightness in even 0.069 steps from 0.97 to 0.28, chroma kept inside sRGB."
+        },
+        {
+          "name": "blue-500",
+          "group": "blue",
+          "step": "500",
+          "value": "oklch(0.625 0.185 259)",
+          "current_values": [],
+          "evidence": [],
+          "basis": "hypothesis",
+          "rationale": "Example brand hue chosen to demonstrate a colored primary; replace with the project's brand. One hue (259), lightness in even 0.069 steps from 0.97 to 0.28, chroma kept inside sRGB."
+        },
+        {
+          "name": "blue-600",
+          "group": "blue",
+          "step": "600",
+          "value": "oklch(0.556 0.2 259)",
+          "current_values": [],
+          "evidence": [],
+          "basis": "hypothesis",
+          "rationale": "Example brand hue chosen to demonstrate a colored primary; replace with the project's brand. One hue (259), lightness in even 0.069 steps from 0.97 to 0.28, chroma kept inside sRGB."
+        },
+        {
+          "name": "blue-700",
+          "group": "blue",
+          "step": "700",
+          "value": "oklch(0.487 0.18 259)",
+          "current_values": [],
+          "evidence": [],
+          "basis": "hypothesis",
+          "rationale": "Example brand hue chosen to demonstrate a colored primary; replace with the project's brand. One hue (259), lightness in even 0.069 steps from 0.97 to 0.28, chroma kept inside sRGB."
+        },
+        {
+          "name": "blue-800",
+          "group": "blue",
+          "step": "800",
+          "value": "oklch(0.418 0.155 259)",
+          "current_values": [],
+          "evidence": [],
+          "basis": "hypothesis",
+          "rationale": "Example brand hue chosen to demonstrate a colored primary; replace with the project's brand. One hue (259), lightness in even 0.069 steps from 0.97 to 0.28, chroma kept inside sRGB."
+        },
+        {
+          "name": "blue-900",
+          "group": "blue",
+          "step": "900",
+          "value": "oklch(0.349 0.125 259)",
+          "current_values": [],
+          "evidence": [],
+          "basis": "hypothesis",
+          "rationale": "Example brand hue chosen to demonstrate a colored primary; replace with the project's brand. One hue (259), lightness in even 0.069 steps from 0.97 to 0.28, chroma kept inside sRGB."
+        },
+        {
+          "name": "blue-950",
+          "group": "blue",
+          "step": "950",
+          "value": "oklch(0.28 0.1 259)",
+          "current_values": [],
+          "evidence": [],
+          "basis": "hypothesis",
+          "rationale": "Example brand hue chosen to demonstrate a colored primary; replace with the project's brand. One hue (259), lightness in even 0.069 steps from 0.97 to 0.28, chroma kept inside sRGB."
+        }
+      ],
+      "semantic": [
+        {
+          "name": "background",
+          "role": "Page background",
+          "references": {
+            "light": "neutral-0",
+            "dark": "neutral-950"
+          },
+          "status": "proposed"
+        },
+        {
+          "name": "foreground",
+          "role": "Body text on the page",
+          "references": {
+            "light": "neutral-950",
+            "dark": "neutral-50"
+          },
+          "status": "proposed",
+          "contrast": {
+            "against": "background",
+            "minimum": 4.5
+          }
+        },
+        {
+          "name": "card",
+          "role": "Card surface",
+          "references": {
+            "light": "neutral-0",
+            "dark": "neutral-900"
+          },
+          "status": "proposed"
+        },
+        {
+          "name": "card-foreground",
+          "role": "Text on cards",
+          "references": {
+            "light": "neutral-950",
+            "dark": "neutral-50"
+          },
+          "status": "proposed",
+          "contrast": {
+            "against": "card",
+            "minimum": 4.5
+          }
+        },
+        {
+          "name": "popover",
+          "role": "Popover and menu surface",
+          "references": {
+            "light": "neutral-0",
+            "dark": "neutral-900"
+          },
+          "status": "proposed"
+        },
+        {
+          "name": "popover-foreground",
+          "role": "Text in popovers and menus",
+          "references": {
+            "light": "neutral-950",
+            "dark": "neutral-50"
+          },
+          "status": "proposed",
+          "contrast": {
+            "against": "popover",
+            "minimum": 4.5
+          }
+        },
+        {
+          "name": "primary",
+          "role": "Primary action background",
+          "references": {
+            "light": "blue-700",
+            "dark": "blue-300"
+          },
+          "status": "proposed"
+        },
+        {
+          "name": "primary-foreground",
+          "role": "Text and icons on primary actions",
+          "references": {
+            "light": "blue-50",
+            "dark": "blue-950"
+          },
+          "status": "proposed",
+          "contrast": {
+            "against": "primary",
+            "minimum": 4.5
+          }
+        },
+        {
+          "name": "secondary",
+          "role": "Secondary action background",
+          "references": {
+            "light": "neutral-100",
+            "dark": "neutral-800"
+          },
+          "status": "proposed"
+        },
+        {
+          "name": "secondary-foreground",
+          "role": "Text on secondary actions",
+          "references": {
+            "light": "neutral-900",
+            "dark": "neutral-50"
+          },
+          "status": "proposed",
+          "contrast": {
+            "against": "secondary",
+            "minimum": 4.5
+          }
+        },
+        {
+          "name": "muted",
+          "role": "Subdued surface such as a tab list or table header",
+          "references": {
+            "light": "neutral-100",
+            "dark": "neutral-800"
+          },
+          "status": "proposed"
+        },
+        {
+          "name": "muted-foreground",
+          "role": "Secondary text such as descriptions and placeholders",
+          "references": {
+            "light": "neutral-550",
+            "dark": "neutral-400"
+          },
+          "status": "proposed",
+          "contrast": [
+            {
+              "against": "muted",
+              "kind": "text"
+            },
+            {
+              "against": "background",
+              "kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "accent",
+          "role": "Hover and selected background in menus and lists",
+          "references": {
+            "light": "neutral-100",
+            "dark": "neutral-800"
+          },
+          "status": "proposed"
+        },
+        {
+          "name": "accent-foreground",
+          "role": "Text on accent backgrounds",
+          "references": {
+            "light": "neutral-900",
+            "dark": "neutral-50"
+          },
+          "status": "proposed",
+          "contrast": {
+            "against": "accent",
+            "minimum": 4.5
+          }
+        },
+        {
+          "name": "destructive",
+          "role": "Destructive actions and error text",
+          "references": {
+            "light": "red-600",
+            "dark": "red-400"
+          },
+          "status": "proposed",
+          "contrast": {
+            "against": "background",
+            "minimum": 4.5
+          }
+        },
+        {
+          "name": "border",
+          "role": "Dividers and card borders",
+          "references": {
+            "light": "neutral-200",
+            "dark": "neutral-0-a10"
+          },
+          "status": "proposed"
+        },
+        {
+          "name": "input",
+          "role": "Form field borders",
+          "references": {
+            "light": "neutral-200",
+            "dark": "neutral-0-a15"
+          },
+          "status": "proposed"
+        },
+        {
+          "name": "ring",
+          "role": "Focus ring",
+          "references": {
+            "light": "neutral-500",
+            "dark": "neutral-500"
+          },
+          "status": "proposed",
+          "contrast": [
+            {
+              "against": "background",
+              "kind": "non-text",
+              "minimum": 3
+            }
+          ]
+        },
+        {
+          "name": "chart-1",
+          "role": "Chart series 1",
+          "references": {
+            "light": "chart-light-1",
+            "dark": "chart-dark-1"
+          },
+          "status": "proposed"
+        },
+        {
+          "name": "chart-2",
+          "role": "Chart series 2",
+          "references": {
+            "light": "chart-light-2",
+            "dark": "chart-dark-2"
+          },
+          "status": "proposed"
+        },
+        {
+          "name": "chart-3",
+          "role": "Chart series 3",
+          "references": {
+            "light": "chart-light-3",
+            "dark": "chart-dark-3"
+          },
+          "status": "proposed"
+        },
+        {
+          "name": "chart-4",
+          "role": "Chart series 4",
+          "references": {
+            "light": "chart-light-4",
+            "dark": "chart-dark-4"
+          },
+          "status": "proposed"
+        },
+        {
+          "name": "chart-5",
+          "role": "Chart series 5",
+          "references": {
+            "light": "chart-light-5",
+            "dark": "chart-dark-5"
+          },
+          "status": "proposed"
+        }
+      ]
+    },
+    "typography": {
+      "primitives": [
+        {
+          "name": "type-xs",
+          "value": {
+            "font_family": "system-ui, sans-serif",
+            "font_size": "0.75rem",
+            "font_weight": "400",
+            "line_height": "1rem",
+            "letter_spacing": "normal"
+          },
+          "current_values": [],
+          "evidence": [],
+          "basis": "hypothesis",
+          "rationale": "A step of a common type scale (0.75rem / 1rem). Regular weight for captions and help text."
+        },
+        {
+          "name": "type-sm",
+          "value": {
+            "font_family": "system-ui, sans-serif",
+            "font_size": "0.875rem",
+            "font_weight": "400",
+            "line_height": "1.25rem",
+            "letter_spacing": "normal"
+          },
+          "current_values": [],
+          "evidence": [],
+          "basis": "hypothesis",
+          "rationale": "A step of a common type scale (0.875rem / 1.25rem). Regular weight for compact body text in tables and menus."
+        },
+        {
+          "name": "type-sm-medium",
+          "value": {
+            "font_family": "system-ui, sans-serif",
+            "font_size": "0.875rem",
+            "font_weight": "500",
+            "line_height": "1.25rem",
+            "letter_spacing": "normal"
+          },
+          "current_values": [],
+          "evidence": [],
+          "basis": "hypothesis",
+          "rationale": "A step of a common type scale (0.875rem / 1.25rem). Medium weight (500) so labels and button text stand apart from body text at the same size."
+        },
+        {
+          "name": "type-base",
+          "value": {
+            "font_family": "system-ui, sans-serif",
+            "font_size": "1rem",
+            "font_weight": "400",
+            "line_height": "1.5rem",
+            "letter_spacing": "normal"
+          },
+          "current_values": [],
+          "evidence": [],
+          "basis": "hypothesis",
+          "rationale": "A step of a common type scale (1rem / 1.5rem). Regular weight for running text."
+        },
+        {
+          "name": "type-lg",
+          "value": {
+            "font_family": "system-ui, sans-serif",
+            "font_size": "1.125rem",
+            "font_weight": "400",
+            "line_height": "1.75rem",
+            "letter_spacing": "normal"
+          },
+          "current_values": [],
+          "evidence": [],
+          "basis": "hypothesis",
+          "rationale": "A step of a common type scale (1.125rem / 1.75rem). Regular weight for a lead paragraph."
+        },
+        {
+          "name": "type-xl",
+          "value": {
+            "font_family": "system-ui, sans-serif",
+            "font_size": "1.25rem",
+            "font_weight": "600",
+            "line_height": "1.75rem",
+            "letter_spacing": "normal"
+          },
+          "current_values": [],
+          "evidence": [],
+          "basis": "hypothesis",
+          "rationale": "A step of a common type scale (1.25rem / 1.75rem). Semibold (600) for the smallest heading level."
+        },
+        {
+          "name": "type-2xl",
+          "value": {
+            "font_family": "system-ui, sans-serif",
+            "font_size": "1.5rem",
+            "font_weight": "600",
+            "line_height": "2rem",
+            "letter_spacing": "normal"
+          },
+          "current_values": [],
+          "evidence": [],
+          "basis": "hypothesis",
+          "rationale": "A step of a common type scale (1.5rem / 2rem). Semibold (600) for section headings."
+        },
+        {
+          "name": "type-3xl",
+          "value": {
+            "font_family": "system-ui, sans-serif",
+            "font_size": "1.875rem",
+            "font_weight": "600",
+            "line_height": "2.25rem",
+            "letter_spacing": "-0.025em"
+          },
+          "current_values": [],
+          "evidence": [],
+          "basis": "hypothesis",
+          "rationale": "A step of a common type scale (1.875rem / 2.25rem). Semibold (600); -0.025em tracking tightens large Latin headings."
+        },
+        {
+          "name": "type-4xl",
+          "value": {
+            "font_family": "system-ui, sans-serif",
+            "font_size": "2.25rem",
+            "font_weight": "700",
+            "line_height": "2.5rem",
+            "letter_spacing": "-0.025em"
+          },
+          "current_values": [],
+          "evidence": [],
+          "basis": "hypothesis",
+          "rationale": "A step of a common type scale (2.25rem / 2.5rem). Bold (700) for page titles on wider screens; -0.025em tracking."
+        },
+        {
+          "name": "type-5xl",
+          "value": {
+            "font_family": "system-ui, sans-serif",
+            "font_size": "3rem",
+            "font_weight": "700",
+            "line_height": "1",
+            "letter_spacing": "-0.025em"
+          },
+          "current_values": [],
+          "evidence": [],
+          "basis": "hypothesis",
+          "rationale": "A step of a common type scale (3rem / 1). Bold (700) display size with a line height of 1; -0.025em tracking."
+        }
+      ],
+      "semantic": [
+        {
+          "name": "text-body",
+          "role": "Body text",
+          "references": {
+            "default": "type-base"
+          },
+          "status": "proposed"
+        },
+        {
+          "name": "text-body-sm",
+          "role": "Compact body text in tables, menus, and dense forms",
+          "references": {
+            "default": "type-sm"
+          },
+          "status": "proposed"
+        },
+        {
+          "name": "text-caption",
+          "role": "Captions and help text under fields",
+          "references": {
+            "default": "type-xs"
+          },
+          "status": "proposed"
+        },
+        {
+          "name": "text-label",
+          "role": "Form labels and button text",
+          "references": {
+            "default": "type-sm-medium"
+          },
+          "status": "proposed"
+        },
+        {
+          "name": "text-lead",
+          "role": "Lead paragraph under a page title",
+          "references": {
+            "default": "type-lg"
+          },
+          "status": "proposed"
+        },
+        {
+          "name": "text-h4",
+          "role": "Fourth-level heading",
+          "references": {
+            "default": "type-xl"
+          },
+          "status": "proposed"
+        },
+        {
+          "name": "text-h3",
+          "role": "Third-level heading",
+          "references": {
+            "default": "type-2xl"
+          },
+          "status": "proposed"
+        },
+        {
+          "name": "text-h2",
+          "role": "Section heading",
+          "references": {
+            "default": "type-3xl"
+          },
+          "status": "proposed"
+        },
+        {
+          "name": "text-h1",
+          "role": "Page title; one step larger from md up",
+          "references": {
+            "default": "type-3xl",
+            "md": "type-4xl"
+          },
+          "status": "proposed"
+        },
+        {
+          "name": "text-display",
+          "role": "Display headline on landing sections; one step larger from lg up",
+          "references": {
+            "default": "type-4xl",
+            "lg": "type-5xl"
+          },
+          "status": "proposed"
+        }
+      ]
+    },
+    "spacing": {
+      "primitives": [
+        {
+          "name": "space-1",
+          "group": "space",
+          "step": "1",
+          "value": "0.25rem",
+          "current_values": [],
+          "evidence": [],
+          "basis": "hypothesis",
+          "rationale": "Step 1 (0.25rem) on a 0.25rem base, so spacing stays on one grid."
+        },
+        {
+          "name": "space-2",
+          "group": "space",
+          "step": "2",
+          "value": "0.5rem",
+          "current_values": [],
+          "evidence": [],
+          "basis": "hypothesis",
+          "rationale": "Step 2 (0.5rem) on a 0.25rem base, so spacing stays on one grid."
+        },
+        {
+          "name": "space-3",
+          "group": "space",
+          "step": "3",
+          "value": "0.75rem",
+          "current_values": [],
+          "evidence": [],
+          "basis": "hypothesis",
+          "rationale": "Step 3 (0.75rem) on a 0.25rem base, so spacing stays on one grid."
+        },
+        {
+          "name": "space-4",
+          "group": "space",
+          "step": "4",
+          "value": "1rem",
+          "current_values": [],
+          "evidence": [],
+          "basis": "hypothesis",
+          "rationale": "Step 4 (1rem) on a 0.25rem base, so spacing stays on one grid."
+        },
+        {
+          "name": "space-6",
+          "group": "space",
+          "step": "6",
+          "value": "1.5rem",
+          "current_values": [],
+          "evidence": [],
+          "basis": "hypothesis",
+          "rationale": "Step 6 (1.5rem) on a 0.25rem base, so spacing stays on one grid."
+        },
+        {
+          "name": "space-8",
+          "group": "space",
+          "step": "8",
+          "value": "2rem",
+          "current_values": [],
+          "evidence": [],
+          "basis": "hypothesis",
+          "rationale": "Step 8 (2rem) on a 0.25rem base, so spacing stays on one grid."
+        },
+        {
+          "name": "space-12",
+          "group": "space",
+          "step": "12",
+          "value": "3rem",
+          "current_values": [],
+          "evidence": [],
+          "basis": "hypothesis",
+          "rationale": "Step 12 (3rem) on a 0.25rem base, so spacing stays on one grid."
+        },
+        {
+          "name": "space-16",
+          "group": "space",
+          "step": "16",
+          "value": "4rem",
+          "current_values": [],
+          "evidence": [],
+          "basis": "hypothesis",
+          "rationale": "Step 16 (4rem) on a 0.25rem base, so spacing stays on one grid."
+        }
+      ],
+      "semantic": [
+        {
+          "name": "inline-gap",
+          "role": "Gap between an icon and its label, or between buttons in a row",
+          "references": {
+            "default": "space-2"
+          },
+          "status": "proposed"
+        },
+        {
+          "name": "stack-gap",
+          "role": "Gap between stacked form fields and paragraphs",
+          "references": {
+            "default": "space-4"
+          },
+          "status": "proposed"
+        },
+        {
+          "name": "section-gap",
+          "role": "Gap between page sections; wider from lg up",
+          "references": {
+            "default": "space-12",
+            "lg": "space-16"
+          },
+          "status": "proposed"
+        },
+        {
+          "name": "card-padding",
+          "role": "Inner padding of cards; wider from md up",
+          "references": {
+            "default": "space-4",
+            "md": "space-6"
+          },
+          "status": "proposed"
+        }
+      ]
+    },
+    "layout": {
+      "primitives": [
+        {
+          "name": "page-padding-narrow",
+          "value": "1rem",
+          "current_values": [],
+          "evidence": [],
+          "basis": "hypothesis",
+          "rationale": "Keeps content and tap targets off the edge of phone screens."
+        },
+        {
+          "name": "page-padding-wide",
+          "value": "2rem",
+          "current_values": [],
+          "evidence": [],
+          "basis": "hypothesis",
+          "rationale": "More room at the edges once the layout has tablet width."
+        },
+        {
+          "name": "container-72",
+          "value": "72rem",
+          "current_values": [],
+          "evidence": [],
+          "basis": "hypothesis",
+          "rationale": "Caps the page container so text lines and tables stay readable on wide screens."
+        }
+      ],
+      "semantic": [
+        {
+          "name": "page-padding",
+          "role": "Inline padding of the page container",
+          "owner": "Page container",
+          "diagram": "page-padding",
+          "references": {
+            "default": "page-padding-narrow",
+            "md": "page-padding-wide",
+            "lg": "page-padding-wide",
+            "xl": "page-padding-wide"
+          },
+          "status": "proposed"
+        },
+        {
+          "name": "content-width",
+          "role": "Maximum width of the page content",
+          "owner": "Page container",
+          "diagram": "content-width",
+          "references": {
+            "default": "container-72"
+          },
+          "status": "proposed"
+        }
+      ]
+    },
+    "radius": {
+      "primitives": [
+        {
+          "name": "radius-sm",
+          "group": "radius",
+          "step": "sm",
+          "value": "0.375rem",
+          "current_values": [],
+          "evidence": [
+            "Neutral base theme (example)",
+            "--radius 0.625rem × 0.6"
+          ]
+        },
+        {
+          "name": "radius-md",
+          "group": "radius",
+          "step": "md",
+          "value": "0.5rem",
+          "current_values": [],
+          "evidence": [
+            "Neutral base theme (example)",
+            "--radius 0.625rem × 0.8"
+          ]
+        },
+        {
+          "name": "radius-lg",
+          "group": "radius",
+          "step": "lg",
+          "value": "0.625rem",
+          "current_values": [],
+          "evidence": [
+            "Neutral base theme (example)",
+            "--radius 0.625rem"
+          ]
+        },
+        {
+          "name": "radius-xl",
+          "group": "radius",
+          "step": "xl",
+          "value": "0.875rem",
+          "current_values": [],
+          "evidence": [
+            "Neutral base theme (example)",
+            "--radius 0.625rem × 1.4"
+          ]
+        },
+        {
+          "name": "radius-full",
+          "group": "radius",
+          "step": "full",
+          "value": "9999px",
+          "current_values": [],
+          "evidence": [],
+          "basis": "hypothesis",
+          "rationale": "Pill and circle shape for badges, switches, and avatars at any height."
+        }
+      ],
+      "semantic": [
+        {
+          "name": "corner-control",
+          "role": "Buttons, inputs, and selects",
+          "references": {
+            "default": "radius-md"
+          },
+          "status": "proposed",
+          "relationship": "independent"
+        },
+        {
+          "name": "corner-overlay",
+          "role": "Popovers, menus, and dialogs",
+          "references": {
+            "default": "radius-lg"
+          },
+          "status": "proposed",
+          "relationship": "independent"
+        },
+        {
+          "name": "corner-nested",
+          "role": "Items inset 0.25rem inside an overlay: 0.625rem − 0.25rem = 0.375rem",
+          "references": {
+            "default": "radius-sm"
+          },
+          "status": "proposed",
+          "relationship": "shared-contour"
+        },
+        {
+          "name": "corner-card",
+          "role": "Cards",
+          "references": {
+            "default": "radius-xl"
+          },
+          "status": "proposed",
+          "relationship": "independent"
+        },
+        {
+          "name": "corner-pill",
+          "role": "Badges, switches, and avatars",
+          "references": {
+            "default": "radius-full"
+          },
+          "status": "proposed",
+          "relationship": "pill-or-circle"
+        }
+      ]
+    }
+  },
+  "changes": [],
+  "decisions": {
+    "proposed": [
+      "Semantic color names follow common surface-and-text pairs (background and foreground, card, popover, primary, and so on), so component libraries that use them read the tokens without renaming.",
+      "The base theme's neutral values are kept verbatim as primitives; only the primary pair and two light mappings differ.",
+      "primary uses the example blue ramp in both themes: blue-700 under blue-50 text in light, blue-300 under blue-950 text in dark.",
+      "Type, spacing, and breakpoints follow common defaults so utility classes and tokens agree."
+    ],
+    "retained": [],
+    "rejected": [
+      "Google Fonts delivery: the page would load fonts from the network; typefaces stay on system or self-hosted delivery.",
+      "A second brand hue: nothing in this example calls for one."
+    ],
+    "open": [
+      "Brand hue: the blue ramp is an example; replace it with the project's brand color and re-run the contrast checks in both themes.",
+      "muted-foreground (light): the base theme maps it to neutral-500 (oklch(0.556 0 0)), which measures 4.34:1 on muted (oklch(0.97 0 0)), below 4.5:1; on background it measures 4.73:1. This proposal maps it to neutral-550 (oklch(0.535 0 0), a hypothesis). Keep neutral-500 and avoid muted text on muted surfaces, or adopt the darker step.",
+      "ring (light): the base theme maps it to neutral-400 (oklch(0.708 0 0)), which measures 2.59:1 against background, below the 3:1 a focus indicator needs. This proposal maps the light ring to neutral-500 (oklch(0.556 0 0), 4.73:1), the value the base theme uses for the dark ring. If components draw the ring with reduced opacity, the rendered contrast is lower; measure the focus state in the rendered components.",
+      "input (light): the field border oklch(0.922 0 0) measures 1.26:1 against background. If the border is the only cue that identifies a text field, it falls below 3:1; choose a darker input border or another cue. In dark, border and input are translucent white (10% and 15%), so their contrast depends on what is behind them and is not computed here.",
+      "Chart colors: chart-4 (1.72:1) and chart-5 (2.15:1) in light and chart-1 (2.9:1) in dark measure below 3:1 against background. Label series or add patterns before relying on color alone. Several chart and destructive values lie outside sRGB; hex values and contrast use the colors mapped into sRGB.",
+      "Letter spacing: -0.025em on 3xl and larger is tuned for Latin headings; check it with Korean and Japanese headings before adopting.",
+      "system-ui draws a different typeface on each platform; review the type scale on the platforms the product supports."
+    ]
+  }
+}

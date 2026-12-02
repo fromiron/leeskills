@@ -1,6 +1,6 @@
 ---
 name: plan-structure
-description: Chooses the dominant information structure for a website, interface, portfolio, archive, product page, profile, institution, or task flow after the user and content are grounded. Use when deciding between a profile, list, timeline, index, catalog, product explanation, or workflow, or when a page needs restructuring. Not for visual styling, copy edits, mapping how a journey moves between screens, or choosing a layout from trends or a default card grid.
+description: Chooses the dominant information structure for a website, interface, portfolio, archive, product page, profile, institution, or task flow after the user and content are grounded. Use when deciding between a profile, list, timeline, index, catalog, data overview, product explanation, or workflow, or when a page needs restructuring. Not for visual styling, copy edits, mapping how a journey moves between screens, or choosing a layout from trends or a default card grid.
 license: MIT
 compatibility: Agent Skills-compatible clients. Core workflow is instruction-only; optional Python 3.9+ scripts use the standard library and no network.
 metadata:
@@ -58,7 +58,8 @@ close.
 6. `collection-catalog`
 7. `institution-information`
 8. `task-workflow`
-9. `justified-hybrid`
+9. `data-overview`
+10. `justified-hybrid`
 
 Read [references/patterns.md](references/patterns.md) when choosing among
 similar patterns.
@@ -75,7 +76,7 @@ file, which describes a full grammar decision.
 1. Restate the primary user and task.
 2. List the minimum content records needed to complete that task.
 3. Identify the natural organizing key: identity, time, title, project, offer,
-   category, document, or action.
+   category, document, measure, or action.
 4. Choose the grammar that expresses that key directly.
 5. Define the primary content sequence.
 6. Define navigation only where the content volume or multiple tasks require it.
@@ -117,6 +118,8 @@ connect, including failure and recovery.
 - Use an index when names or titles are the primary retrieval keys.
 - Use a catalog when repeated records share a stable schema.
 - Use a task workflow when state and action order determine success.
+- Use a data overview when people monitor or compare quantities and act on
+  what changed.
 - Responsive order must preserve meaning without relying on two-dimensional
   layout except where the content truly requires it.
 

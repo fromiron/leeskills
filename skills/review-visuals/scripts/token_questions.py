@@ -128,7 +128,9 @@ def render_text(document: dict[str, Any]) -> str:
             lines.append(f"   {option['letter']}. {option['label']}")
         # A follow-up asks for a written answer in its prompt; no hint line is needed.
         if item["custom"] and item["options"]:
-            lines.append(f"   {document['custom_label']} {item['custom']}")
+            # A full-width colon carries its own spacing; a Latin colon takes a space.
+            gap = "" if document["custom_label"].endswith("：") else " "
+            lines.append(f"   {document['custom_label']}{gap}{item['custom']}")
         lines.append("")
     return "\n".join(lines).rstrip() + "\n"
 

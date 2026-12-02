@@ -96,23 +96,27 @@ You › 1 oklch(52% 0.17 255)  2C  3D  4B
 
 ### Review the proposal as one page
 
-<img src=".github/assets/showcase/token-proposal-overview-en.png" width="100%" alt="Token proposal page header with the approach 'Guided by your answers' and a 'Your choices' table listing each question, the answer, and the tokens it shaped">
+<img src=".github/assets/showcase/token-proposal-cover-en.png" width="100%" alt="Cover of the token proposal 'Clinic scheduling tokens (example)', set on the proposal's blue brand color with a line drawing of rounded corners and spacing arcs and the prepared, approach, and status notes">
 
-<sub>**Your answers stay traceable.** Each answer lists the tokens it shaped. "Let the AI choose" shapes nothing, so the AI's own choices are never passed off as yours.</sub>
+<sub>**It opens on the brand.** The cover is painted in the proposal's first brand color. Its text uses the proposal's `primary-foreground` when that reaches 4.5:1, and white or ink otherwise. Its line drawing is built from the proposal's own radius and spacing tokens.</sub>
 
-<img src=".github/assets/showcase/token-proposal-primitives-en.png" width="100%" alt="Color primitives table with a swatch, the value, hex, rgb(), and oklch() notations, and evidence; AI-picked values carry a 'Newly chosen' tag">
+<img src=".github/assets/showcase/token-proposal-themes-en.png" width="100%" alt="Color roles section: a small booking card drawn in the light and dark themes side by side, with the primary buttons outlined while the 'primary' step is in view, and the role's light and dark primitives listed beside it">
 
-<sub>**See the color, then copy the format you use.** Each color has a swatch and its hex, `rgb()`, and `oklch()` notations. Values the AI picked are tagged *Newly chosen*; the brand color you supplied keeps its source.</sub>
+<sub>**Every role, in light and dark.** As you scroll through the color roles, a small interface painted only with the proposal's roles outlines where the current role is used, in both themes. Every text pair and the focus ring are checked for contrast in each theme.</sub>
 
-<img src=".github/assets/showcase/token-proposal-semantic-en.png" width="100%" alt="Semantic color table with light and dark mappings and contrast results checked separately for each theme; undecided dark values marked unknown">
+<img src=".github/assets/showcase/token-proposal-type-en.png" width="100%" alt="Typeface posters for system-ui on a primary light, a neutral light, and a primary dark surface, each with a large 'Aa', glyphs, a headline and body sample, weights, delivery, license, and a type scale from 12 to 48 px stepped through the color ramp">
 
-<sub>**Contrast per theme, with gaps left visible.** Light and dark are checked separately. Dark values you have not decided stay *unknown* instead of being filled in.</sub>
+<sub>**Typefaces as a poster series.** Each typeface is shown on the proposal's own surfaces with its glyphs, weights, how it is delivered, and its license. The type scale below it uses the real sizes and steps through a real color ramp.</sub>
 
-Render the same page yourself:
+The page ends with the tokens as CSS custom properties and design-token JSON,
+light and dark included, each with a copy button. Render the same page yourself:
 
 ```bash
-python skills/review-visuals/scripts/render_token_proposal.py examples/token-proposal-guided.en.json --output token-proposal.html
+python skills/review-visuals/scripts/render_token_proposal.py examples/token-proposal-showcase.en.json --output token-proposal.html
 ```
+
+To see how answers to the questions above are traced to the tokens they shaped,
+render `examples/token-proposal-guided.en.json` instead.
 
 ### Checks that know their scope
 
@@ -136,18 +140,18 @@ product. A step counts as verified only when a recorded run performed it. The
 pages below come from the bundled fixture app, walked with a real browser by
 pointer and by keyboard.
 
-<img src=".github/assets/showcase/flow-map-overview-en.png" width="100%" alt="Flow map page for 'Log a workout': 4 recorded runs, 7 of 19 transitions verified by a run, an evidence bar, and findings such as 'Goal not reachable' and 'Failure without recovery' with the skill each one is handed to">
+<img src=".github/assets/showcase/flow-map-overview-en.png" width="100%" alt="Top of the flow map page for 'Log a workout': 4 recorded runs, 7 of 19 transitions verified by a run, revision flow-app-before, an evidence bar split into verified, seen, and unevidenced steps, and the first finding, 'Goal not reachable'">
 
-<sub>**How much is known, at a glance.** The bar separates steps a run verified from steps only seen in code and steps with no evidence. Each finding names the skill that judges it.</sub>
+<sub>**How much is known, at a glance.** The bar separates steps a run verified from steps only seen in code and steps with no evidence. A finding that another skill should judge names that skill.</sub>
 
-<img src=".github/assets/showcase/flow-map-diagram-en.png" width="100%" alt="Flow map drawn as state cards: each row is an action with its destination, condition, and a status word such as VERIFIED, SEEN, NO EVIDENCE, or BLOCKED · KEYBOARD; numbered rows mark the route">
+<img src=".github/assets/showcase/flow-map-diagram-en.png" width="100%" alt="Flow map drawn as state cards with its key beside it. The default route comes first, with a tinted band under the wires of its numbered steps. Each row is an action with its destination, condition, and a status word such as VERIFIED, SEEN, NO EVIDENCE, or BLOCKED · KEYBOARD; a × at the start of a wire marks a step that some recorded runs could not pass">
 
-<sub>**Each card is a state; each row is an action.** Wires on the right move forward and wires on the left go back. Status is written in words and line styles, not color alone. Here the keyboard run could not reach "Add set".</sub>
+<sub>**Each card is a state; each row is an action.** The default route comes first; its steps are numbered and their wires run on a tinted band. Wires on the right lead down the page and wires on the left lead back up. Status is written in words and line styles, not color alone. Here the pointer run reached "Add set" and the keyboard run did not, so its wire starts with a ×.</sub>
 
 Render the same page yourself, or compare two revisions:
 
 ```bash
-python skills/map-flows/scripts/render_flow.py evals/fixtures/flow-app/before/ux-flows/log-workout.flow.json --output flow-map.html
+python skills/map-flows/scripts/render_flow.py evals/fixtures/flow-app/before/ux-flows/log-workout.flow.json --revision flow-app-before --output flow-map.html
 python skills/map-flows/scripts/compare_flows.py evals/fixtures/flow-app/before/ux-flows/log-workout.flow.json evals/fixtures/flow-app/after/ux-flows/log-workout.flow.json
 ```
 

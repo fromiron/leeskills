@@ -11,9 +11,21 @@ or usability evidence.
   Agent Skills discovery.
 - `token-proposal-guided.en.json`, `token-proposal-guided.ja.json` — English and
   Japanese copies of the Korean guided token proposal in
-  `skills/review-visuals/assets/token-proposal-guided-example.json`. The README
-  screenshots in `.github/assets/showcase/` are rendered from these three files
-  with `render_token_proposal.py`.
+  `skills/review-visuals/assets/token-proposal-guided-example.json`, showing how
+  each answer is traced to the tokens it shaped.
+- `token-proposal-showcase.en.json`, `token-proposal-showcase.ko.json`,
+  `token-proposal-showcase.ja.json` — one new-system proposal on a neutral base
+  theme, with the same tokens and text written in each language. Its color
+  roles use common surface-and-text names (`background` and `foreground`,
+  `card`, `primary`, and so on), so the CSS export drops into component
+  libraries that read those names. The base theme's values stay verbatim as
+  observed primitives; an example blue ramp and common type, spacing, and
+  breakpoint defaults are design hypotheses. Every text pair and the focus ring
+  are checked in light and dark, and each typeface is shown on four poster
+  surfaces. Two light mappings that miss their contrast minimum are remapped
+  and listed as open decisions. The token proposal screenshots in the READMEs
+  (`.github/assets/showcase/token-proposal-*.png`) are rendered from these three
+  files with `render_token_proposal.py`.
 
 A complete flow map store, with runs recorded by a real browser and a before
 and after to compare, lives in
