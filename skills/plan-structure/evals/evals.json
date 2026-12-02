@@ -71,6 +71,18 @@
         "No testimonials, statistics, services, or other placeholder sections are added to fill the structure.",
         "The output says which evidence would let the decision become final."
       ]
+    },
+    {
+      "id": "data-overview-dashboard",
+      "prompt": "Plan the structure of our support team's weekly operations page. Team leads check whether ticket volume, first-response time, and open backlog changed since last week, then open the tickets behind a change. Our ticket export has created, first-response, and closed timestamps plus team and channel fields.",
+      "expected_output": "A data-overview decision that runs from the leads' question to key figures with their period and source, then a breakdown by the supplied fields, then a detail table of tickets, with alternatives rejected and chart styling left to review-visuals.",
+      "assertions": [
+        "The dominant grammar is data-overview.",
+        "Each key figure names the question it answers, compares this week with last week, and cites the ticket export as its source.",
+        "The content sequence moves from key figures to a breakdown by team or channel and then to a detail table of the tickets behind a change.",
+        "At least two alternatives, such as collection-catalog or task-workflow, are rejected with reasons.",
+        "No metric, target, or field beyond the supplied export is invented, and chart form and color are left to review-visuals."
+      ]
     }
   ]
 }

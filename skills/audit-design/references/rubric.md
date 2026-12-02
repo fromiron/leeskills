@@ -43,12 +43,28 @@ Full credit requires:
 - visual variants have jobs;
 - type, color, surfaces, radii, shadows, and motion form a small system;
 - shared nested contours use a coherent inward radius relationship;
-- exceptions are intentional and documented.
+- exceptions are intentional and documented;
+- at least one identity anchor traces to the artifact's own content, work, or
+  brand, such as a typeface or color with a recorded reason, authentic
+  imagery, or a structure specific to the content, or the brief records a
+  neutral appearance as a deliberate decision.
 
 Deduct for gratuitous variants or default card, gradient, glow, and bento
 patterns. Also deduct when nested rounded surfaces repeat the same token or
 produce a directly observed or measured contour mismatch without a documented
 communication reason.
+
+Record where each identity anchor comes from: a brand guide, the content, the
+work shown, or the user's stated decision. An anchor without a traced source
+does not count. When no brand guide or brief was supplied and no anchor traces
+to the content or the work shown, the item is unchecked: list the identity
+anchor in `unknown_items`.
+
+As a deduction prompt, picture an unrelated product's name and logo in place
+of this one. When the visual system stays equally plausible, deduct and record
+the finding as `inferred`, describing the swap. The swap test is not a
+required item, so it never sets the category's evidence state; it never
+creates a hard failure and says nothing about who or what made the artifact.
 
 ## 4. Typography, spacing, and alignment — 15
 

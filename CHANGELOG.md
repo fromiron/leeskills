@@ -4,6 +4,293 @@ All notable changes are documented here.
 
 ## [Unreleased]
 
+This release redesigns the two pages the skills generate, the token proposal
+and the flow map, and adds design guidance the reviews read. The token
+proposal gains brand colors, lists of contrast pairs checked in light and
+dark, typeface posters on several surfaces, and code to paste in CSS and in
+the Design Tokens Format Module 2025.10. An independent review of the token
+page, and a second verification of the fixes, found defects; each was
+reproduced, fixed, and given a regression test. The effect on real clients is
+not measured; no client run is recorded under `evals/runs/`.
+
+### Breaking changes
+
+- `review-visuals`: a new-system token proposal proposes and checks a dark
+  theme beside light, as design hypotheses, unless the user or the brief
+  excludes it. Adopting dark mode stays an open decision. A normalize proposal
+  still leaves dark values without project evidence `unknown`.
+  `design-workflow`'s composition map and `verify-changes`' token proposal
+  test follow the same rule, and the routing vocabulary's
+  `fill-undecided-context` now means filling a context the user or brief
+  excluded, or presenting a proposed context as decided.
+- `review-visuals`: `validate_token_proposal.py` rejects more input:
+  - a type token whose weight is not one its typeface delivers, when the
+    specimen lists `weights` (a list, or a range such as `400..700` for a
+    variable font); unknown and relative weights are not checked;
+  - two token names that export to the same CSS property, such as `teal.700`
+    and `teal-700`, or a token named like a type token's field property,
+    such as `type-body-font-size`;
+  - a mapping context that is not a plain name such as `dark` or `md`;
+  - a breakpoint named like a theme or language context (`default`, `light`,
+    `dark`, `en`, `ko`, `ja`), named like another breakpoint, starting at the
+    same width as another, or with a width that is not a safe CSS value;
+  - a semantic token mapped under both `default` and `light`, which both set
+    the base value in the exported CSS;
+  - a mapping target that is not a primitive name, and a token name with a
+    trailing newline.
+- `review-visuals`: a contrast pair is checked in every context either side
+  maps; a language or breakpoint mapping is checked again in dark when either
+  side maps dark, and a language at each breakpoint either side maps when that
+  shows a new pair. Values resolve as the exported CSS applies them: a
+  breakpoint uses the widest mapping at or below it, a language wins over a
+  breakpoint, and in dark a dark value wins over both. A text token mapped
+  only under `default` or `light` now meets the background's dark value too,
+  so a proposal that passed while such a pair was never compared can fail, or
+  report that pair `unknown`. In dark, a side without a dark value stays
+  `unknown`, although the pasted CSS keeps its light value there.
+
+### Token proposal page (`review-visuals`)
+
+- The page opens on a cover in the proposal's first brand color, with line
+  art drawn from the proposal's radius and spacing tokens. Its text uses the
+  proposal's `primary-foreground` when that reaches 4.5:1 on the cover, and
+  white or ink otherwise. The status moved from a badge into the cover facts;
+  `data-proposal-status="proposed"` stays.
+- A brand section comes first: each brand color as a large field written in
+  oklch first, then hex and `rgb()`, with lightness, chroma, and hue meters.
+  No CMYK or Pantone values are given; they depend on print profiles and
+  would be invented.
+- The sidebar is a plain numbered list, and each section carries its number.
+  A color ramp runs from lightest to darkest and wraps to fit its row instead
+  of scrolling sideways; a categorical group, such as chart colors, keeps the
+  order it was written in.
+- When the proposal uses common surface-and-text roles (`background`,
+  `foreground`, `card`, `primary`, and so on), a small interface painted only
+  with those roles is pinned beside the role list, light and dark side by
+  side so the stage fits one screen, with a classic scrollbar too. As each
+  role scrolls past, the places it is used are outlined in every theme. A
+  single-theme proposal paints its default mapping; without those roles, the
+  ramps take its place. A language or breakpoint result checked in dark
+  appears in that context's column, labeled such as `ko+dark`.
+- Typeface posters form a series on each declared surface, with a glyph line
+  for every script the family covers, weight samples, delivery, and a plain
+  license line. A ladder under each poster sets the proposal's own type sizes
+  in px, names the roles that use each size, and steps through a real color
+  ramp. Posters clip with `overflow: clip`, so the ladder's scroll animation
+  follows the page and every sample reaches its real size.
+- Spacing and radius are drawn at one stated magnification with their
+  numbers, `full` radius as a pill. A radius the figure cannot draw at a
+  known size, such as an em value, stays in the table only, and a zero radius
+  no longer stops the renderer. Breakpoint frames keep their true proportions
+  and label page padding and container width.
+- Text on the cover, brand fields, ladder rows, and poster tags reaches
+  4.5:1. No text is faded with opacity or set on a tint of its own color, and
+  when neither white nor the near-black ink reads on a mid-tone color, the
+  page falls back to pure white or black, one of which always reaches about
+  4.58:1.
+- A new export section gives the proposal as code to paste, each block with a
+  copy button that falls back to selecting the code:
+  - CSS custom properties, every selector at the specificity of one class:
+    light values on `:root`, then breakpoints in media queries from narrowest
+    to widest (px, rem, or em, one starting at 0 included), each named in a
+    comment with its hypothesis label, then `en`, `ko`, and `ja` on
+    `:where(:root):lang(…)` and any other context, such as a breakpoint of
+    unknown width, on `:where(:root)[data-context="…"]`, and dark values on
+    `.dark` last, so a theme value always wins wherever the `.dark` class
+    sits. Unknown values stay comments.
+  - JSON in the Design Tokens Format Module 2025.10: colors as `colorSpace`
+    and `components` objects in the space they were written in, dimensions as
+    `value` and `unit`, typography with all five parts, breakpoints as
+    dimensions (an em width as rem, which a media query treats the same),
+    and semantic tokens in one group per context as aliases of the
+    primitives, including aliases across foundations. Every primitive and
+    breakpoint carries its evidence basis in `$extensions`. Unknown values
+    are left out, and a value the format cannot express, such as `min()` or a
+    type token with a zero font size, stays as CSS in its group's
+    `$extensions`, with its basis, instead of being dropped; a role that
+    points at it names only the CSS properties the CSS export defines.
+- Scroll-driven figures animate toward the token they show, such as a corner
+  rounding to its radius, a gap or space opening to its size, a frame
+  widening to its breakpoint, or a mark moving to its oklch coordinate. The
+  cover, section heads, brand fields, ramps, and posters also have scroll
+  entrances and parallax that carry no token, recorded as an exception to the
+  page's chrome budget. Without scroll timelines, with reduced motion, and in
+  print, including pseudo-elements, the page shows the final state, and
+  nothing starts hidden.
+- The page stays light, so a browser that darkens pages cannot invert its
+  swatches. Export code blocks are named regions, headings no longer skip a
+  level, a wide choices table scrolls inside its own region instead of
+  widening the page on a phone, Japanese interface samples, poster headlines,
+  and paragraphs break at phrases, localized notes and poster tags are not set
+  in a monospace face that has no Hangul or kana, print shows every color
+  story swatch at full strength, and a failed copy resets its button.
+
+### Token proposal data (`review-visuals`)
+
+- `brand_colors` names color primitives with a display name and an optional
+  role and evidence. The report gives each in hex, `rgb()`, and `oklch()`
+  with the primitive's basis.
+- A semantic color's `contrast` takes one pair or a list of pairs. A pair's
+  `kind` is `text` (4.5:1 by default) or `non-text` (3:1) for a focus ring or
+  control boundary, and each pair is checked in every context either side
+  maps, as above. The JSON schema states the same context and breakpoint
+  name rules as the validator.
+- `poster_surfaces` shows a typeface on several surfaces resolved in their
+  own theme, and the poster's text pairs are checked there. A specimen needs
+  `poster_surface`, `poster_surfaces`, or both, and a declared surface is
+  never recognized by its id.
+- New `examples/token-proposal-showcase.{en,ko,ja}.json`: one new-system
+  proposal on a neutral base theme whose values stay observed, with an example
+  blue brand, type, spacing, and breakpoints as hypotheses, every text pair
+  and the focus ring checked in light and dark, and four poster surfaces. The
+  README token screenshots are rendered from it.
+- `references/token-proposal.md` no longer lists fonts from a dated Google
+  Fonts check; it says popularity is no evidence and each family needs
+  confirming. Japanese examples, token questions, and the Japanese README
+  transcript use full-width punctuation, and the free-input label no longer
+  adds a space after a full-width colon.
+- Evals: `dark-mode-recommended` checks that a new-system proposal proposes
+  dark, and `dark-mode-undecided` is reworded so the brief excludes dark.
+  `examples/README.md` describes the showcase files.
+
+### Flow map page (`map-flows`)
+
+- `render_flow.py` marks a step that some recorded runs reached and others
+  did not with a × at the start of its wire, which keeps its evidence line. A
+  × at the end still means no recorded run reached the step, and the key
+  names both.
+- Each failure card states its worst recovery across the journey's
+  scenarios, read on the layer the Scenarios table judges: `FAILURE ·
+  RECOVERS`, `FAILURE · EXIT ONLY`, or `FAILURE · TRAPPED`. A failure no
+  scenario enters shows `FAILURE` alone. Dead ends (`NO WAY ON`) come from
+  the scenario and layer the numbered route is drawn from, and a state on
+  the route is never marked, even when a side trip can leave it with no way
+  on; Needs attention still names that case. Exit-only and trapped failures
+  and dead ends have a dashed border, and only the problem role is red.
+- Wires keep their line style where they cross: vertical runs are painted
+  before the stubs that cross them, dashes continue around corners, and
+  halos have butt caps, so a wire's own corner has no notch. Seen wires are
+  muted like inferred and unknown ones, so dark ink always means a recorded
+  run reached the step; the evidence bar uses the same ink. The default
+  route is one tinted band under each route wire instead of a recolored
+  wire.
+- Cards follow the default route first and end on its goal; states off the
+  route follow a divider, and ways out come last. Wires that lead down the
+  page run on the right and wires that lead back up run on the left, and the
+  caption says so instead of forward and back.
+- A key in the words the rows and cards print (`VERIFIED`, `SEEN`,
+  `INFERRED`, `NO EVIDENCE`, `BLOCKED / DIVERGED`), with keys for the route
+  band, route step, failure, dashed, and goal cards, comes before the
+  drawing. Where the column beside it still holds the drawing at full size,
+  the key sits beside the drawing, and stays in view while the map scrolls
+  where the window is tall enough to show all of it; otherwise, and in print,
+  it sits above.
+- The drawing is always at full size, so its text never shrinks. When its
+  column is narrower, it scrolls sideways in a region named for its journey.
+- Each map has a list version built from the same cards: states, roles,
+  actions, destinations, conditions, status, and which input failed. It is
+  the accessible map at every width and replaces the drawing at 600px and
+  narrower, where a status naming several inputs wraps inside its card.
+  The key, drawing, and print bands are hidden from assistive technology.
+- On phones the Scenarios table stacks into blocks whose cells name their
+  column. Scroll areas are named by their journey and heading; the
+  Transitions and Recorded runs tables are groups inside their named
+  sections rather than second landmarks. The page script keeps an area's tab
+  stop, role, and name only while it scrolls, so a drawing that fits adds no
+  empty landmark; without the script every area stays focusable.
+- Print unwinds grid containers, prints every table column, and keeps
+  headings and the key with what follows. The map prints as one band per
+  card that reuses the drawing and scales to the page width, so no card
+  splits across pages and a wide map is not cut off. Paper stays light under
+  a dark screen scheme.
+- An action's meta line wraps whole parts onto further lines instead of
+  truncating them, and conditions wrap too. When a long status, such as a
+  step blocked for several inputs, leaves too little room beside it, the
+  status takes its own lines, broken between inputs, and the destination
+  stays whole.
+- Korean and Japanese: Hangul or kana map text on a page in another language
+  carries its own `lang`, breaks by its own rules, and draws with its own
+  font stack; Latin map text keeps the page's language. Japanese never
+  starts a line with small kana or a closing mark, and breaks headings,
+  short labels, and paragraphs at phrases where the browser supports it;
+  drawn Japanese lines break after a particle or punctuation and avoid
+  splitting a katakana word.
+- Japanese page strings use a full-width `：` and `・` to join chrome words,
+  as in `ブロック・キーボード`. The Korean dead-end role is `진행 불가`, no
+  longer the word for a blocked step.
+- The evidence key's notes follow their labels. The README flow map
+  screenshots are re-rendered from the bundled `before` store, and their
+  render command passes `--revision flow-app-before` so the page matches
+  them.
+
+### Design guidance
+
+The visual, audit, motion, component, structure, and accessibility references
+gain relationship checks for color ramps, visual identity, proximity, type
+roles, Korean and Japanese text, motion timing, data display, and forced
+colors. Each check states a relationship and its evidence label, not a value
+to copy.
+
+- `audit-design`: a scored audit with no brand guide or brief, and no identity
+  anchor traced to the content or the work shown, lists the identity anchor
+  in `unknown_items`, which caps visual entropy control at half its maximum.
+  Rubric category 3 requires an identity anchor with a traced source, or
+  neutrality recorded as a deliberate decision; a logo-swap test is a
+  deduction prompt recorded as `inferred` and makes no claim about
+  authorship. Category maxima and the bundled example's score are unchanged.
+- `audit-design`: the catalog adds library defaults presented as identity,
+  texture and effect fill, decorative monospace, one timing for everything,
+  and a data display section. A library resemblance seen only in a rendering
+  is at most `inferred`, and no library is named from appearance. The
+  catalog's header now claims corpus derivation only for entries with a
+  corpus contrast note.
+- `review-visuals`: `budget-rules.md` adds ramp and context relationships,
+  type-role distinctions and fluid sizes that keep a `rem` or `em` term,
+  proximity ordering and alignment axes, and a CJK and mixed-script section.
+  `keep-all` pairs with `overflow-wrap: break-word`, which does not lower a
+  box's min-content width, so a long URL can still overflow a flex item,
+  table cell, or button; `anywhere` goes on the element that holds the long
+  string. A guardrail keeps control boundaries, focus, and selected states
+  visible under forced colors, with a focus ring of 3:1 against each color
+  it touches.
+- `review-visuals`: the new `references/data-display.md` covers chart form,
+  zero baselines for bars, series color and contrast, tabular figures, a
+  period on every delta, table alternatives, and charts with no data role.
+  `SKILL.md` loads it only when charts, tables, metric tiles, or dashboards
+  are in scope, and the description now names charts, data tables, and
+  dashboards.
+- `review-motion`: `motion-rules.md` adds timing and easing: duration grows
+  with distance and changed area, an exit is no slower than its entrance,
+  reversible states reverse from their current value, and animated
+  properties are named. `assets/reduced-motion.css` uses the project's
+  motion tokens.
+- `review-components`: content checks include line breaking in each script,
+  and responsive and state checks include forced colors and the per-color
+  focus ring.
+- `check-accessibility`: the checklist adds "Forced colors and focus
+  contrast" as a project guardrail recorded under a criterion name with no
+  WCAG number and level `project`, apart from conformance; `SKILL.md` points
+  to it beside the motion guardrail.
+- `plan-structure`: a new `data-overview` grammar for pages that monitor or
+  compare quantities runs from the question to key figures with period and
+  source, then a breakdown, then a detail table. The validator, both schema
+  enums, `SKILL.md`, and its description accept it, and a routing case sends
+  a dashboard structure question to it.
+
+### Tests
+
+- New `tests/test_token_page_design.py`,
+  `tests/test_token_proposal_showcase.py`, `tests/test_flow_map_page.py`,
+  and `tests/test_design_guidance.py`. Each
+  defect the review and the verification reproduced has a regression test,
+  and the JSON export of every bundled proposal is checked against the
+  format's color, dimension, and typography shapes, with every alias
+  resolved. The schema test reads the context name rules from the validator,
+  and the weight test counts the weights the validator actually compares.
+- `tests/test_repository.py` loads `data-display.md` conditionally and
+  expects the example's light-only `status-negative` to leave its dark
+  contrast `unknown`.
+
 ## [0.10.0] - 2026-11-30
 
 This release fixes defects found by a standalone and workflow review of every

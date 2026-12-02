@@ -421,13 +421,19 @@ class FlowTests(unittest.TestCase):
             self.assertIn(f'<html lang="{language}">', html)
             self.assertNotIn("{{", html)
             self.assertNotRegex(html, r'(?:src|href)=["\']https?://')
-            self.assertEqual(html.count("<svg xmlns"), 2, msg="one map per journey")
-            self.assertIn('role="img"', html)
+            # One visual map per journey. The list built from the same cards is the
+            # accessible map, so the drawing is hidden from assistive technology,
+            # and print bands reuse the drawing instead of repeating it.
+            self.assertEqual(html.count("<svg xmlns"), 2, msg="one visual map per journey")
+            self.assertEqual(len(re.findall(r'<svg xmlns="[^"]+" class="map-svg"[^>]*aria-hidden="true"', html)), 2)
+            self.assertEqual(html.count('<div class="map-list">'), 2, msg="one list version per journey")
+            self.assertEqual(len(re.findall(r'<g id="journey-[a-z0-9-]+-drawing">', html)), 2)
+            self.assertNotIn('role="img"', html)
         self.assertEqual(pages["en"], self.run_script("render_flow.py", str(BEFORE), "--language", "en").stdout)
         self.assertIn("BLOCKED · KEYBOARD", pages["en"])
         self.assertIn("Hand to check-accessibility", pages["en"])
         self.assertIn("막힘 · 키보드", pages["ko"])
-        self.assertIn("ブロック · キーボード", pages["ja"])
+        self.assertIn("ブロック・キーボード", pages["ja"])
 
         template = (SKILL / "assets" / "flow-page-template.html").read_text(encoding="utf-8")
         style = template.split("<style>", 1)[1].split("</style>", 1)[0]

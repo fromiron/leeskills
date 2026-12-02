@@ -12,9 +12,10 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .motion-component[data-transitioning="true"] {
+    /* The project's own motion tokens for a state change. */
     transition:
-      opacity 160ms ease,
-      transform 160ms ease;
+      opacity var(--motion-duration-state) var(--motion-ease-standard),
+      transform var(--motion-duration-state) var(--motion-ease-standard);
   }
 }
 

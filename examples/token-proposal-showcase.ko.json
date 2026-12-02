@@ -1,0 +1,1398 @@
+{
+  "project": "병원 예약 쇼케이스 (예시)",
+  "language": "ko",
+  "title": "병원 예약 서비스 토큰 (예시)",
+  "summary": "뉴트럴 기본 테마에 예시 파란색 브랜드와 널리 쓰이는 글자·간격·브레이크포인트를 더한 새 시스템 제안입니다. 모든 텍스트 조합을 라이트와 다크에서 검사했습니다. 예시 데이터입니다.",
+  "status": "proposed",
+  "mode": "new-system",
+  "prepared": "예시 데이터",
+  "evidence_basis": [
+    "라이트·다크 값이 있는 뉴트럴 기본 테마 (예시)",
+    "널리 쓰이는 글자 크기, 0.25rem 간격 단위, 브레이크포인트를 디자인 가설로 사용 (예시)",
+    "이 파일 뒤에는 제품, 브랜드, 사용자 조사가 없습니다. 제안 형식을 보여 주기 위한 파일입니다 (예시)"
+  ],
+  "brand_colors": [
+    {
+      "token": "blue-700",
+      "name": "브랜드 블루",
+      "role": "라이트 테마의 주요 동작 (예시 색조이므로 프로젝트 브랜드 색으로 바꾸세요)"
+    },
+    {
+      "token": "neutral-950",
+      "name": "잉크",
+      "role": "라이트 테마의 글자, 다크 테마의 페이지 배경"
+    },
+    {
+      "token": "neutral-0",
+      "name": "페이퍼",
+      "role": "라이트 테마의 페이지·카드·팝오버 배경"
+    }
+  ],
+  "specimen_text": "멤버 초대 · 결제 · 역할 · 설정",
+  "typeface_specimens": [
+    {
+      "id": "system-ui",
+      "family": "system-ui",
+      "category_label": "UI 산세리프",
+      "token_ref": "text-body",
+      "delivery": "system",
+      "scripts": [
+        "latin"
+      ],
+      "weights": [
+        400,
+        500,
+        600,
+        700
+      ],
+      "license": {
+        "name": "운영체제 기본 제공",
+        "evidence_state": "inferred",
+        "evidence": []
+      },
+      "poster_surface": {
+        "background": "primary",
+        "foreground": "primary-foreground",
+        "muted": "blue-100",
+        "radius": "corner-card",
+        "light_surface": "background",
+        "light_text": "foreground",
+        "dark_surface": "background",
+        "dark_text": "foreground"
+      },
+      "poster_surfaces": [
+        {
+          "id": "primary-light",
+          "label": "프라이머리 · 라이트",
+          "context": "light",
+          "background": "primary",
+          "foreground": "primary-foreground",
+          "muted": "blue-100"
+        },
+        {
+          "id": "neutral-light",
+          "label": "뉴트럴 · 라이트",
+          "context": "light",
+          "background": "muted",
+          "foreground": "foreground",
+          "muted": "muted-foreground",
+          "border": "border"
+        },
+        {
+          "id": "primary-dark",
+          "label": "프라이머리 · 다크",
+          "context": "dark",
+          "background": "primary",
+          "foreground": "primary-foreground",
+          "muted": "blue-900"
+        },
+        {
+          "id": "neutral-dark",
+          "label": "뉴트럴 · 다크",
+          "context": "dark",
+          "background": "muted",
+          "foreground": "foreground",
+          "muted": "muted-foreground",
+          "border": "border"
+        }
+      ],
+      "headline_specimen": "팀원을 초대하세요",
+      "body_specimen": "멤버는 프로젝트를 편집할 수 있고, 소유자는 설정에서 결제와 역할도 관리합니다.",
+      "evidence": [],
+      "basis": "hypothesis",
+      "rationale": "모든 타입 토큰과 같은 스택입니다. 글꼴을 내려받지 않고, 글자 크기 체계가 쓰는 400~700 굵기를 씁니다. 두 테마의 프라이머리·뉴트럴 표면에 놓고 확인합니다."
+    },
+    {
+      "id": "pretendard",
+      "family": "Pretendard",
+      "category_label": "한글 UI 후보",
+      "token_ref": "--font-sans-ko",
+      "delivery": "local",
+      "scripts": [
+        "latin",
+        "hangul"
+      ],
+      "weights": [
+        400,
+        500,
+        600,
+        700
+      ],
+      "license": {
+        "name": "SIL Open Font License 1.1",
+        "evidence_state": "inferred",
+        "evidence": [
+          "Pretendard는 SIL OFL 1.1로 배포된다고 알려져 있으나, 이 예시에는 글꼴 파일도 LICENSE 파일도 없어 확인하지 않았습니다 (예시)"
+        ]
+      },
+      "poster_surface": {
+        "background": "primary",
+        "foreground": "primary-foreground",
+        "muted": "blue-100",
+        "radius": "corner-card",
+        "light_surface": "background",
+        "light_text": "foreground",
+        "dark_surface": "background",
+        "dark_text": "foreground"
+      },
+      "poster_surfaces": [
+        {
+          "id": "primary-light",
+          "label": "프라이머리 · 라이트",
+          "context": "light",
+          "background": "primary",
+          "foreground": "primary-foreground",
+          "muted": "blue-100"
+        },
+        {
+          "id": "neutral-light",
+          "label": "뉴트럴 · 라이트",
+          "context": "light",
+          "background": "muted",
+          "foreground": "foreground",
+          "muted": "muted-foreground",
+          "border": "border"
+        },
+        {
+          "id": "primary-dark",
+          "label": "프라이머리 · 다크",
+          "context": "dark",
+          "background": "primary",
+          "foreground": "primary-foreground",
+          "muted": "blue-900"
+        },
+        {
+          "id": "neutral-dark",
+          "label": "뉴트럴 · 다크",
+          "context": "dark",
+          "background": "muted",
+          "foreground": "foreground",
+          "muted": "muted-foreground",
+          "border": "border"
+        }
+      ],
+      "headline_specimen": "결제 수단을 확인해 주세요",
+      "body_specimen": "다음 결제일은 12월 15일입니다. 카드 정보는 설정 › 결제에서 바꿀 수 있습니다.",
+      "evidence": [],
+      "basis": "hypothesis",
+      "rationale": "한국어 UI 글자를 Pretendard로 바꿀지 검토하기 위한 후보입니다. 타입 토큰은 아직 system-ui를 쓰고, --font-sans-ko로 연결합니다. 직접 호스팅할 굵기는 크기 체계가 쓰는 400~700입니다."
+    }
+  ],
+  "naming": {
+    "primitive": {
+      "separator": "-",
+      "parts": [
+        {
+          "text": "blue",
+          "label": "색 계열"
+        },
+        {
+          "text": "700",
+          "label": "단계"
+        }
+      ]
+    },
+    "semantic": {
+      "separator": "-",
+      "parts": [
+        {
+          "text": "card",
+          "label": "역할"
+        },
+        {
+          "text": "foreground",
+          "label": "그 위의 내용"
+        }
+      ]
+    }
+  },
+  "breakpoints": [
+    {
+      "name": "sm",
+      "min_width": "40rem",
+      "basis": "hypothesis",
+      "rationale": "널리 쓰이는 sm 브레이크포인트로, 익숙한 너비에서 레이아웃이 바뀝니다."
+    },
+    {
+      "name": "md",
+      "min_width": "48rem",
+      "basis": "hypothesis",
+      "rationale": "널리 쓰이는 md 브레이크포인트로, 익숙한 너비에서 레이아웃이 바뀝니다."
+    },
+    {
+      "name": "lg",
+      "min_width": "64rem",
+      "basis": "hypothesis",
+      "rationale": "널리 쓰이는 lg 브레이크포인트로, 익숙한 너비에서 레이아웃이 바뀝니다."
+    },
+    {
+      "name": "xl",
+      "min_width": "80rem",
+      "basis": "hypothesis",
+      "rationale": "널리 쓰이는 xl 브레이크포인트로, 익숙한 너비에서 레이아웃이 바뀝니다."
+    }
+  ],
+  "foundations": {
+    "color": {
+      "primitives": [
+        {
+          "name": "neutral-0",
+          "group": "neutral",
+          "step": "0",
+          "value": "oklch(1 0 0)",
+          "current_values": [],
+          "evidence": [
+            "뉴트럴 기본 테마 (예시)",
+            "사용처: 라이트: background, card, popover"
+          ]
+        },
+        {
+          "name": "neutral-50",
+          "group": "neutral",
+          "step": "50",
+          "value": "oklch(0.985 0 0)",
+          "current_values": [],
+          "evidence": [
+            "뉴트럴 기본 테마 (예시)",
+            "사용처: 라이트: primary-foreground · 다크: foreground, card-foreground, popover-foreground, secondary-foreground, accent-foreground"
+          ]
+        },
+        {
+          "name": "neutral-100",
+          "group": "neutral",
+          "step": "100",
+          "value": "oklch(0.97 0 0)",
+          "current_values": [],
+          "evidence": [
+            "뉴트럴 기본 테마 (예시)",
+            "사용처: 라이트: secondary, muted, accent"
+          ]
+        },
+        {
+          "name": "neutral-200",
+          "group": "neutral",
+          "step": "200",
+          "value": "oklch(0.922 0 0)",
+          "current_values": [],
+          "evidence": [
+            "뉴트럴 기본 테마 (예시)",
+            "사용처: 라이트: border, input · 다크: primary"
+          ]
+        },
+        {
+          "name": "neutral-400",
+          "group": "neutral",
+          "step": "400",
+          "value": "oklch(0.708 0 0)",
+          "current_values": [],
+          "evidence": [
+            "뉴트럴 기본 테마 (예시)",
+            "사용처: 라이트: ring · 다크: muted-foreground"
+          ]
+        },
+        {
+          "name": "neutral-500",
+          "group": "neutral",
+          "step": "500",
+          "value": "oklch(0.556 0 0)",
+          "current_values": [],
+          "evidence": [
+            "뉴트럴 기본 테마 (예시)",
+            "사용처: 라이트: muted-foreground · 다크: ring"
+          ]
+        },
+        {
+          "name": "neutral-550",
+          "group": "neutral",
+          "step": "550",
+          "value": "oklch(0.535 0 0)",
+          "current_values": [],
+          "evidence": [],
+          "basis": "hypothesis",
+          "rationale": "라이트 테마의 muted-foreground는 muted 위에서 4.5:1이 필요합니다. neutral-500(oklch(0.556 0 0))은 그 위에서 4.34:1이라, 라이트 테마에만 조금 더 어두운 단계를 제안합니다. 미결정 사항을 참고하세요."
+        },
+        {
+          "name": "neutral-800",
+          "group": "neutral",
+          "step": "800",
+          "value": "oklch(0.269 0 0)",
+          "current_values": [],
+          "evidence": [
+            "뉴트럴 기본 테마 (예시)",
+            "사용처: 다크: secondary, muted, accent"
+          ]
+        },
+        {
+          "name": "neutral-900",
+          "group": "neutral",
+          "step": "900",
+          "value": "oklch(0.205 0 0)",
+          "current_values": [],
+          "evidence": [
+            "뉴트럴 기본 테마 (예시)",
+            "사용처: 라이트: primary, secondary-foreground, accent-foreground · 다크: card, popover, primary-foreground"
+          ]
+        },
+        {
+          "name": "neutral-950",
+          "group": "neutral",
+          "step": "950",
+          "value": "oklch(0.145 0 0)",
+          "current_values": [],
+          "evidence": [
+            "뉴트럴 기본 테마 (예시)",
+            "사용처: 라이트: foreground, card-foreground, popover-foreground · 다크: background"
+          ]
+        },
+        {
+          "name": "neutral-0-a10",
+          "group": "neutral-alpha",
+          "step": "10",
+          "value": "oklch(1 0 0 / 10%)",
+          "current_values": [],
+          "evidence": [
+            "뉴트럴 기본 테마 (예시)",
+            "사용처: 다크: border"
+          ]
+        },
+        {
+          "name": "neutral-0-a15",
+          "group": "neutral-alpha",
+          "step": "15",
+          "value": "oklch(1 0 0 / 15%)",
+          "current_values": [],
+          "evidence": [
+            "뉴트럴 기본 테마 (예시)",
+            "사용처: 다크: input"
+          ]
+        },
+        {
+          "name": "red-600",
+          "group": "red",
+          "step": "600",
+          "value": "oklch(0.577 0.245 27.325)",
+          "current_values": [],
+          "evidence": [
+            "뉴트럴 기본 테마 (예시)",
+            "사용처: 라이트: destructive"
+          ]
+        },
+        {
+          "name": "red-400",
+          "group": "red",
+          "step": "400",
+          "value": "oklch(0.704 0.191 22.216)",
+          "current_values": [],
+          "evidence": [
+            "뉴트럴 기본 테마 (예시)",
+            "사용처: 다크: destructive"
+          ]
+        },
+        {
+          "name": "chart-light-1",
+          "group": "chart-light",
+          "step": "1",
+          "value": "oklch(0.646 0.222 41.116)",
+          "current_values": [],
+          "evidence": [
+            "뉴트럴 기본 테마 (예시)",
+            "사용처: 라이트: chart-1"
+          ]
+        },
+        {
+          "name": "chart-light-2",
+          "group": "chart-light",
+          "step": "2",
+          "value": "oklch(0.6 0.118 184.704)",
+          "current_values": [],
+          "evidence": [
+            "뉴트럴 기본 테마 (예시)",
+            "사용처: 라이트: chart-2"
+          ]
+        },
+        {
+          "name": "chart-light-3",
+          "group": "chart-light",
+          "step": "3",
+          "value": "oklch(0.398 0.07 227.392)",
+          "current_values": [],
+          "evidence": [
+            "뉴트럴 기본 테마 (예시)",
+            "사용처: 라이트: chart-3"
+          ]
+        },
+        {
+          "name": "chart-light-4",
+          "group": "chart-light",
+          "step": "4",
+          "value": "oklch(0.828 0.189 84.429)",
+          "current_values": [],
+          "evidence": [
+            "뉴트럴 기본 테마 (예시)",
+            "사용처: 라이트: chart-4"
+          ]
+        },
+        {
+          "name": "chart-light-5",
+          "group": "chart-light",
+          "step": "5",
+          "value": "oklch(0.769 0.188 70.08)",
+          "current_values": [],
+          "evidence": [
+            "뉴트럴 기본 테마 (예시)",
+            "사용처: 라이트: chart-5 · 다크: chart-3"
+          ]
+        },
+        {
+          "name": "chart-dark-1",
+          "group": "chart-dark",
+          "step": "1",
+          "value": "oklch(0.488 0.243 264.376)",
+          "current_values": [],
+          "evidence": [
+            "뉴트럴 기본 테마 (예시)",
+            "사용처: 다크: chart-1"
+          ]
+        },
+        {
+          "name": "chart-dark-2",
+          "group": "chart-dark",
+          "step": "2",
+          "value": "oklch(0.696 0.17 162.48)",
+          "current_values": [],
+          "evidence": [
+            "뉴트럴 기본 테마 (예시)",
+            "사용처: 다크: chart-2"
+          ]
+        },
+        {
+          "name": "chart-dark-3",
+          "group": "chart-dark",
+          "step": "3",
+          "value": "oklch(0.769 0.188 70.08)",
+          "current_values": [],
+          "evidence": [
+            "뉴트럴 기본 테마 (예시)",
+            "사용처: 라이트: chart-5 · 다크: chart-3"
+          ]
+        },
+        {
+          "name": "chart-dark-4",
+          "group": "chart-dark",
+          "step": "4",
+          "value": "oklch(0.627 0.265 303.9)",
+          "current_values": [],
+          "evidence": [
+            "뉴트럴 기본 테마 (예시)",
+            "사용처: 다크: chart-4"
+          ]
+        },
+        {
+          "name": "chart-dark-5",
+          "group": "chart-dark",
+          "step": "5",
+          "value": "oklch(0.645 0.246 16.439)",
+          "current_values": [],
+          "evidence": [
+            "뉴트럴 기본 테마 (예시)",
+            "사용처: 다크: chart-5"
+          ]
+        },
+        {
+          "name": "blue-50",
+          "group": "blue",
+          "step": "50",
+          "value": "oklch(0.97 0.013 259)",
+          "current_values": [],
+          "evidence": [],
+          "basis": "hypothesis",
+          "rationale": "색이 있는 primary를 보여 주려고 고른 예시 브랜드 색조입니다. 프로젝트의 브랜드 색으로 바꾸세요. 색상각 하나(259), 밝기는 0.97에서 0.28까지 0.069씩 고르게 내리고, 채도는 sRGB 안에 두었습니다."
+        },
+        {
+          "name": "blue-100",
+          "group": "blue",
+          "step": "100",
+          "value": "oklch(0.901 0.04 259)",
+          "current_values": [],
+          "evidence": [],
+          "basis": "hypothesis",
+          "rationale": "색이 있는 primary를 보여 주려고 고른 예시 브랜드 색조입니다. 프로젝트의 브랜드 색으로 바꾸세요. 색상각 하나(259), 밝기는 0.97에서 0.28까지 0.069씩 고르게 내리고, 채도는 sRGB 안에 두었습니다."
+        },
+        {
+          "name": "blue-200",
+          "group": "blue",
+          "step": "200",
+          "value": "oklch(0.832 0.075 259)",
+          "current_values": [],
+          "evidence": [],
+          "basis": "hypothesis",
+          "rationale": "색이 있는 primary를 보여 주려고 고른 예시 브랜드 색조입니다. 프로젝트의 브랜드 색으로 바꾸세요. 색상각 하나(259), 밝기는 0.97에서 0.28까지 0.069씩 고르게 내리고, 채도는 sRGB 안에 두었습니다."
+        },
+        {
+          "name": "blue-300",
+          "group": "blue",
+          "step": "300",
+          "value": "oklch(0.763 0.11 259)",
+          "current_values": [],
+          "evidence": [],
+          "basis": "hypothesis",
+          "rationale": "색이 있는 primary를 보여 주려고 고른 예시 브랜드 색조입니다. 프로젝트의 브랜드 색으로 바꾸세요. 색상각 하나(259), 밝기는 0.97에서 0.28까지 0.069씩 고르게 내리고, 채도는 sRGB 안에 두었습니다."
+        },
+        {
+          "name": "blue-400",
+          "group": "blue",
+          "step": "400",
+          "value": "oklch(0.694 0.15 259)",
+          "current_values": [],
+          "evidence": [],
+          "basis": "hypothesis",
+          "rationale": "색이 있는 primary를 보여 주려고 고른 예시 브랜드 색조입니다. 프로젝트의 브랜드 색으로 바꾸세요. 색상각 하나(259), 밝기는 0.97에서 0.28까지 0.069씩 고르게 내리고, 채도는 sRGB 안에 두었습니다."
+        },
+        {
+          "name": "blue-500",
+          "group": "blue",
+          "step": "500",
+          "value": "oklch(0.625 0.185 259)",
+          "current_values": [],
+          "evidence": [],
+          "basis": "hypothesis",
+          "rationale": "색이 있는 primary를 보여 주려고 고른 예시 브랜드 색조입니다. 프로젝트의 브랜드 색으로 바꾸세요. 색상각 하나(259), 밝기는 0.97에서 0.28까지 0.069씩 고르게 내리고, 채도는 sRGB 안에 두었습니다."
+        },
+        {
+          "name": "blue-600",
+          "group": "blue",
+          "step": "600",
+          "value": "oklch(0.556 0.2 259)",
+          "current_values": [],
+          "evidence": [],
+          "basis": "hypothesis",
+          "rationale": "색이 있는 primary를 보여 주려고 고른 예시 브랜드 색조입니다. 프로젝트의 브랜드 색으로 바꾸세요. 색상각 하나(259), 밝기는 0.97에서 0.28까지 0.069씩 고르게 내리고, 채도는 sRGB 안에 두었습니다."
+        },
+        {
+          "name": "blue-700",
+          "group": "blue",
+          "step": "700",
+          "value": "oklch(0.487 0.18 259)",
+          "current_values": [],
+          "evidence": [],
+          "basis": "hypothesis",
+          "rationale": "색이 있는 primary를 보여 주려고 고른 예시 브랜드 색조입니다. 프로젝트의 브랜드 색으로 바꾸세요. 색상각 하나(259), 밝기는 0.97에서 0.28까지 0.069씩 고르게 내리고, 채도는 sRGB 안에 두었습니다."
+        },
+        {
+          "name": "blue-800",
+          "group": "blue",
+          "step": "800",
+          "value": "oklch(0.418 0.155 259)",
+          "current_values": [],
+          "evidence": [],
+          "basis": "hypothesis",
+          "rationale": "색이 있는 primary를 보여 주려고 고른 예시 브랜드 색조입니다. 프로젝트의 브랜드 색으로 바꾸세요. 색상각 하나(259), 밝기는 0.97에서 0.28까지 0.069씩 고르게 내리고, 채도는 sRGB 안에 두었습니다."
+        },
+        {
+          "name": "blue-900",
+          "group": "blue",
+          "step": "900",
+          "value": "oklch(0.349 0.125 259)",
+          "current_values": [],
+          "evidence": [],
+          "basis": "hypothesis",
+          "rationale": "색이 있는 primary를 보여 주려고 고른 예시 브랜드 색조입니다. 프로젝트의 브랜드 색으로 바꾸세요. 색상각 하나(259), 밝기는 0.97에서 0.28까지 0.069씩 고르게 내리고, 채도는 sRGB 안에 두었습니다."
+        },
+        {
+          "name": "blue-950",
+          "group": "blue",
+          "step": "950",
+          "value": "oklch(0.28 0.1 259)",
+          "current_values": [],
+          "evidence": [],
+          "basis": "hypothesis",
+          "rationale": "색이 있는 primary를 보여 주려고 고른 예시 브랜드 색조입니다. 프로젝트의 브랜드 색으로 바꾸세요. 색상각 하나(259), 밝기는 0.97에서 0.28까지 0.069씩 고르게 내리고, 채도는 sRGB 안에 두었습니다."
+        }
+      ],
+      "semantic": [
+        {
+          "name": "background",
+          "role": "페이지 배경",
+          "references": {
+            "light": "neutral-0",
+            "dark": "neutral-950"
+          },
+          "status": "proposed"
+        },
+        {
+          "name": "foreground",
+          "role": "페이지 본문 글자",
+          "references": {
+            "light": "neutral-950",
+            "dark": "neutral-50"
+          },
+          "status": "proposed",
+          "contrast": {
+            "against": "background",
+            "minimum": 4.5
+          }
+        },
+        {
+          "name": "card",
+          "role": "카드 표면",
+          "references": {
+            "light": "neutral-0",
+            "dark": "neutral-900"
+          },
+          "status": "proposed"
+        },
+        {
+          "name": "card-foreground",
+          "role": "카드 위 글자",
+          "references": {
+            "light": "neutral-950",
+            "dark": "neutral-50"
+          },
+          "status": "proposed",
+          "contrast": {
+            "against": "card",
+            "minimum": 4.5
+          }
+        },
+        {
+          "name": "popover",
+          "role": "팝오버와 메뉴 표면",
+          "references": {
+            "light": "neutral-0",
+            "dark": "neutral-900"
+          },
+          "status": "proposed"
+        },
+        {
+          "name": "popover-foreground",
+          "role": "팝오버와 메뉴 안 글자",
+          "references": {
+            "light": "neutral-950",
+            "dark": "neutral-50"
+          },
+          "status": "proposed",
+          "contrast": {
+            "against": "popover",
+            "minimum": 4.5
+          }
+        },
+        {
+          "name": "primary",
+          "role": "주요 동작 배경",
+          "references": {
+            "light": "blue-700",
+            "dark": "blue-300"
+          },
+          "status": "proposed"
+        },
+        {
+          "name": "primary-foreground",
+          "role": "주요 동작 위 글자와 아이콘",
+          "references": {
+            "light": "blue-50",
+            "dark": "blue-950"
+          },
+          "status": "proposed",
+          "contrast": {
+            "against": "primary",
+            "minimum": 4.5
+          }
+        },
+        {
+          "name": "secondary",
+          "role": "보조 동작 배경",
+          "references": {
+            "light": "neutral-100",
+            "dark": "neutral-800"
+          },
+          "status": "proposed"
+        },
+        {
+          "name": "secondary-foreground",
+          "role": "보조 동작 위 글자",
+          "references": {
+            "light": "neutral-900",
+            "dark": "neutral-50"
+          },
+          "status": "proposed",
+          "contrast": {
+            "against": "secondary",
+            "minimum": 4.5
+          }
+        },
+        {
+          "name": "muted",
+          "role": "탭 목록이나 표 머리글처럼 차분한 표면",
+          "references": {
+            "light": "neutral-100",
+            "dark": "neutral-800"
+          },
+          "status": "proposed"
+        },
+        {
+          "name": "muted-foreground",
+          "role": "설명, 플레이스홀더 같은 보조 글자",
+          "references": {
+            "light": "neutral-550",
+            "dark": "neutral-400"
+          },
+          "status": "proposed",
+          "contrast": [
+            {
+              "against": "muted",
+              "kind": "text"
+            },
+            {
+              "against": "background",
+              "kind": "text"
+            }
+          ]
+        },
+        {
+          "name": "accent",
+          "role": "메뉴와 목록의 호버·선택 배경",
+          "references": {
+            "light": "neutral-100",
+            "dark": "neutral-800"
+          },
+          "status": "proposed"
+        },
+        {
+          "name": "accent-foreground",
+          "role": "강조 배경 위 글자",
+          "references": {
+            "light": "neutral-900",
+            "dark": "neutral-50"
+          },
+          "status": "proposed",
+          "contrast": {
+            "against": "accent",
+            "minimum": 4.5
+          }
+        },
+        {
+          "name": "destructive",
+          "role": "삭제 같은 파괴적 동작과 오류 글자",
+          "references": {
+            "light": "red-600",
+            "dark": "red-400"
+          },
+          "status": "proposed",
+          "contrast": {
+            "against": "background",
+            "minimum": 4.5
+          }
+        },
+        {
+          "name": "border",
+          "role": "구분선과 카드 테두리",
+          "references": {
+            "light": "neutral-200",
+            "dark": "neutral-0-a10"
+          },
+          "status": "proposed"
+        },
+        {
+          "name": "input",
+          "role": "입력란 테두리",
+          "references": {
+            "light": "neutral-200",
+            "dark": "neutral-0-a15"
+          },
+          "status": "proposed"
+        },
+        {
+          "name": "ring",
+          "role": "포커스 링",
+          "references": {
+            "light": "neutral-500",
+            "dark": "neutral-500"
+          },
+          "status": "proposed",
+          "contrast": [
+            {
+              "against": "background",
+              "kind": "non-text",
+              "minimum": 3
+            }
+          ]
+        },
+        {
+          "name": "chart-1",
+          "role": "차트 계열 1",
+          "references": {
+            "light": "chart-light-1",
+            "dark": "chart-dark-1"
+          },
+          "status": "proposed"
+        },
+        {
+          "name": "chart-2",
+          "role": "차트 계열 2",
+          "references": {
+            "light": "chart-light-2",
+            "dark": "chart-dark-2"
+          },
+          "status": "proposed"
+        },
+        {
+          "name": "chart-3",
+          "role": "차트 계열 3",
+          "references": {
+            "light": "chart-light-3",
+            "dark": "chart-dark-3"
+          },
+          "status": "proposed"
+        },
+        {
+          "name": "chart-4",
+          "role": "차트 계열 4",
+          "references": {
+            "light": "chart-light-4",
+            "dark": "chart-dark-4"
+          },
+          "status": "proposed"
+        },
+        {
+          "name": "chart-5",
+          "role": "차트 계열 5",
+          "references": {
+            "light": "chart-light-5",
+            "dark": "chart-dark-5"
+          },
+          "status": "proposed"
+        }
+      ]
+    },
+    "typography": {
+      "primitives": [
+        {
+          "name": "type-xs",
+          "value": {
+            "font_family": "system-ui, sans-serif",
+            "font_size": "0.75rem",
+            "font_weight": "400",
+            "line_height": "1rem",
+            "letter_spacing": "normal"
+          },
+          "current_values": [],
+          "evidence": [],
+          "basis": "hypothesis",
+          "rationale": "널리 쓰이는 타입 스케일의 한 단계(0.75rem / 1rem)입니다. 캡션과 도움말에 쓰는 보통 굵기입니다."
+        },
+        {
+          "name": "type-sm",
+          "value": {
+            "font_family": "system-ui, sans-serif",
+            "font_size": "0.875rem",
+            "font_weight": "400",
+            "line_height": "1.25rem",
+            "letter_spacing": "normal"
+          },
+          "current_values": [],
+          "evidence": [],
+          "basis": "hypothesis",
+          "rationale": "널리 쓰이는 타입 스케일의 한 단계(0.875rem / 1.25rem)입니다. 표와 메뉴의 촘촘한 본문에 쓰는 보통 굵기입니다."
+        },
+        {
+          "name": "type-sm-medium",
+          "value": {
+            "font_family": "system-ui, sans-serif",
+            "font_size": "0.875rem",
+            "font_weight": "500",
+            "line_height": "1.25rem",
+            "letter_spacing": "normal"
+          },
+          "current_values": [],
+          "evidence": [],
+          "basis": "hypothesis",
+          "rationale": "널리 쓰이는 타입 스케일의 한 단계(0.875rem / 1.25rem)입니다. 같은 크기의 본문과 구별되도록 레이블과 버튼 글자는 500 굵기를 씁니다."
+        },
+        {
+          "name": "type-base",
+          "value": {
+            "font_family": "system-ui, sans-serif",
+            "font_size": "1rem",
+            "font_weight": "400",
+            "line_height": "1.5rem",
+            "letter_spacing": "normal"
+          },
+          "current_values": [],
+          "evidence": [],
+          "basis": "hypothesis",
+          "rationale": "널리 쓰이는 타입 스케일의 한 단계(1rem / 1.5rem)입니다. 본문에 쓰는 보통 굵기입니다."
+        },
+        {
+          "name": "type-lg",
+          "value": {
+            "font_family": "system-ui, sans-serif",
+            "font_size": "1.125rem",
+            "font_weight": "400",
+            "line_height": "1.75rem",
+            "letter_spacing": "normal"
+          },
+          "current_values": [],
+          "evidence": [],
+          "basis": "hypothesis",
+          "rationale": "널리 쓰이는 타입 스케일의 한 단계(1.125rem / 1.75rem)입니다. 도입 문단에 쓰는 보통 굵기입니다."
+        },
+        {
+          "name": "type-xl",
+          "value": {
+            "font_family": "system-ui, sans-serif",
+            "font_size": "1.25rem",
+            "font_weight": "600",
+            "line_height": "1.75rem",
+            "letter_spacing": "normal"
+          },
+          "current_values": [],
+          "evidence": [],
+          "basis": "hypothesis",
+          "rationale": "널리 쓰이는 타입 스케일의 한 단계(1.25rem / 1.75rem)입니다. 가장 작은 제목 단계에 600 굵기를 씁니다."
+        },
+        {
+          "name": "type-2xl",
+          "value": {
+            "font_family": "system-ui, sans-serif",
+            "font_size": "1.5rem",
+            "font_weight": "600",
+            "line_height": "2rem",
+            "letter_spacing": "normal"
+          },
+          "current_values": [],
+          "evidence": [],
+          "basis": "hypothesis",
+          "rationale": "널리 쓰이는 타입 스케일의 한 단계(1.5rem / 2rem)입니다. 섹션 제목에 600 굵기를 씁니다."
+        },
+        {
+          "name": "type-3xl",
+          "value": {
+            "font_family": "system-ui, sans-serif",
+            "font_size": "1.875rem",
+            "font_weight": "600",
+            "line_height": "2.25rem",
+            "letter_spacing": "-0.025em"
+          },
+          "current_values": [],
+          "evidence": [],
+          "basis": "hypothesis",
+          "rationale": "널리 쓰이는 타입 스케일의 한 단계(1.875rem / 2.25rem)입니다. 600 굵기에, 큰 라틴 문자 제목을 조이는 -0.025em 자간을 둡니다."
+        },
+        {
+          "name": "type-4xl",
+          "value": {
+            "font_family": "system-ui, sans-serif",
+            "font_size": "2.25rem",
+            "font_weight": "700",
+            "line_height": "2.5rem",
+            "letter_spacing": "-0.025em"
+          },
+          "current_values": [],
+          "evidence": [],
+          "basis": "hypothesis",
+          "rationale": "널리 쓰이는 타입 스케일의 한 단계(2.25rem / 2.5rem)입니다. 넓은 화면의 페이지 제목에 700 굵기와 -0.025em 자간을 씁니다."
+        },
+        {
+          "name": "type-5xl",
+          "value": {
+            "font_family": "system-ui, sans-serif",
+            "font_size": "3rem",
+            "font_weight": "700",
+            "line_height": "1",
+            "letter_spacing": "-0.025em"
+          },
+          "current_values": [],
+          "evidence": [],
+          "basis": "hypothesis",
+          "rationale": "널리 쓰이는 타입 스케일의 한 단계(3rem / 1)입니다. 줄 높이 1인 디스플레이 크기에 700 굵기와 -0.025em 자간을 씁니다."
+        }
+      ],
+      "semantic": [
+        {
+          "name": "text-body",
+          "role": "본문",
+          "references": {
+            "default": "type-base"
+          },
+          "status": "proposed"
+        },
+        {
+          "name": "text-body-sm",
+          "role": "표, 메뉴, 촘촘한 폼의 본문",
+          "references": {
+            "default": "type-sm"
+          },
+          "status": "proposed"
+        },
+        {
+          "name": "text-caption",
+          "role": "캡션과 입력란 아래 도움말",
+          "references": {
+            "default": "type-xs"
+          },
+          "status": "proposed"
+        },
+        {
+          "name": "text-label",
+          "role": "폼 레이블과 버튼 글자",
+          "references": {
+            "default": "type-sm-medium"
+          },
+          "status": "proposed"
+        },
+        {
+          "name": "text-lead",
+          "role": "페이지 제목 아래 도입 문단",
+          "references": {
+            "default": "type-lg"
+          },
+          "status": "proposed"
+        },
+        {
+          "name": "text-h4",
+          "role": "4단계 제목",
+          "references": {
+            "default": "type-xl"
+          },
+          "status": "proposed"
+        },
+        {
+          "name": "text-h3",
+          "role": "3단계 제목",
+          "references": {
+            "default": "type-2xl"
+          },
+          "status": "proposed"
+        },
+        {
+          "name": "text-h2",
+          "role": "섹션 제목",
+          "references": {
+            "default": "type-3xl"
+          },
+          "status": "proposed"
+        },
+        {
+          "name": "text-h1",
+          "role": "페이지 제목. md부터 한 단계 커집니다",
+          "references": {
+            "default": "type-3xl",
+            "md": "type-4xl"
+          },
+          "status": "proposed"
+        },
+        {
+          "name": "text-display",
+          "role": "랜딩 섹션의 큰 헤드라인. lg부터 한 단계 커집니다",
+          "references": {
+            "default": "type-4xl",
+            "lg": "type-5xl"
+          },
+          "status": "proposed"
+        }
+      ]
+    },
+    "spacing": {
+      "primitives": [
+        {
+          "name": "space-1",
+          "group": "space",
+          "step": "1",
+          "value": "0.25rem",
+          "current_values": [],
+          "evidence": [],
+          "basis": "hypothesis",
+          "rationale": "0.25rem 단위의 1단계(0.25rem)로, 간격이 하나의 격자를 따릅니다."
+        },
+        {
+          "name": "space-2",
+          "group": "space",
+          "step": "2",
+          "value": "0.5rem",
+          "current_values": [],
+          "evidence": [],
+          "basis": "hypothesis",
+          "rationale": "0.25rem 단위의 2단계(0.5rem)로, 간격이 하나의 격자를 따릅니다."
+        },
+        {
+          "name": "space-3",
+          "group": "space",
+          "step": "3",
+          "value": "0.75rem",
+          "current_values": [],
+          "evidence": [],
+          "basis": "hypothesis",
+          "rationale": "0.25rem 단위의 3단계(0.75rem)로, 간격이 하나의 격자를 따릅니다."
+        },
+        {
+          "name": "space-4",
+          "group": "space",
+          "step": "4",
+          "value": "1rem",
+          "current_values": [],
+          "evidence": [],
+          "basis": "hypothesis",
+          "rationale": "0.25rem 단위의 4단계(1rem)로, 간격이 하나의 격자를 따릅니다."
+        },
+        {
+          "name": "space-6",
+          "group": "space",
+          "step": "6",
+          "value": "1.5rem",
+          "current_values": [],
+          "evidence": [],
+          "basis": "hypothesis",
+          "rationale": "0.25rem 단위의 6단계(1.5rem)로, 간격이 하나의 격자를 따릅니다."
+        },
+        {
+          "name": "space-8",
+          "group": "space",
+          "step": "8",
+          "value": "2rem",
+          "current_values": [],
+          "evidence": [],
+          "basis": "hypothesis",
+          "rationale": "0.25rem 단위의 8단계(2rem)로, 간격이 하나의 격자를 따릅니다."
+        },
+        {
+          "name": "space-12",
+          "group": "space",
+          "step": "12",
+          "value": "3rem",
+          "current_values": [],
+          "evidence": [],
+          "basis": "hypothesis",
+          "rationale": "0.25rem 단위의 12단계(3rem)로, 간격이 하나의 격자를 따릅니다."
+        },
+        {
+          "name": "space-16",
+          "group": "space",
+          "step": "16",
+          "value": "4rem",
+          "current_values": [],
+          "evidence": [],
+          "basis": "hypothesis",
+          "rationale": "0.25rem 단위의 16단계(4rem)로, 간격이 하나의 격자를 따릅니다."
+        }
+      ],
+      "semantic": [
+        {
+          "name": "inline-gap",
+          "role": "아이콘과 레이블 사이, 한 줄로 놓인 버튼 사이 간격",
+          "references": {
+            "default": "space-2"
+          },
+          "status": "proposed"
+        },
+        {
+          "name": "stack-gap",
+          "role": "세로로 쌓인 입력란과 문단 사이 간격",
+          "references": {
+            "default": "space-4"
+          },
+          "status": "proposed"
+        },
+        {
+          "name": "section-gap",
+          "role": "페이지 섹션 사이 간격. lg부터 넓어집니다",
+          "references": {
+            "default": "space-12",
+            "lg": "space-16"
+          },
+          "status": "proposed"
+        },
+        {
+          "name": "card-padding",
+          "role": "카드 안쪽 여백. md부터 넓어집니다",
+          "references": {
+            "default": "space-4",
+            "md": "space-6"
+          },
+          "status": "proposed"
+        }
+      ]
+    },
+    "layout": {
+      "primitives": [
+        {
+          "name": "page-padding-narrow",
+          "value": "1rem",
+          "current_values": [],
+          "evidence": [],
+          "basis": "hypothesis",
+          "rationale": "휴대폰 화면 가장자리에서 내용과 터치 영역을 띄웁니다."
+        },
+        {
+          "name": "page-padding-wide",
+          "value": "2rem",
+          "current_values": [],
+          "evidence": [],
+          "basis": "hypothesis",
+          "rationale": "태블릿 너비부터는 가장자리 여백을 넓힙니다."
+        },
+        {
+          "name": "container-72",
+          "value": "72rem",
+          "current_values": [],
+          "evidence": [],
+          "basis": "hypothesis",
+          "rationale": "넓은 화면에서도 글줄과 표가 읽기 좋도록 페이지 컨테이너 너비를 제한합니다."
+        }
+      ],
+      "semantic": [
+        {
+          "name": "page-padding",
+          "role": "페이지 컨테이너의 좌우 여백",
+          "owner": "페이지 컨테이너",
+          "diagram": "page-padding",
+          "references": {
+            "default": "page-padding-narrow",
+            "md": "page-padding-wide",
+            "lg": "page-padding-wide",
+            "xl": "page-padding-wide"
+          },
+          "status": "proposed"
+        },
+        {
+          "name": "content-width",
+          "role": "페이지 내용의 최대 너비",
+          "owner": "페이지 컨테이너",
+          "diagram": "content-width",
+          "references": {
+            "default": "container-72"
+          },
+          "status": "proposed"
+        }
+      ]
+    },
+    "radius": {
+      "primitives": [
+        {
+          "name": "radius-sm",
+          "group": "radius",
+          "step": "sm",
+          "value": "0.375rem",
+          "current_values": [],
+          "evidence": [
+            "뉴트럴 기본 테마 (예시)",
+            "--radius 0.625rem × 0.6"
+          ]
+        },
+        {
+          "name": "radius-md",
+          "group": "radius",
+          "step": "md",
+          "value": "0.5rem",
+          "current_values": [],
+          "evidence": [
+            "뉴트럴 기본 테마 (예시)",
+            "--radius 0.625rem × 0.8"
+          ]
+        },
+        {
+          "name": "radius-lg",
+          "group": "radius",
+          "step": "lg",
+          "value": "0.625rem",
+          "current_values": [],
+          "evidence": [
+            "뉴트럴 기본 테마 (예시)",
+            "--radius 0.625rem"
+          ]
+        },
+        {
+          "name": "radius-xl",
+          "group": "radius",
+          "step": "xl",
+          "value": "0.875rem",
+          "current_values": [],
+          "evidence": [
+            "뉴트럴 기본 테마 (예시)",
+            "--radius 0.625rem × 1.4"
+          ]
+        },
+        {
+          "name": "radius-full",
+          "group": "radius",
+          "step": "full",
+          "value": "9999px",
+          "current_values": [],
+          "evidence": [],
+          "basis": "hypothesis",
+          "rationale": "배지, 스위치, 아바타를 높이와 관계없이 알약·원 모양으로 만듭니다."
+        }
+      ],
+      "semantic": [
+        {
+          "name": "corner-control",
+          "role": "버튼, 입력란, 선택 상자",
+          "references": {
+            "default": "radius-md"
+          },
+          "status": "proposed",
+          "relationship": "independent"
+        },
+        {
+          "name": "corner-overlay",
+          "role": "팝오버, 메뉴, 대화상자",
+          "references": {
+            "default": "radius-lg"
+          },
+          "status": "proposed",
+          "relationship": "independent"
+        },
+        {
+          "name": "corner-nested",
+          "role": "오버레이 안쪽으로 0.25rem 들어간 항목: 0.625rem − 0.25rem = 0.375rem",
+          "references": {
+            "default": "radius-sm"
+          },
+          "status": "proposed",
+          "relationship": "shared-contour"
+        },
+        {
+          "name": "corner-card",
+          "role": "카드",
+          "references": {
+            "default": "radius-xl"
+          },
+          "status": "proposed",
+          "relationship": "independent"
+        },
+        {
+          "name": "corner-pill",
+          "role": "배지, 스위치, 아바타",
+          "references": {
+            "default": "radius-full"
+          },
+          "status": "proposed",
+          "relationship": "pill-or-circle"
+        }
+      ]
+    }
+  },
+  "changes": [],
+  "decisions": {
+    "proposed": [
+      "시맨틱 색 이름은 널리 쓰이는 표면·글자 쌍(background와 foreground, card, popover, primary 등)을 따르므로, 이 이름을 쓰는 컴포넌트 라이브러리가 이름을 바꾸지 않고 토큰을 읽습니다.",
+      "기본 테마의 뉴트럴 값은 프리미티브로 그대로 둡니다. primary 조합과 라이트 테마 매핑 두 개만 다릅니다.",
+      "primary는 두 테마 모두 예시 파란색 램프를 씁니다. 라이트에서는 blue-700 위에 blue-50 글자, 다크에서는 blue-300 위에 blue-950 글자입니다.",
+      "글자 크기, 간격, 브레이크포인트는 널리 쓰이는 기본값을 따라 유틸리티 클래스와 토큰이 맞아떨어집니다."
+    ],
+    "retained": [],
+    "rejected": [
+      "Google Fonts 전달: 페이지가 네트워크에서 글꼴을 불러오게 되므로, 서체는 시스템 글꼴이나 직접 호스팅으로 둡니다.",
+      "두 번째 브랜드 색조: 이 예시에는 필요한 근거가 없습니다."
+    ],
+    "open": [
+      "브랜드 색조: 파란색 램프는 예시입니다. 프로젝트의 브랜드 색으로 바꾸고 두 테마에서 대비 검사를 다시 하세요.",
+      "muted-foreground (라이트): 기본 테마는 neutral-500(oklch(0.556 0 0))을 쓰는데, muted(oklch(0.97 0 0)) 위에서 4.34:1로 4.5:1에 못 미칩니다. background 위에서는 4.73:1입니다. 이 제안은 neutral-550(oklch(0.535 0 0), 가설)로 바꿨습니다. neutral-500을 유지하고 muted 표면 위에 보조 글자를 두지 않을지, 더 어두운 단계를 채택할지 정해야 합니다.",
+      "ring (라이트): 기본 테마는 neutral-400(oklch(0.708 0 0))을 쓰는데, background에 대해 2.59:1로 포커스 표시에 필요한 3:1에 못 미칩니다. 이 제안은 라이트 링을 기본 테마가 다크 링에 쓰는 neutral-500(oklch(0.556 0 0), 4.73:1)으로 바꿨습니다. 컴포넌트가 링을 반투명하게 그리면 실제 대비는 더 낮아지므로, 렌더링된 컴포넌트에서 포커스 상태를 측정하세요.",
+      "input (라이트): 입력란 테두리 oklch(0.922 0 0)은 background에 대해 1.26:1입니다. 테두리만으로 입력란을 알아봐야 한다면 3:1에 못 미치므로, 더 어두운 테두리나 다른 단서를 정해야 합니다. 다크에서 border와 input은 반투명 흰색(10%, 15%)이라 뒤에 무엇이 있느냐에 따라 대비가 달라지며, 여기서는 계산하지 않습니다.",
+      "차트 색: 라이트의 chart-4(1.72:1)와 chart-5(2.15:1), 다크의 chart-1(2.9:1)은 background에 대해 3:1에 못 미칩니다. 색만으로 구분하지 말고 계열 이름표나 패턴을 더하세요. 차트와 destructive 값 일부는 sRGB 밖에 있어, hex 값과 대비는 sRGB로 옮긴 색으로 계산합니다.",
+      "자간: 3xl 이상의 -0.025em은 라틴 문자 제목에 맞춘 값입니다. 채택 전에 한국어·일본어 제목으로 확인하세요.",
+      "system-ui는 플랫폼마다 다른 서체로 그려집니다. 제품이 지원하는 플랫폼에서 글자 크기 체계를 확인하세요.",
+      "Pretendard: 한국어 UI 글자에 채택해 400~700을 직접 호스팅할지, system-ui에 머물지 정해야 합니다. 배포 전에 글꼴의 LICENSE 파일을 확인하세요."
+    ]
+  }
+}

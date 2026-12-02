@@ -174,7 +174,9 @@ Interaction motion reduction is included as a project guardrail. W3C
 Animation from Interactions is Level AAA; report that distinction rather than
 mislabeling it as AA. When the project requires the guardrail, record it as
 `2.3.3 Animation from Interactions` with level `project`, so the runtime pass
-rule applies to it.
+rule applies to it. Forced colors and focus contrast is a second project
+guardrail; its checks are in
+[the checklist](references/wcag-checklist.md#forced-colors-and-focus-contrast).
 
 ## Completion
 

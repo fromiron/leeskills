@@ -42,6 +42,7 @@
         "collection-catalog",
         "institution-information",
         "task-workflow",
+        "data-overview",
         "justified-hybrid"
       ]
     },
@@ -113,6 +114,7 @@
               "collection-catalog",
               "institution-information",
               "task-workflow",
+              "data-overview",
               "justified-hybrid"
             ]
           },

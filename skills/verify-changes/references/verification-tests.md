@@ -213,7 +213,9 @@ When a shared token system or token documentation page was proposed:
 3. trace every normalized numeric proposal to inspected project or rendered
    evidence and reject a convenient scale invented only to fill the page; in a
    new-system proposal, confirm that each new value is labeled a design
-   hypothesis with a rationale and that undecided contexts stay open;
+   hypothesis with a rationale, that a proposed dark theme is checked like
+   light with its adoption left as an open decision, and that a context the
+   user or brief excluded stays out;
 4. reject unresolved template placeholders; use an explicit `unknown` entry
    when evidence is missing;
 5. confirm that the single HTML artifact has no external runtime dependencies

@@ -92,23 +92,28 @@ npx skills add fromiron/leeskills --skill design-workflow
 
 ### 한 페이지로 검토하는 제안서
 
-<img src=".github/assets/showcase/token-proposal-overview-ko.png" width="100%" alt="토큰 제안 페이지 상단. 제안 방식 '질의 기반 제안'과, 질문·답변·반영한 토큰을 보여 주는 '선택한 방향' 표">
+<img src=".github/assets/showcase/token-proposal-cover-ko.png" width="100%" alt="토큰 제안서 '병원 예약 서비스 토큰 (예시)'의 표지. 제안서의 파란 브랜드 색 위에 둥근 모서리와 간격 호를 그린 선, 작성일, 제안 방식, 상태가 있음">
 
-<sub>**답변이 어디에 쓰였는지 보입니다.** 답변마다 반영한 토큰이 나옵니다. 'AI에게 맡기기'에는 토큰을 연결하지 않으므로, AI가 고른 값이 사용자의 선택처럼 보이지 않습니다.</sub>
+<sub>**브랜드 색으로 시작합니다.** 표지는 제안서의 첫 번째 브랜드 색으로 칠합니다. 글자는 제안서의 `primary-foreground`가 4.5:1에 이르면 그 색을, 아니면 흰색이나 먹색을 씁니다. 표지의 선 그림은 제안서의 radius와 간격 토큰으로 그립니다.</sub>
 
-<img src=".github/assets/showcase/token-proposal-primitives-ko.png" width="100%" alt="컬러 프리미티브 표. 미리보기 견본, 값, hex·rgb()·oklch() 표기, 근거가 있고 AI가 고른 값에는 '새로 정한 값' 태그가 붙음">
+<img src=".github/assets/showcase/token-proposal-themes-ko.png" width="100%" alt="컬러 역할 섹션. 작은 예약 카드를 라이트와 다크 테마로 나란히 그렸고, 'primary' 단계가 보이는 동안 주요 버튼에 윤곽선이 표시되며, 옆에는 그 역할의 라이트·다크 원시 토큰이 있음">
 
-<sub>**색을 보고, 쓰는 표기 그대로 복사합니다.** 색마다 견본과 hex, `rgb()`, `oklch()` 표기가 나옵니다. AI가 고른 값에는 *새로 정한 값* 태그가 붙고, 사용자가 준 브랜드 색은 출처가 그대로 남습니다.</sub>
+<sub>**모든 역할을 라이트와 다크로.** 컬러 역할을 스크롤하면, 제안서의 역할로만 칠한 작은 화면에서 지금 역할이 쓰이는 곳에 두 테마 모두 윤곽선이 표시됩니다. 모든 텍스트 조합과 포커스 링은 테마마다 대비를 검사합니다.</sub>
 
-<img src=".github/assets/showcase/token-proposal-semantic-ko.png" width="100%" alt="시맨틱 컬러 표. light·dark 매핑과 테마별 대비 결과, 정하지 않은 어두운 화면 값은 '알 수 없음'">
+<img src=".github/assets/showcase/token-proposal-type-ko.png" width="100%" alt="system-ui 서체 포스터. 프라이머리 라이트, 뉴트럴 라이트, 프라이머리 다크 표면마다 큰 'Aa', 글리프, 제목과 본문 견본, 굵기, 제공 방식, 라이선스, 컬러 램프를 따라 12px에서 48px까지 이어지는 타입 스케일이 있음">
 
-<sub>**테마마다 따로 재는 대비, 빈칸은 빈칸대로.** 밝은 화면과 어두운 화면을 따로 검사합니다. 아직 정하지 않은 어두운 화면 값은 채우지 않고 *알 수 없음*으로 남깁니다.</sub>
+<sub>**포스터 시리즈로 보는 서체.** 서체마다 제안서의 표면 위에 글리프, 굵기, 제공 방식, 라이선스를 보여 줍니다. 아래의 타입 스케일은 실제 크기를 쓰고 실제 컬러 램프 단계를 따라 칠합니다.</sub>
 
-같은 페이지를 직접 렌더링해 보세요.
+페이지 끝에는 라이트와 다크를 포함한 토큰이 CSS 사용자 정의 속성과 디자인
+토큰 JSON으로 나오고, 각각 복사 버튼이 있습니다. 같은 페이지를 직접
+렌더링해 보세요.
 
 ```bash
-python skills/review-visuals/scripts/render_token_proposal.py skills/review-visuals/assets/token-proposal-guided-example.json --output token-proposal.html
+python skills/review-visuals/scripts/render_token_proposal.py examples/token-proposal-showcase.ko.json --output token-proposal.html
 ```
+
+위 질문의 답변이 어떤 토큰에 반영됐는지 보려면
+`skills/review-visuals/assets/token-proposal-guided-example.json`을 렌더링하세요.
 
 ### 범위를 아는 검증
 
@@ -131,18 +136,18 @@ python skills/review-visuals/scripts/render_token_proposal.py skills/review-visu
 기록이 실제로 수행한 단계만 확인된 것으로 셉니다. 아래 화면은 함께 들어 있는
 픽스처 앱을 실제 브라우저에서 포인터와 키보드로 걸어 본 결과입니다.
 
-<img src=".github/assets/showcase/flow-map-overview-ko.png" width="100%" alt="'Log a workout' 플로우 맵 페이지. 실행 기록 4건, 전이 19개 중 7개 실행 확인, 근거 막대, 그리고 '목표에 도달할 수 없음', '복구할 수 없는 실패' 같은 항목과 각 항목을 넘겨받을 스킬이 표시됨">
+<img src=".github/assets/showcase/flow-map-overview-ko.png" width="100%" alt="'Log a workout' 플로우 맵 페이지 윗부분. 실행 기록 4건, 전이 19개 중 7개 실행 확인, 검토한 리비전 flow-app-before, 실행으로 확인한 단계, 확인했으나 실행하지 않은 단계, 근거 없는 단계로 나뉜 근거 막대, 그리고 '목표에 도달할 수 없음'과 '복구할 수 없는 실패' 항목">
 
-<sub>**얼마나 아는지 한눈에.** 막대는 실행으로 확인한 단계, 코드에서 보기만 한 단계, 근거가 없는 단계를 나눠 보여 줍니다. 각 항목에는 판단을 맡을 스킬이 적혀 있습니다.</sub>
+<sub>**얼마나 아는지 한눈에.** 막대는 실행으로 확인한 단계, 코드에서 보기만 한 단계, 근거가 없는 단계를 나눠 보여 줍니다. 다른 스킬이 판단할 항목에는 그 스킬이 적혀 있습니다.</sub>
 
-<img src=".github/assets/showcase/flow-map-diagram-ko.png" width="100%" alt="상태 카드로 그린 플로우 맵. 각 줄은 동작이며 도착 상태, 조건, 그리고 실행 확인·확인만·근거 없음·막힘 · 키보드 같은 상태 문구가 붙어 있고, 번호가 붙은 줄이 경로를 나타냄">
+<img src=".github/assets/showcase/flow-map-diagram-ko.png" width="100%" alt="상태 카드로 그린 플로우 맵과 옆의 범례. 기본 경로가 먼저 나오고, 번호가 붙은 단계의 선 아래에 옅은 띠가 깔림. 각 줄은 동작이며 도착 상태, 조건, 그리고 '실행 확인', '확인만', '근거 없음', '막힘 · 키보드' 같은 상태 문구가 붙어 있고, 선의 시작점에 있는 ×는 일부 실행 기록이 통과하지 못한 단계를 나타냄">
 
-<sub>**카드는 상태, 줄은 동작입니다.** 오른쪽 선은 앞으로, 왼쪽 선은 되돌아갑니다. 상태는 색만이 아니라 문구와 선 모양으로 표시합니다. 이 예에서는 키보드로 "Add set"에 도달하지 못했습니다.</sub>
+<sub>**카드는 상태, 줄은 동작입니다.** 기본 경로가 먼저 나오고, 그 단계마다 번호와 옅은 띠가 붙습니다. 오른쪽 선은 아래쪽 카드로, 왼쪽 선은 위쪽 카드로 이어집니다. 상태는 색만이 아니라 문구와 선 모양으로 표시합니다. 이 예에서는 포인터로는 "Add set"에 도달했지만 키보드로는 도달하지 못해, 선의 시작점에 ×가 붙었습니다.</sub>
 
 같은 페이지를 직접 만들거나, 두 리비전을 비교해 보세요.
 
 ```bash
-python skills/map-flows/scripts/render_flow.py evals/fixtures/flow-app/before/ux-flows/log-workout.flow.json --language ko --output flow-map.html
+python skills/map-flows/scripts/render_flow.py evals/fixtures/flow-app/before/ux-flows/log-workout.flow.json --language ko --revision flow-app-before --output flow-map.html
 python skills/map-flows/scripts/compare_flows.py evals/fixtures/flow-app/before/ux-flows/log-workout.flow.json evals/fixtures/flow-app/after/ux-flows/log-workout.flow.json
 ```
 

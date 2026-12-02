@@ -76,19 +76,19 @@ npx skills add fromiron/leeskills --skill design-workflow
 質問になります。
 
 ```text
-1. デザイントークンの提案をどう進めますか?
-   A. AI自動提案: プロジェクトを分析して提案
-   B. 質問で決める: 先に短い質問4つに答える
+1. デザイントークンの提案をどう進めますか？
+   A. AI自動提案：プロジェクトを分析して提案
+   B. 質問で決める：先に短い質問4つに答える
 
 あなた › B
 
-1. 画面の主な色の系統はどれがよいですか?
+1. 画面の主な色の系統はどれがよいですか？
    A. 青・紺
    B. 緑・青緑
-   C. 暖色(赤・オレンジ)
+   C. 暖色（赤・オレンジ）
    D. AIに任せる
-   自由入力: ほかの色の系統、無彩色、または既存のブランドカラー
-   (例: #0f766e、rgb(15, 118, 110)、oklch(51.1% 0.086 186.4))
+   自由入力：ほかの色の系統、無彩色、または既存のブランドカラー
+   （例：#0f766e、rgb(15, 118, 110)、oklch(51.1% 0.086 186.4)）
 … 画面テーマ、書体のスタイル、角の質問が続きます …
 
 あなた › 1 oklch(52% 0.17 255)  2C  3D  4B
@@ -96,23 +96,28 @@ npx skills add fromiron/leeskills --skill design-workflow
 
 ### 1ページで確認できる提案書
 
-<img src=".github/assets/showcase/token-proposal-overview-ja.png" width="100%" alt="トークン提案ページの冒頭。提案の方法「質問による提案」と、質問・回答・反映したトークンを示す「選んだ方向」の表">
+<img src=".github/assets/showcase/token-proposal-cover-ja.png" width="100%" alt="トークン提案書「クリニック予約のトークン（例）」の表紙。提案書の青いブランドカラーの上に、角丸と余白の弧を描いた線、作成日、提案の方法、状態が並ぶ">
 
-<sub>**回答がどこに使われたかが見えます。** 回答ごとに反映したトークンが並びます。「AIに任せる」にはトークンを結び付けないので、AIが選んだ値がユーザーの選択のように見えることはありません。</sub>
+<sub>**ブランドカラーから始まります。** 表紙は提案書の最初のブランドカラーで塗ります。文字は、提案書の `primary-foreground` が 4.5:1 に届けばその色を、届かなければ白か墨色を使います。表紙の線画は提案書の角丸と余白のトークンから描きます。</sub>
 
-<img src=".github/assets/showcase/token-proposal-primitives-ja.png" width="100%" alt="カラープリミティブの表。プレビュー、値、hex・rgb()・oklch() の表記、根拠があり、AIが選んだ値には「新たに決めた値」のタグ">
+<img src=".github/assets/showcase/token-proposal-themes-ja.png" width="100%" alt="カラーの役割のセクション。小さな予約カードをライトとダークのテーマで並べて描き、「primary」の段階が表示されている間は主要ボタンに輪郭線が付き、横にはその役割のライト・ダークのプリミティブが並ぶ">
 
-<sub>**色を見て、使う表記のままコピー。** 色ごとに見本と hex、`rgb()`、`oklch()` の表記が並びます。AIが選んだ値には *新たに決めた値* のタグが付き、ユーザーが示したブランドカラーには出典が残ります。</sub>
+<sub>**すべての役割をライトとダークで。** カラーの役割をスクロールすると、提案書の役割だけで塗った小さな画面の中で、いまの役割が使われている場所に両テーマとも輪郭線が付きます。すべての文字の組み合わせとフォーカスリングは、テーマごとにコントラストを確認します。</sub>
 
-<img src=".github/assets/showcase/token-proposal-semantic-ja.png" width="100%" alt="セマンティックカラーの表。light・dark の対応とテーマごとのコントラスト結果、未決定の暗い画面の値は「不明」">
+<img src=".github/assets/showcase/token-proposal-type-ja.png" width="100%" alt="system-ui の書体ポスター。プライマリ・ライト、ニュートラル・ライト、プライマリ・ダークの面ごとに大きな「Aa」、グリフ、見出しと本文の見本、ウェイト、配信方法、ライセンス、カラーランプに沿って12pxから48pxまで続くタイプスケールが並ぶ">
 
-<sub>**テーマごとのコントラスト、空欄は空欄のまま。** 明るい画面と暗い画面を別々に確認します。まだ決めていない暗い画面の値は埋めずに *不明* として残します。</sub>
+<sub>**ポスターのシリーズで見る書体。** 書体ごとに、提案書の面の上でグリフ、ウェイト、配信方法、ライセンスを示します。下のタイプスケールは実際のサイズを使い、実際のカラーランプの段階に沿って塗ります。</sub>
 
-同じページを自分でレンダリングできます。
+ページの最後には、ライトとダークを含むトークンが CSS カスタムプロパティと
+デザイントークン JSON で並び、それぞれにコピーボタンがあります。同じページを
+自分でレンダリングできます。
 
 ```bash
-python skills/review-visuals/scripts/render_token_proposal.py examples/token-proposal-guided.ja.json --output token-proposal.html
+python skills/review-visuals/scripts/render_token_proposal.py examples/token-proposal-showcase.ja.json --output token-proposal.html
 ```
+
+上の質問への回答がどのトークンに反映されたかを見るには、
+`examples/token-proposal-guided.ja.json` をレンダリングしてください。
 
 ### 範囲をわきまえた検証
 
@@ -136,18 +141,18 @@ python skills/review-visuals/scripts/render_token_proposal.py examples/token-pro
 同梱のフィクスチャアプリを実際のブラウザーでポインターとキーボードの両方で
 たどった結果です。
 
-<img src=".github/assets/showcase/flow-map-overview-ja.png" width="100%" alt="'Log a workout' のフローマップページ。実行記録4件、遷移19件中7件を実行で確認、根拠のバー、「ゴールに到達できない」「復旧できない失敗」などの項目と、それぞれを引き継ぐスキルを表示">
+<img src=".github/assets/showcase/flow-map-overview-ja.png" width="100%" alt="「Log a workout」のフローマップページの上部。実行記録4件、遷移19件中7件を実行で確認、確認したリビジョン flow-app-before、「実行で確認」「確認済み、未実行」「根拠なし」に分かれた根拠のバー、最初の項目「ゴールに到達できない」">
 
-<sub>**どこまで分かっているかがひと目で分かります。** バーは、実行で確認したステップ、コードで見ただけのステップ、根拠のないステップを分けて示します。各項目には判断を担当するスキルが書かれています。</sub>
+<sub>**どこまで分かっているかがひと目で分かります。** バーは、実行で確認したステップ、コードで見ただけのステップ、根拠のないステップを分けて示します。ほかのスキルが判断すべき項目には、そのスキルが書かれています。</sub>
 
-<img src=".github/assets/showcase/flow-map-diagram-ja.png" width="100%" alt="状態カードで描いたフローマップ。各行は操作で、遷移先、条件、実行確認・確認のみ・根拠なし・ブロック · キーボードなどの状態表示が付き、番号付きの行が経路を示す">
+<img src=".github/assets/showcase/flow-map-diagram-ja.png" width="100%" alt="状態カードで描いたフローマップと横の凡例。基本経路が先に並び、番号付きのステップの線の下に淡い帯が敷かれる。各行は操作で、遷移先、条件、「実行確認」「確認のみ」「根拠なし」「ブロック・キーボード」などの状態表示が付き、線の始点の×は一部の実行記録が通れなかったステップを示す">
 
-<sub>**カードは状態、行は操作です。** 右側の線は先へ進み、左側の線は戻ります。状態は色だけでなく、言葉と線の種類で示します。この例では、キーボードで「Add set」に到達できませんでした。</sub>
+<sub>**カードは状態、行は操作です。** 基本経路が先に並び、そのステップには番号と淡い帯が付きます。右側の線は下のカードへ、左側の線は上のカードへつながります。状態は色だけでなく、言葉と線の種類で示します。この例では、ポインターでは「Add set」に到達しましたがキーボードでは到達できず、線の始点に×が付いています。</sub>
 
 同じページを自分で作ることも、2つのリビジョンを比べることもできます。
 
 ```bash
-python skills/map-flows/scripts/render_flow.py evals/fixtures/flow-app/before/ux-flows/log-workout.flow.json --language ja --output flow-map.html
+python skills/map-flows/scripts/render_flow.py evals/fixtures/flow-app/before/ux-flows/log-workout.flow.json --language ja --revision flow-app-before --output flow-map.html
 python skills/map-flows/scripts/compare_flows.py evals/fixtures/flow-app/before/ux-flows/log-workout.flow.json evals/fixtures/flow-app/after/ux-flows/log-workout.flow.json
 ```
 

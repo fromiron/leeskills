@@ -41,6 +41,44 @@ cart count and status text statically.
 A progress indicator conveys ongoing work. Avoid indefinite animation as the
 only status; expose status semantics and text.
 
+## Timing and easing
+
+Inventory each motion's duration, easing, animated properties, and trigger,
+and group the motions by role: input feedback, state change, enter, exit,
+movement between two positions on screen, and progress. Use the project's
+motion tokens, with one duration and one easing token per role. One duration
+and curve for every transition is a finding, and so is a different value per
+selector for the same role.
+
+Check relationships, not values. Do not import another system's duration or
+easing table as a pass or fail threshold.
+
+- **Distance and size.** Duration grows with the distance traveled and the area
+  that changes, so input feedback is the fastest role and a full-screen panel
+  is among the slowest.
+- **Enter and exit.** An element's exit is no slower than its entrance; the
+  person has already decided to move on.
+- **Easing direction.** Entering motion decelerates, exiting motion
+  accelerates, and motion between two on-screen positions eases at both ends.
+  Use one easing family per purpose. Linear timing suits opacity loops,
+  progress, and values mapped to time, such as a playback position. Brand
+  motion that departs from these relationships records its reason.
+- **Reversal.** A reversible state, such as hover, a toggle, or a disclosure,
+  reverses from its current value when interrupted. Use transitions or the Web
+  Animations API, not keyframes that restart from the beginning.
+- **Named properties.** List the properties each transition animates.
+  `transition: all` also animates layout, outline, and theme changes the design
+  never intended, including a focus outline that should appear at once. Prefer
+  `transform`, `opacity`, and `clip-path`; animating `height`, `width`, `top`,
+  or margins recalculates layout on every frame. Keep that to the cases that
+  need it, such as the growing region in
+  [Height and layout transitions on interactive containers](#height-and-layout-transitions-on-interactive-containers),
+  where scaling the whole container would move the controls.
+- **Reduced motion and events.** A script that waits for `transitionend` never
+  receives it when reduced motion sets the duration to `0s` with no delay,
+  because such a transition never starts. Shorten the duration instead of
+  zeroing it, or stop waiting for the event under reduced motion.
+
 ## Height and layout transitions on interactive containers
 
 When a container's height or layout animates while people operate controls on
@@ -102,7 +140,9 @@ Prefer a positive baseline:
 
 @media (prefers-reduced-motion: no-preference) {
   .component[data-transitioning="true"] {
-    transition: opacity 160ms ease;
+    /* The project's own motion tokens for a state change. */
+    transition: opacity var(--motion-duration-state)
+      var(--motion-ease-standard);
   }
 }
 ```

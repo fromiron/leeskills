@@ -2,8 +2,10 @@
 """Validate a design-token proposal and, optionally, its rendered HTML page.
 
 The JSON check confirms structure, references, evidence for every observed value,
-a rationale for every new-system design hypothesis, safe CSS values, and
-computable color contrast. The HTML check confirms that no
+a rationale for every new-system design hypothesis, safe CSS values,
+computable color contrast for each declared text or non-text pair, poster
+surfaces in each theme, and type weights the declared typefaces deliver.
+The HTML check confirms that no
 template placeholders remain and that the page still declares proposal status.
 Neither check proves that the values suit the product; render and review them.
 """
@@ -48,6 +50,10 @@ COLOR_QUESTIONS = {"color-family", "brand-color-value"}
 COLOR_ANSWER = re.compile(r"^\s*(?:#|(?:rgba?|oklch|oklab|hsla?|hwb|lab|lch|color)\()", re.I)
 LAYOUT_DIAGRAMS = ("content-width", "page-padding")
 TOKEN_NAME = re.compile(r"^[a-z][a-z0-9]*(?:[-.][a-z0-9]+)*$")
+# Context names become CSS selectors and design-token group names, so they stay plain.
+CONTEXT_NAME = re.compile(r"^[A-Za-z][A-Za-z0-9]*(?:-[A-Za-z0-9]+)*$")
+# Theme and language contexts have their own selectors; a breakpoint cannot reuse them.
+RESERVED_CONTEXTS = frozenset({"default", "light", "dark", "en", "ko", "ja"})
 PLACEHOLDER = re.compile(r"\{\{[A-Z0-9_]+\}\}")
 # CSS values are written into inline custom properties. Allow plain values only:
 # no declarations, blocks, at-rules, escapes, or functions that can load resources.
@@ -83,6 +89,15 @@ GOOGLE_QUERY = re.compile(r"^[A-Za-z0-9+:;,.@=&]+$")
 GOOGLE_FAMILY = re.compile(r"^[A-Za-z0-9 ]{1,64}(?::[A-Za-z]{4}(?:,[A-Za-z]{4})*@[0-9.,;]{1,200})?$")
 TEXT_CONTRAST = 4.5
 DISPLAY_CONTRAST = 3.0
+# A declared contrast pair is text by default. Non-text pairs, such as a focus
+# ring or a control boundary that must be perceived, default to 3:1.
+NON_TEXT_CONTRAST = 3.0
+CONTRAST_KINDS = {"text": TEXT_CONTRAST, "non-text": NON_TEXT_CONTRAST}
+# A poster surface variant draws the card in one theme.
+SURFACE_CONTEXTS = ("light", "dark")
+SURFACE_COLORS = ("background", "foreground", "muted", "border")
+WEIGHT_KEYWORDS = {"normal": 400, "bold": 700}
+FONT_VAR = re.compile(r"^\s*var\(\s*(--[a-z][a-z0-9]*(?:-[a-z0-9]+)*)\s*[,)]")
 HANGUL = re.compile(r"[ᄀ-ᇿ㄰-㆏가-힯]")
 KANA = re.compile(r"[぀-ヿｦ-ﾟ]")
 HAN = re.compile(r"[㐀-䶿一-鿿]")
@@ -477,6 +492,145 @@ def font_stack(family: str, fallbacks: list[str], generic: str) -> str:
     return ", ".join(parts)
 
 
+def surface_color(
+    name: Any, theme: str, color_primitives: dict[str, Any], color_semantic: dict[str, Any]
+) -> tuple[str | None, str | None]:
+    """Resolve a poster color token in one theme; return its CSS color or a problem.
+
+    A semantic token uses its mapping for that theme (or its default); a
+    primitive is used as is.
+    """
+    if not isinstance(name, str) or (name not in color_primitives and name not in color_semantic):
+        return None, "must name a color token in this proposal"
+    target = name if name in color_primitives else context_target(name, theme, color_semantic)
+    value = color_primitives.get(target) if isinstance(target, str) else None
+    if value in (None, UNKNOWN) or parse_color(value) is None:
+        return None, f"({name}) has no known hex, rgb(), or oklch() value in the {theme} context"
+    return value, None
+
+
+def font_weight_number(value: Any) -> int | None:
+    """A numeric font weight from a type token, or None when it is unknown or relative."""
+    if not isinstance(value, str):
+        return None
+    text = value.strip().lower()
+    if text in WEIGHT_KEYWORDS:
+        return WEIGHT_KEYWORDS[text]
+    if re.fullmatch(r"\d{1,4}", text) and 1 <= int(text) <= 1000:
+        return int(text)
+    return None
+
+
+def first_family(value: Any) -> str | None:
+    """The first family name of a CSS font-family value, without quotes."""
+    if not isinstance(value, str) or value == UNKNOWN:
+        return None
+    first = value.split(",", 1)[0].strip().strip("\"'").strip()
+    return first or None
+
+
+def delivers_weight(spec: dict[str, Any], weight: int) -> bool:
+    """Whether a specimen's weights include a weight; a range is inclusive."""
+    if spec["range"]:
+        low, high = spec["weights"]
+        return low <= weight <= high
+    return weight in spec["weights"]
+
+
+def check_delivered_weights(
+    foundations: dict[str, Any], delivered: list[dict[str, Any]], errors: list[str]
+) -> None:
+    """A type token set in a specimen's typeface must use a weight that typeface delivers.
+
+    A token resolves to a specimen when the first family of its font_family is
+    the specimen's family, or when its font_family is var(--name) and the
+    specimen's token_ref is --name. A weight range such as 400..700 is
+    inclusive. Unknown or relative weights are not checked.
+    """
+    primitives = (foundations.get("typography") or {}).get("primitives")
+    if not isinstance(primitives, list) or not delivered:
+        return
+    for index, item in enumerate(primitives):
+        if not isinstance(item, dict) or not isinstance(item.get("value"), dict):
+            continue
+        name = item.get("name")
+        value = item["value"]
+        weight = font_weight_number(value.get("font_weight"))
+        family_value = value.get("font_family")
+        if weight is None or not isinstance(family_value, str):
+            continue
+        variable = FONT_VAR.match(family_value)
+        family = first_family(family_value)
+        matches = [
+            spec for spec in delivered
+            if (variable and spec["token_ref"] == variable.group(1))
+            or (not variable and family and spec["family"].lower() == family.lower())
+        ]
+        if not matches or any(delivers_weight(spec, weight) for spec in matches):
+            continue
+        spec = matches[0]
+        errors.append(
+            f"foundations.typography.primitives[{index}]: type token {name} uses weight {weight}, "
+            f"which typeface {spec['family']} does not deliver; add the weight or change the token "
+            f"(delivered: {spec['weights_text']})"
+        )
+
+
+def check_brand_colors(
+    brand: Any,
+    color_primitives: dict[str, Any],
+    color_semantic: dict[str, Any],
+    primitive_basis: dict[str, str],
+    errors: list[str],
+) -> list[dict[str, Any]]:
+    """Check the brand colors a proposal opens with; return them with converted notations.
+
+    Only hex, rgb(), and oklch() are given. CMYK and Pantone depend on print
+    profiles and are not derived here.
+    """
+    if brand is None:
+        return []
+    if not isinstance(brand, list):
+        errors.append("brand_colors must be an array")
+        return []
+    resolved: list[dict[str, Any]] = []
+    seen: set[str] = set()
+    for index, item in enumerate(brand):
+        prefix = f"brand_colors[{index}]"
+        if not isinstance(item, dict):
+            errors.append(f"{prefix} must be an object with token and name")
+            continue
+        start = len(errors)
+        token = item.get("token")
+        color = None
+        if isinstance(token, str) and token in color_semantic:
+            errors.append(f"{prefix}.token must name a color primitive; {token} is a semantic token, name the primitive it maps to")
+        elif not isinstance(token, str) or token not in color_primitives:
+            errors.append(f"{prefix}.token must name a color primitive in this proposal")
+        elif token in seen:
+            errors.append(f"{prefix}: duplicate brand color {token!r}")
+        else:
+            seen.add(token)
+            value = color_primitives[token]
+            color = parse_color(value) if value != UNKNOWN else None
+            if color is None:
+                errors.append(f"{prefix}.token ({token}) has no known hex, rgb(), or oklch() value")
+        name = item.get("name")
+        if not non_empty_string(name) or len(name) > 40:
+            errors.append(f"{prefix}.name must be a short display name such as Brand Blue")
+        role = item.get("role")
+        if role is not None and not non_empty_string(role):
+            errors.append(f"{prefix}.role must be a non-empty string when present")
+        if "evidence" in item and not string_list(item["evidence"]):
+            errors.append(f"{prefix}.evidence must be an array of strings")
+        if len(errors) == start and color is not None:
+            resolved.append({
+                "token": token, "name": name, "role": role, "value": color_primitives[token],
+                "formats": color_formats(color), "basis": primitive_basis.get(token, "observed"),
+            })
+    return resolved
+
+
 def needed_scripts(texts: list[str], language: str) -> set[str]:
     """CJK scripts a specimen card will show, from its text and the page language."""
     needed = set()
@@ -513,6 +667,8 @@ def check_specimens(
     primitive_foundation = context["primitive_foundation"]
     semantic_tokens = context["semantic_tokens"]
     typography_primitives = context["typography_primitives"]
+    # Family and weights of each specimen, for the delivered-weight check.
+    delivered = context.setdefault("delivered", [])
     language = str(data.get("language", "")).lower().split("-")[0]
     open_items = [item.lower() for item in (data.get("decisions") or {}).get("open") or [] if isinstance(item, str)]
 
@@ -590,6 +746,7 @@ def check_specimens(
 
         weights = item.get("weights")
         weight_values: list[int] = []
+        weight_range = False
         if isinstance(weights, list) and weights and all(
             isinstance(weight, int) and not isinstance(weight, bool) and 1 <= weight <= 1000 for weight in weights
         ) and len(set(weights)) == len(weights):
@@ -599,11 +756,19 @@ def check_specimens(
             low, high = (int(part) for part in WEIGHT_RANGE.match(weights.strip()).groups())
             if not 1 <= low < high <= 1000:
                 errors.append(f"{prefix}.weights range must rise within 1–1000")
+            else:
+                weight_range = True
             weight_values = [low, high]
             weights_text = f"{low}–{high}"
         else:
             errors.append(f"{prefix}.weights must be an array of unique weights from 1 to 1000 or a range such as 400..700")
             weights_text = ""
+        # Type tokens set in this family are checked against these weights.
+        if family and weight_values and (weight_range or not isinstance(weights, str)):
+            delivered.append({
+                "id": ident, "family": family, "token_ref": token_ref, "weights": weight_values,
+                "range": weight_range, "weights_text": weights_text,
+            })
         if "designer" in item and not non_empty_string(item["designer"]):
             errors.append(f"{prefix}.designer must be a non-empty string when present")
 
@@ -657,30 +822,30 @@ def check_specimens(
                 )
 
         surface = item.get("poster_surface")
+        variants = item.get("poster_surfaces")
         colors: dict[str, str] = {}
         radius = None
-        if not isinstance(surface, dict):
-            errors.append(f"{prefix}.poster_surface must be an object that binds the card to color tokens")
+        # poster_surfaces alone is enough; without it, poster_surface is required.
+        legacy = surface is not None or variants is None
+        if legacy and not isinstance(surface, dict):
+            errors.append(
+                f"{prefix}.poster_surface must be an object that binds the card to color tokens "
+                "(or give poster_surfaces)"
+            )
+            surface = {}
+        if not legacy:
             surface = {}
 
         def bind(field: str, theme: str) -> None:
-            name = surface.get(field)
-            target = name if name in color_primitives else (
-                context_target(name, theme, color_semantic) if name in color_semantic else None
-            )
-            if not isinstance(name, str) or (name not in color_primitives and name not in color_semantic):
-                errors.append(f"{prefix}.poster_surface.{field} must name a color token in this proposal")
-                return
-            value = color_primitives.get(target) if isinstance(target, str) else None
-            if value in (None, UNKNOWN) or parse_color(value) is None:
-                errors.append(
-                    f"{prefix}.poster_surface.{field} ({name}) has no known hex, rgb(), or oklch() value in the {theme} context"
-                )
+            value, problem = surface_color(surface.get(field), theme, color_primitives, color_semantic)
+            if problem:
+                errors.append(f"{prefix}.poster_surface.{field} {problem}")
                 return
             colors[field] = value
 
-        for field in ("background", "foreground"):
-            bind(field, "light")
+        if legacy:
+            for field in ("background", "foreground"):
+                bind(field, "light")
         for field in ("muted", "border", "display"):
             if field in surface:
                 bind(field, "light")
@@ -735,6 +900,18 @@ def check_specimens(
                     f"is {ratio}:1, below {minimum}:1"
                 )
 
+        surfaces: list[dict[str, Any]] = []
+        if variants is not None:
+            surfaces = check_poster_surfaces(variants, prefix, ident, context, errors, checks)
+            if not legacy and surfaces:
+                # The card's own colors come from its first surface when there is no poster_surface.
+                colors = dict(surfaces[0]["colors"])
+        elif "background" in colors and "foreground" in colors:
+            surfaces = [{
+                "id": "default", "label": label, "context": "light",
+                "colors": {field: colors[field] for field in SURFACE_COLORS if field in colors},
+            }]
+
         stack = font_stack(family, fallbacks, generic) if family else ""
         if stack and css_value_error(stack):
             errors.append(f"{prefix}: the font stack {css_value_error(stack)}")
@@ -746,8 +923,83 @@ def check_specimens(
                 "license": {"name": license_.get("name"), "evidence_state": state},
                 "colors": colors, "radius": radius, "headline": texts.get("headline_specimen"),
                 "body": texts.get("body_specimen"), "basis": item.get("basis", "observed"),
+                "scripts": list(scripts), "surfaces": surfaces,
             })
     return resolved, stylesheets, checks
+
+
+def check_poster_surfaces(
+    variants: Any,
+    prefix: str,
+    ident: Any,
+    context: dict[str, Any],
+    errors: list[str],
+    checks: list[dict[str, Any]],
+) -> list[dict[str, Any]]:
+    """Check a specimen's poster surface variants; return them with resolved colors.
+
+    Each variant draws the card in one theme. Its colors resolve in that theme,
+    and its text pairs need the same 4.5:1 as poster_surface text.
+    """
+    color_primitives = context["color_primitives"]
+    color_semantic = context["color_semantic"]
+    if not isinstance(variants, list) or not variants:
+        errors.append(f"{prefix}.poster_surfaces must be a non-empty array of surfaces")
+        return []
+    resolved: list[dict[str, Any]] = []
+    seen: set[str] = set()
+    for position, variant in enumerate(variants):
+        where = f"{prefix}.poster_surfaces[{position}]"
+        if not isinstance(variant, dict):
+            errors.append(f"{where} must be an object with id, label, context, background, and foreground")
+            continue
+        start = len(errors)
+        surface_id = variant.get("id")
+        if not isinstance(surface_id, str) or not SPECIMEN_ID.match(surface_id):
+            errors.append(f"{where}.id must be a lowercase slug such as primary-light")
+        elif surface_id in seen:
+            errors.append(f"{where}: duplicate surface id {surface_id!r}")
+        else:
+            seen.add(surface_id)
+        label = variant.get("label")
+        if not non_empty_string(label) or len(label) > 40:
+            errors.append(f"{where}.label must be a short name such as Primary · light")
+        theme = variant.get("context")
+        if theme not in SURFACE_CONTEXTS:
+            errors.append(f"{where}.context must be one of {list(SURFACE_CONTEXTS)}")
+            continue
+        colors: dict[str, str] = {}
+        for field in SURFACE_COLORS:
+            if field not in variant and field in ("muted", "border"):
+                continue
+            value, problem = surface_color(variant.get(field), theme, color_primitives, color_semantic)
+            if problem:
+                errors.append(f"{where}.{field} {problem}")
+            else:
+                colors[field] = value
+        for front in ("foreground", "muted"):
+            if front not in colors or "background" not in colors:
+                continue
+            ratio = contrast_ratio(colors[front], colors["background"])
+            checks.append({
+                "specimen": ident, "surface": surface_id, "context": theme,
+                "foreground": variant[front], "background": variant["background"],
+                "ratio": ratio, "minimum": TEXT_CONTRAST,
+                "status": "unknown" if ratio is None else ("pass" if ratio >= TEXT_CONTRAST else "fail"),
+            })
+            if ratio is None:
+                errors.append(
+                    f"{where}: contrast of {front} on background in the {theme} context cannot be computed; "
+                    "use an opaque background"
+                )
+            elif ratio < TEXT_CONTRAST:
+                errors.append(
+                    f"{where}: {front} ({variant[front]}) on background ({variant['background']}) "
+                    f"in the {theme} context is {ratio}:1, below {TEXT_CONTRAST}:1"
+                )
+        if len(errors) == start:
+            resolved.append({"id": surface_id, "label": label, "context": theme, "colors": colors})
+    return resolved
 
 
 def check_preferences(preferences: Any, approach: str, errors: list[str]) -> dict[str, dict[str, Any]]:
@@ -837,6 +1089,168 @@ def check_basis(
         errors.append(f"{prefix}: a stated value requires evidence; use {UNKNOWN!r} otherwise")
 
 
+THEMES = ("light", "dark")
+BREAKPOINT_WIDTH = re.compile(r"^\s*(\d+(?:\.\d+)?)(px|rem|em)?\s*$", re.ASCII)
+
+
+def breakpoint_ranks(breakpoints: Any) -> dict[str, float]:
+    """Declared breakpoint widths in px, so a min-width cascade can be followed."""
+    ranks: dict[str, float] = {}
+    for item in breakpoints if isinstance(breakpoints, list) else []:
+        if not isinstance(item, dict) or not isinstance(item.get("name"), str):
+            continue
+        match = BREAKPOINT_WIDTH.match(item.get("min_width")) if isinstance(item.get("min_width"), str) else None
+        if match and (match.group(2) or float(match.group(1)) == 0):
+            ranks[item["name"]] = float(match.group(1)) * (16 if match.group(2) in ("rem", "em") else 1)
+    return ranks
+
+
+def pair_contexts(
+    references: dict[str, Any], background: dict[str, Any], ranks: dict[str, float]
+) -> list[tuple[str, str | None, tuple[str, ...]]]:
+    """The contexts a pair is checked in, as (label, theme, other contexts).
+
+    Themes and default are checked one by one. Every other context either side
+    maps, such as a language or a breakpoint, is checked over the base theme
+    and, when either side maps dark, again in dark. A language or other context
+    is also checked at each breakpoint either side maps, because the exported
+    CSS applies both together; such a combination is kept only when it shows a
+    pair no single context shows.
+    """
+    named = list(references) + [context for context in background if context not in references]
+    themes = [context for context in named if context in THEMES or context == "default"]
+    others = [context for context in named if context not in THEMES and context != "default"]
+    # The default mapping is what one side falls back to in a context it does not
+    # name; when that context is checked, so is the default value. Otherwise the
+    # default meets the other side on its own and is checked as its own context.
+    sides = [side for side in (references, background) if "default" in side]
+    if "default" in themes and len(sides) == 1 and any(
+        context != "default" and context not in sides[0] for context in named
+    ):
+        themes.remove("default")
+    if not themes and not others:
+        themes = ["default"]
+    contexts: list[tuple[str, str | None, tuple[str, ...]]] = [(theme, theme, ()) for theme in themes]
+    dark = "dark" in named
+    for other in others:
+        contexts.append((other, None, (other,)))
+        if dark:
+            contexts.append((f"{other}+dark", "dark", (other,)))
+    breakpoints = [context for context in others if context in ranks]
+    for other in (context for context in others if context not in ranks):
+        for breakpoint in breakpoints:
+            contexts.append((f"{other}+{breakpoint}", None, (other, breakpoint)))
+            if dark:
+                contexts.append((f"{other}+{breakpoint}+dark", "dark", (other, breakpoint)))
+    return contexts
+
+
+def side_values(
+    references: dict[str, Any], theme: str | None, others: tuple[str, ...], ranks: dict[str, float]
+) -> list[Any]:
+    """The primitive one side shows in a context, as the exported CSS applies it.
+
+    The export writes the base (light or default) on :root, breakpoints in
+    min-width media queries from narrowest to widest, languages and other
+    contexts after them, and dark last, each at the specificity of one class.
+    So a dark value wins, then a language or other context, then the widest
+    breakpoint at or below the width (one starting at 0 always applies), then
+    the base. In dark, a side without a dark or default value is unknown.
+    """
+    breakpoint = next((context for context in others if context in ranks), None)
+    named = next((context for context in others if context not in ranks), None)
+    width = ranks[breakpoint] if breakpoint is not None else 0.0
+    if theme == "dark" and "dark" in references:
+        return [references["dark"]]
+    if named is not None and named in references:
+        return [references[named]]
+    below = [context for context in references if context in ranks and ranks[context] <= width]
+    if below:
+        return [references[max(below, key=lambda context: ranks[context])]]
+    if theme == "dark":
+        return [references.get("default")]
+    if "light" in references or "default" in references:
+        return [references.get("light", references.get("default"))]
+    # A token mapped under one other context only uses it as its base.
+    return [next(iter(references.values()))] if theme == "default" and references else [None]
+
+
+def check_contrast_pair(
+    name: str,
+    references: dict[str, Any],
+    against: str,
+    minimum: float,
+    kind: str,
+    label: str,
+    color_primitives: dict[str, Any],
+    color_semantic: dict[str, Any],
+    contrast: list[dict[str, Any]],
+    errors: list[str],
+    warnings: list[str],
+    unknown_values: list[str],
+    ranks: dict[str, float] | None = None,
+) -> None:
+    """Check one declared pair in every context either side maps, and their combinations.
+
+    A text token mapped only under default still meets a background that changes
+    in dark, so the background's contexts count too. A language or breakpoint
+    mapping is checked over the base theme and in dark, where the side without a
+    dark value keeps its language or breakpoint value.
+    """
+    ranks = ranks or {}
+    background_references = (color_semantic.get(against) or {}).get("references")
+    if not isinstance(background_references, dict):
+        background_references = {}
+    resolved = []
+    seen: set[tuple[Any, ...]] = set()
+    for context, theme, others in pair_contexts(references, background_references, ranks):
+        foregrounds = [color_value(value, color_primitives) for value in side_values(references, theme, others, ranks)]
+        if against in color_semantic:
+            backgrounds = [
+                color_value(value, color_primitives)
+                for value in side_values(background_references, theme, others, ranks)
+            ]
+        else:
+            backgrounds = [color_value(against, color_primitives)]
+        key = (theme == "dark", tuple(foregrounds), tuple(backgrounds))
+        # A language at a breakpoint is kept only when it shows a new pair.
+        if len(others) > 1 and key in seen:
+            continue
+        seen.add(key)
+        resolved.append((context, foregrounds, backgrounds))
+    single = len(resolved) == 1
+    noun = "contrast" if kind == "text" else "non-text contrast"
+    for context, foregrounds, backgrounds in resolved:
+        suffix = "" if single else f" ({context})"
+        pairs = [(foreground, background) for foreground in foregrounds for background in backgrounds]
+        ratios = [
+            contrast_ratio(foreground, background) if foreground and background else None
+            for foreground, background in pairs
+        ]
+        worst = min(range(len(pairs)), key=lambda index: ratios[index] if ratios[index] is not None else -1.0)
+        foreground, background = pairs[worst]
+        entry = {
+            "token": name, "against": against, "context": context, "ratio": None,
+            "minimum": minimum, "status": "unknown", "foreground": foreground, "background": background,
+            "kind": kind,
+        }
+        if any(ratio is None for ratio in ratios):
+            if any(front and back for front, back in pairs):
+                kind_note = " non-text" if kind == "non-text" else ""
+                warnings.append(
+                    f"{name} on {against}{suffix}:{kind_note} contrast against a translucent background is unknown"
+                )
+            contrast.append(entry)
+            unknown_values.append(label + ("" if single else f"@{context}"))
+            continue
+        ratio = ratios[worst]
+        passed = ratio >= minimum
+        entry.update(ratio=ratio, status="pass" if passed else "fail")
+        contrast.append(entry)
+        if not passed:
+            errors.append(f"{name} on {against}{suffix}: {noun} {ratio}:1 is below the declared {minimum}:1")
+
+
 def validate(data: dict[str, Any]) -> dict[str, Any]:
     errors: list[str] = []
     warnings: list[str] = []
@@ -873,8 +1287,19 @@ def validate(data: dict[str, Any]) -> dict[str, Any]:
         if not isinstance(item, dict) or not non_empty_string(item.get("name")):
             errors.append(f"{prefix} must be an object with a name")
             continue
+        if not CONTEXT_NAME.fullmatch(item["name"]) or item["name"] in RESERVED_CONTEXTS:
+            errors.append(
+                f"{prefix}.name must be a plain name such as md, not a theme or language context "
+                f"({', '.join(sorted(RESERVED_CONTEXTS))})"
+            )
+            continue
+        if item["name"] in breakpoint_names:
+            errors.append(f"{prefix}.name: duplicate breakpoint {item['name']!r}")
+            continue
         breakpoint_names.add(item["name"])
         min_width = item.get("min_width")
+        if non_empty_string(min_width) and min_width != UNKNOWN and css_value_error(min_width):
+            errors.append(f"{prefix}.min_width {css_value_error(min_width)}")
         if not non_empty_string(min_width):
             errors.append(f"{prefix}.min_width must be a string or {UNKNOWN!r}")
         elif min_width == UNKNOWN:
@@ -899,6 +1324,7 @@ def validate(data: dict[str, Any]) -> dict[str, Any]:
     primitive_values: dict[str, Any] = {}
     formats: dict[str, dict[str, Any]] = {}
     primitive_foundation: dict[str, str] = {}
+    primitive_basis: dict[str, str] = {}
     semantic_tokens: dict[str, dict[str, Any]] = {}
     counts: dict[str, dict[str, int]] = {}
 
@@ -921,7 +1347,7 @@ def validate(data: dict[str, Any]) -> dict[str, Any]:
                 errors.append(f"{prefix} must be an object")
                 continue
             name = item.get("name")
-            if not isinstance(name, str) or not TOKEN_NAME.match(name):
+            if not isinstance(name, str) or not TOKEN_NAME.fullmatch(name):
                 errors.append(f"{prefix}.name must be a lowercase token name such as space-4")
                 continue
             if name in primitive_values:
@@ -978,6 +1404,7 @@ def validate(data: dict[str, Any]) -> dict[str, Any]:
                 current.update(current_values)
             primitive_values[name] = value
             primitive_foundation[name] = foundation
+            primitive_basis[name] = item.get("basis", "observed")
         counts[foundation] = {
             "current_values": len(current),
             "primitives": len(primitives),
@@ -989,7 +1416,7 @@ def validate(data: dict[str, Any]) -> dict[str, Any]:
                 errors.append(f"{prefix} must be an object")
                 continue
             name = item.get("name")
-            if not isinstance(name, str) or not TOKEN_NAME.match(name):
+            if not isinstance(name, str) or not TOKEN_NAME.fullmatch(name):
                 errors.append(f"{prefix}.name must be a lowercase token name")
                 continue
             if name in semantic_tokens or name in primitive_values:
@@ -1014,6 +1441,31 @@ def validate(data: dict[str, Any]) -> dict[str, Any]:
                 if item.get("diagram") not in (None, *LAYOUT_DIAGRAMS):
                     errors.append(f"{prefix}.diagram must be one of {sorted(LAYOUT_DIAGRAMS)}")
 
+    # CSS custom properties and design-token names turn dots into hyphens, so two
+    # names that differ only there would overwrite each other.
+    exported: dict[str, str] = {}
+    typography_names = [
+        name for name in [*primitive_values, *semantic_tokens]
+        if primitive_foundation.get(name) == "typography"
+        or (semantic_tokens.get(name) or {}).get("_foundation") == "typography"
+    ]
+    for name in [*primitive_values, *semantic_tokens]:
+        flat = name.replace(".", "-")
+        # A type token exports one property per field, such as --type-body-font-size.
+        forms = [f"{flat}-{field.replace('_', '-')}" for field in TYPE_FIELDS] if name in typography_names else [flat]
+        for form in forms:
+            if form in exported:
+                errors.append(f"token names {exported[form]!r} and {name!r} both export as --{form}; rename one")
+            else:
+                exported[form] = name
+
+    ranks = breakpoint_ranks(breakpoints)
+    starts: dict[float, list[str]] = {}
+    for name, width in ranks.items():
+        starts.setdefault(width, []).append(name)
+    for width, names in starts.items():
+        if len(names) > 1:
+            errors.append(f"breakpoints {', '.join(names)} start at the same width; keep one")
     color_primitives = {
         name: value for name, value in primitive_values.items() if primitive_foundation[name] == "color"
     }
@@ -1025,7 +1477,21 @@ def validate(data: dict[str, Any]) -> dict[str, Any]:
         references = item.get("references")
         if not isinstance(references, dict):
             continue
+        if "default" in references and "light" in references:
+            errors.append(
+                f"{prefix}.references maps both default and light; both set the base value in the "
+                "exported CSS, so keep one"
+            )
         for context, target in references.items():
+            if not isinstance(target, str):
+                errors.append(f"{prefix}.references.{context} must be a primitive name or {UNKNOWN!r}")
+                continue
+            if not CONTEXT_NAME.fullmatch(context):
+                errors.append(
+                    f"{prefix}.references: context {context!r} must be a plain name such as dark or md, "
+                    "because it becomes a CSS selector and a design-token group"
+                )
+                continue
             if target == UNKNOWN:
                 unknown_values.append(f"{name}@{context}")
                 continue
@@ -1041,40 +1507,46 @@ def validate(data: dict[str, Any]) -> dict[str, Any]:
         check = item.get("contrast")
         if check is None:
             continue
-        if item["_foundation"] != "color" or not isinstance(check, dict):
-            errors.append(f"{prefix}.contrast is only valid on color semantic tokens as an object")
+        if item["_foundation"] != "color" or not isinstance(check, (dict, list)):
+            errors.append(
+                f"{prefix}.contrast is only valid on color semantic tokens, as an object or an array of objects"
+            )
             continue
-        against = check.get("against")
-        minimum = check.get("minimum")
-        if not isinstance(minimum, (int, float)) or minimum <= 1:
-            errors.append(f"{prefix}.contrast.minimum must be a number greater than 1")
+        listed = isinstance(check, list)
+        pairs = check if listed else [check]
+        if not pairs:
+            errors.append(f"{prefix}.contrast must list at least one pair")
             continue
-        if not isinstance(against, str) or (against not in color_primitives and against not in color_semantic):
-            errors.append(f"{prefix}.contrast.against must name a color token")
-            continue
-        # Check each context the token maps, such as light and dark, on its own.
-        contexts = list(references) or ["default"]
-        for context in contexts:
-            single = len(contexts) == 1
-            suffix = "" if single else f" ({context})"
-            foreground = color_value(references.get(context), color_primitives)
-            background = color_value(context_target(against, context, color_semantic), color_primitives)
-            entry = {
-                "token": name, "against": against, "context": context, "ratio": None,
-                "minimum": minimum, "status": "unknown", "foreground": foreground, "background": background,
-            }
-            ratio = contrast_ratio(foreground, background) if foreground and background else None
-            if ratio is None:
-                if foreground and background:
-                    warnings.append(f"{name} on {against}{suffix}: contrast against a translucent background is unknown")
-                contrast.append(entry)
-                unknown_values.append(f"{name} contrast" + ("" if single else f"@{context}"))
+        declared: set[tuple[str, str]] = set()
+        for position, pair in enumerate(pairs):
+            where = f"{prefix}.contrast[{position}]" if listed else f"{prefix}.contrast"
+            if not isinstance(pair, dict):
+                errors.append(f"{where} must be an object with against, and optionally minimum and kind")
                 continue
-            passed = ratio >= minimum
-            entry.update(ratio=ratio, status="pass" if passed else "fail")
-            contrast.append(entry)
-            if not passed:
-                errors.append(f"{name} on {against}{suffix}: contrast {ratio}:1 is below the declared {minimum}:1")
+            kind = pair.get("kind", "text")
+            if kind not in CONTRAST_KINDS:
+                errors.append(f"{where}.kind must be one of {list(CONTRAST_KINDS)}")
+                continue
+            against = pair.get("against")
+            minimum = pair.get("minimum", CONTRAST_KINDS[kind])
+            if isinstance(minimum, bool) or not isinstance(minimum, (int, float)) or minimum <= 1:
+                errors.append(f"{where}.minimum must be a number greater than 1")
+                continue
+            if not isinstance(against, str) or (against not in color_primitives and against not in color_semantic):
+                errors.append(f"{where}.against must name a color token")
+                continue
+            if (against, kind) in declared:
+                errors.append(f"{where}: {name} already declares a {kind} pair against {against}")
+                continue
+            declared.add((against, kind))
+            # Several pairs on one token are told apart in unknown values by what they are checked against.
+            label = f"{name} contrast" if len(pairs) == 1 else (
+                f"{name} on {against}" + (" non-text" if kind == "non-text" else "") + " contrast"
+            )
+            check_contrast_pair(
+                name, references, against, minimum, kind, label,
+                color_primitives, color_semantic, contrast, errors, warnings, unknown_values, ranks,
+            )
 
     theme = choices.get("theme", {}).get("choice")
     if theme in THEME_CONTEXTS:
@@ -1102,18 +1574,21 @@ def validate(data: dict[str, Any]) -> dict[str, Any]:
         for item in (foundations.get("typography") or {}).get("primitives", [])
         if isinstance(item, dict) and isinstance(item.get("name"), str)
     }
+    specimen_context: dict[str, Any] = {
+        "color_primitives": color_primitives,
+        "color_semantic": color_semantic,
+        "primitive_values": primitive_values,
+        "primitive_foundation": primitive_foundation,
+        "semantic_tokens": semantic_tokens,
+        "typography_primitives": typography_primitives,
+        "delivered": [],
+    }
     specimens, font_stylesheets, specimen_contrast = check_specimens(
-        data,
-        {
-            "color_primitives": color_primitives,
-            "color_semantic": color_semantic,
-            "primitive_values": primitive_values,
-            "primitive_foundation": primitive_foundation,
-            "semantic_tokens": semantic_tokens,
-            "typography_primitives": typography_primitives,
-        },
-        errors,
-        warnings,
+        data, specimen_context, errors, warnings,
+    )
+    check_delivered_weights(foundations, specimen_context["delivered"], errors)
+    brand_colors = check_brand_colors(
+        data.get("brand_colors"), color_primitives, color_semantic, primitive_basis, errors
     )
     for index, item in enumerate(data.get("typeface_specimens") or []):
         if isinstance(item, dict):
@@ -1200,6 +1675,7 @@ def validate(data: dict[str, Any]) -> dict[str, Any]:
         "hypothesis_values": sorted(set(hypotheses)),
         "contrast": contrast,
         "color_formats": formats,
+        "brand_colors": brand_colors,
         "approach": approach,
         "choices": choices,
         "specimens": specimens,

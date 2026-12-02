@@ -253,8 +253,9 @@ When normalizing, trace numeric proposals to inspected project or rendered
 evidence; if that evidence is unavailable, leave values `unknown` instead of
 inventing a complete scale. When the user asks for a new system and no project
 tokens exist, label each new value as a design hypothesis with its rationale,
-keep supplied project values as observed, and leave undecided contexts such as
-a dark theme as open decisions. Report contrast or reflow as measured only
+keep supplied project values as observed, propose a dark theme beside light as
+hypotheses checked for contrast unless the user or brief excludes it, and leave
+its adoption as an open decision. Report contrast or reflow as measured only
 after checking the rendered proposal.
 
 Where optical spacing at text edges is in scope, prefer targeted `text-box`

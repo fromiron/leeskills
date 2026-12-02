@@ -215,13 +215,27 @@ Use the official WCAG 2.2 Quick Reference for full criteria and techniques.
 - Important status changes are available to assistive technology without
   moving focus unnecessarily.
 
-## Strong project guardrail
+## Strong project guardrails
 
 ### 2.3.3 Animation from Interactions — AAA
 
 - Nonessential interaction motion can be disabled or reduced.
 - Motion preference is supported.
 - Meaning remains available without animation.
+
+### Forced colors and focus contrast
+
+- In forced-colors mode, such as a Windows contrast theme, control and input
+  boundaries, focus indicators, and selected states stay visible. A check in a
+  forced-colors emulation is `observed`.
+- A focus indicator reaches 3:1 against each color it touches: the control's
+  fill where the indicator sits on or directly against the control, and the
+  surface wherever it borders the indicator. An indicator drawn outside with
+  an offset that shows the surface in between is measured against the surface
+  alone.
+- This is a project guardrail, not a WCAG success criterion. Record it under a
+  criterion name with no WCAG number, such as `Forced colors and focus
+  contrast`, with level `project`, separately from conformance.
 
 ## Required manual evidence
 

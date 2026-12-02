@@ -24,6 +24,7 @@ GRAMMARS = {
     "collection-catalog",
     "institution-information",
     "task-workflow",
+    "data-overview",
     "justified-hybrid",
 }
 NAV_MODES = {"none", "linear", "anchor", "global", "filter", "mixed"}
