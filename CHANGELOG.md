@@ -133,8 +133,9 @@ not measured; no client run is recorded under `evals/runs/`.
 - A semantic color's `contrast` takes one pair or a list of pairs. A pair's
   `kind` is `text` (4.5:1 by default) or `non-text` (3:1) for a focus ring or
   control boundary, and each pair is checked in every context either side
-  maps, as above. The JSON schema states the same context and breakpoint
-  name rules as the validator.
+  maps, as above. The JSON schema states the context name, breakpoint name,
+  and default-or-light rules too; duplicate breakpoints and equal widths are
+  checked by the validator only.
 - `poster_surfaces` shows a typeface on several surfaces resolved in their
   own theme, and the poster's text pairs are checked there. A specimen needs
   `poster_surface`, `poster_surfaces`, or both, and a declared surface is

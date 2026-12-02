@@ -504,6 +504,8 @@ class SchemaTests(unittest.TestCase):
         for foundation, block in schema["properties"]["foundations"]["properties"].items():
             references = block["properties"]["semantic"]["items"]["properties"]["references"]
             self.assertEqual(references["propertyNames"]["pattern"], VALIDATOR.CONTEXT_NAME.pattern, foundation)
+            # default and light both set the base value, so a token maps one of them.
+            self.assertEqual(references["not"], {"required": ["default", "light"]}, foundation)
 
 
 if __name__ == "__main__":

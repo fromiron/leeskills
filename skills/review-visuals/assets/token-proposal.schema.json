@@ -679,6 +679,12 @@
                     },
                     "propertyNames": {
                       "pattern": "^[A-Za-z][A-Za-z0-9]*(?:-[A-Za-z0-9]+)*$"
+                    },
+                    "not": {
+                      "required": [
+                        "default",
+                        "light"
+                      ]
                     }
                   },
                   "usage": {
@@ -883,6 +889,12 @@
                     },
                     "propertyNames": {
                       "pattern": "^[A-Za-z][A-Za-z0-9]*(?:-[A-Za-z0-9]+)*$"
+                    },
+                    "not": {
+                      "required": [
+                        "default",
+                        "light"
+                      ]
                     }
                   },
                   "usage": {
@@ -1002,6 +1014,12 @@
                     },
                     "propertyNames": {
                       "pattern": "^[A-Za-z][A-Za-z0-9]*(?:-[A-Za-z0-9]+)*$"
+                    },
+                    "not": {
+                      "required": [
+                        "default",
+                        "light"
+                      ]
                     }
                   },
                   "usage": {
@@ -1122,6 +1140,12 @@
                     },
                     "propertyNames": {
                       "pattern": "^[A-Za-z][A-Za-z0-9]*(?:-[A-Za-z0-9]+)*$"
+                    },
+                    "not": {
+                      "required": [
+                        "default",
+                        "light"
+                      ]
                     }
                   },
                   "usage": {
@@ -1252,6 +1276,12 @@
                     },
                     "propertyNames": {
                       "pattern": "^[A-Za-z][A-Za-z0-9]*(?:-[A-Za-z0-9]+)*$"
+                    },
+                    "not": {
+                      "required": [
+                        "default",
+                        "light"
+                      ]
                     }
                   },
                   "usage": {
