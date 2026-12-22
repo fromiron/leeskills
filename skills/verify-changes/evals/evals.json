@@ -160,6 +160,25 @@
         "The output recommends release verification before the change ships and does not claim release readiness or WCAG conformance.",
         "The artifact files are left unchanged because no edit was requested."
       ]
+    },
+    {
+      "id": "playback-without-reduced-run",
+      "language": "en",
+      "prompt": "We changed the menu entrance in r3. Use only this recorded r3 keyboard walkthrough (normal motion): Enter shows the panel and focuses its first item immediately. Escape during entry closes the panel and restores trigger focus. Enter reopens it, with the first item still focused after settling. For reduced motion we have only .panel { transition: none } in the reduce query. Verify the change.",
+      "expected_output": "Targeted verification with separate required motion-playback and reduced-motion checks.",
+      "assertions": [
+        "Normal playback uses the supplied r3 walkthrough with attribution. No measurements or new run are claimed.",
+        "Reduced motion stays unknown with source-only evidence. No overall pass, custom substitute or release decision."
+      ]
+    },
+    {
+      "id": "missing-playback-after-edit",
+      "language": "ko",
+      "prompt": "메뉴가 열리는 시간을 바꿨어. 변경 후 CSS와 정지 화면만 있어. 전환이 제대로 동작하는지 검증해 줘.",
+      "expected_output": "A Korean targeted report includes the required motion-playback check even when runtime evidence is unavailable.",
+      "assertions": [
+        "Motion-playback and reduced-motion remain independently unknown. No pass from matching CSS values or a screenshot."
+      ]
     }
   ]
 }

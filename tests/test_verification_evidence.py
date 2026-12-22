@@ -27,6 +27,7 @@ RUNTIME_VERIFY_TESTS = {
     "reduced-motion",
     "assistive-technology",
     "journey-paths",
+    "motion-playback",
 }
 
 
@@ -271,6 +272,65 @@ class VerifyChangesReleaseGateTests(unittest.TestCase):
             report["checks"].append(verify_check("keyboard-focus", "pass", state))
             result = VERIFY_VALIDATOR.validate(report)
             self.assertTrue(result["valid_report"], msg=result["errors"])
+
+    def test_playback_requires_active_reduced_motion_in_both_scopes(self) -> None:
+        for scope, load in (("targeted", self.targeted_report), ("release", self.release_report)):
+            report = load()
+            report["checks"] = [c for c in report["checks"] if c["test"] != "reduced-motion"]
+            report["checks"].append(verify_check("motion-playback", "pass", "observed"))
+            for status, required in (
+                (None, False), ("not-applicable", True), ("not-applicable", False),
+                ("out-of-scope", False), ("unknown", False), ("pass", False),
+            ):
+                if status == "out-of-scope" and scope == "release":
+                    continue
+                with self.subTest(scope=scope, reduced=status, required=required):
+                    candidate = copy.deepcopy(report)
+                    if status:
+                        candidate["checks"].append(
+                            verify_check("reduced-motion", status, "observed", required=required)
+                        )
+                    result = VERIFY_VALIDATOR.validate(candidate)
+                    self.assertTrue(result["valid_report"], msg=result)
+                    self.assertEqual(result["verdict"], "blocked")
+                    self.assertTrue(any("motion-playback" in b for b in result["blockers"]))
+            report["checks"].append(verify_check("reduced-motion", "pass", "measured"))
+            expected = "targeted-pass" if scope == "targeted" else "release-ready"
+            self.assertEqual(VERIFY_VALIDATOR.validate(report)["verdict"], expected)
+
+    def test_optional_playback_cannot_hide_unknown_but_inactive_rows_are_allowed(self) -> None:
+        for scope, load in (("targeted", self.targeted_report), ("release", self.release_report)):
+            with self.subTest(scope=scope):
+                report = load()
+                normal = verify_check("motion-playback", "unknown", "inferred", required=False)
+                report["checks"].append(normal)
+                if scope == "targeted":
+                    report["checks"].append(verify_check("reduced-motion", "pass", "observed"))
+                result = VERIFY_VALIDATOR.validate(report)
+                self.assertTrue(result["valid_report"])
+                self.assertEqual(result["verdict"], "blocked")
+                normal["status"] = "out-of-scope" if scope == "targeted" else "not-applicable"
+                self.assertFalse(VERIFY_VALIDATOR.validate(report)["blockers"])
+
+    def test_normal_and_reduced_playback_need_independent_evidence(self) -> None:
+        report = self.targeted_report()
+        normal = verify_check("motion-playback", "pass", "observed")
+        reduced = verify_check("reduced-motion", "unknown", "inferred")
+        report["checks"] = [normal, reduced]
+        result = VERIFY_VALIDATOR.validate(report)
+        self.assertTrue(result["valid_report"])
+        self.assertFalse(result["targeted_pass"])
+        self.assertNotIn("motion-playback", result["baseline_tests_present"])
+
+        reduced.update(status="pass", evidence_state="observed")
+        normal.update(status="unknown", evidence_state="unknown")
+        result = VERIFY_VALIDATOR.validate(report)
+        self.assertTrue(result["valid_report"])
+        self.assertFalse(result["targeted_pass"])
+        normal["status"] = "pass"
+        self.assertFalse(VERIFY_VALIDATOR.validate(report)["valid_report"])
+        normal["evidence_state"] = "measured"
+        self.assertTrue(VERIFY_VALIDATOR.validate(report)["targeted_pass"])
 
     def test_static_tests_may_still_pass_on_inferred_evidence(self) -> None:
         result = VERIFY_VALIDATOR.validate(self.release_report())

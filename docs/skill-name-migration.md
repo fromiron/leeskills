@@ -1,5 +1,18 @@
 # Skill name migration
 
+## Unreleased action skills
+
+Only installations made from an earlier development copy can have these
+provisional names. The installer leaves them in place. Use the steps below
+to preserve local edits and avoid duplicate discovery or broken symlinks.
+
+| Provisional name | Current name |
+|---|---|
+| `audit-component-parity` | `compare-action-outcomes` |
+| `verify-command-recovery` | `verify-action-recovery` |
+
+## Earlier releases
+
 The 0.7.0 update renamed the entry skill and the nine focused skills that
 existed then. `map-flows`, added in 0.8.0, is new and has no earlier name.
 The repository and package remain `leeskills`. These are replacements, not

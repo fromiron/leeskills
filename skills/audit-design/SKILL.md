@@ -1,6 +1,6 @@
 ---
 name: audit-design
-description: Diagnoses an existing website, UI, portfolio, landing page, design system, or generated visual artifact for generic, unsupported, redundant, inaccessible, or purposeless design signals and prioritizes what to remove or fix. Use for one diagnostic pass, such as a quick read of a page or screenshot, an anti-slop or simplification audit, or a scored audit, including two versions scored with the same rubric, when the user asks for scoring. Not for coordinating a multi-area redesign, verifying a specific change, editing copy, or deciding whether AI authored the artifact.
+description: Diagnoses generic, unsupported, redundant or inaccessible choices in an existing website, UI, portfolio, landing page or design system. Identifies what to preserve and prioritizes fixes by user impact. Use for a quick read of a page or screenshot, an anti-slop or simplification audit, or a scored audit of one or two versions when scoring is requested. Not for coordinating a multi-area redesign, verifying a specific change, editing copy, or deciding whether AI authored the artifact.
 license: MIT
 compatibility: Agent Skills-compatible clients. Core workflow is instruction-only; optional Python 3.9+ scripts use the standard library and no network.
 metadata:
@@ -98,7 +98,8 @@ pass below when `design-workflow` asks for it or the user asks for a quick read.
 7. Inspect nested rounded surfaces for repeated tokens, inward semantic steps,
    or measured contour offsets; do not treat token count alone as coherence.
 8. Check whether images demonstrate real work or merely occupy space.
-9. Check motion for a functional purpose and reduced-motion behavior.
+9. Compare motion timing by role. Check task feedback, identifiable brand
+   expression, repetition, user control and reduced-motion behavior.
 10. Run `check-accessibility` or mark untested items as unknown.
 11. In a scored audit only, score every category using
     [references/rubric.md](references/rubric.md).

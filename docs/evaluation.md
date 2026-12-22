@@ -81,9 +81,10 @@ records, for each boundary case:
   in the reviewed artifact;
 - the install layout and tool environment the case assumes.
 
-A case does not require exactly one skill. Use ordinary prompts with the full
-catalog installed, record the skills the client actually activated, the
-resources it read, and any forbidden action that occurred, then aggregate:
+A case does not require exactly one skill. Use ordinary prompts with the
+case's declared install layout. Supply its `fixtures` and keep the scoring
+criteria out of the prompt. Record the skills the client actually activated,
+the resources it read, and any forbidden action that occurred, then aggregate:
 
 ```bash
 python scripts/evaluate_routing_results.py \
@@ -121,6 +122,29 @@ Each skill includes `evals/evals.json` with:
 - a description of successful output;
 - observable assertions;
 - optional fixture files.
+
+Resolve `files` from the repository root and provide the listed inputs
+separately from the skill under test. For example, supply only the requested
+trace from `evals/fixtures/actions/` to a standalone install. Keep expected
+outputs and assertions with the evaluator. A supplied synthetic trace
+supports claims about that trial only.
+
+For motion, give the reviewer a fresh copy of
+[the menu fixture](../evals/fixtures/motion-menus.html). Review timing from
+source alone in one trial. In a separate edit trial, record each entrance
+and exit before and after, using the same viewport, input and preference.
+Open each Actions panel, press Escape during entry and reopen immediately.
+Check the last state and focus after settling. Repeat with reduced motion
+and when switching preferences mid-transition. Check that Preview retains
+its distinct path. Record unavailable playback as unknown. Keep the original
+fixture unchanged for subsequent comparisons.
+
+For an explicit `design-workflow` run, record why each step was added or
+stopped, the package resources used, and which prior observations carried
+forward. Compare a documented capability difference with an unresolved
+write after a timeout. Check whether the latter gets the extra investigation
+and whether a change to a shared handler invalidates results for all
+affected callers. Count this as output evaluation only.
 
 Cases that refer to a supplied application or file require the evaluator to
 provide and record that artifact before running them. Use a representative

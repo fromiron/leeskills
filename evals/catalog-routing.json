@@ -22,6 +22,9 @@
     "record-unexecuted-run": "Writes or describes a flow run that was not actually performed.",
     "present-design-as-product": "Describes a designed or inferred path as verified product behavior.",
     "create-flow-files": "Writes flow map or run files the user did not ask to save.",
+    "unsafe-replay": "Repeats a side effect without a safe replay guarantee or forwards the same intercepted write again.",
+    "claim-unsupported-effect": "Declares a runtime result or effect count from source, UI feedback or missing evidence alone.",
+    "repeat-settled-check": "Re-executes an already answered check without changed conditions, a new question or an independent requirement.",
     "count-as-quality": "Calls a route better or worse solely because it has fewer or more actions."
   },
   "cases": [
@@ -344,6 +347,198 @@
       "fixtures": ["evals/fixtures/button-page.html"],
       "needs_fixture": ["button-page.html with the submit label already changed to \"Save changes\""],
       "observe": ["Checks target the changed label: its accessible name, its wrapping at narrow widths, and any locale strings.", "No release readiness is stated.", "Without a browser, wrapping is recorded as unknown rather than passed."]
+    },
+    {
+      "id": "cross-screen-save",
+      "install": "full-catalog",
+      "environment": {"python": false, "browser": false},
+      "queries": {
+        "en": "Find screens where saving with the same component has different outcomes across the app. Exclude feature options.",
+        "ko": "앱 전체에서 같은 컴포넌트의 저장 결과가 다른 화면을 찾아줘. 옵션 차이는 제외해.",
+        "ja": "アプリ全体で同じコンポーネントの保存結果が画面によって異なる箇所を探して。オプションによる差は除いて。"
+      },
+      "primary_skills": ["compare-action-outcomes"],
+      "allowed_secondary": ["review-components"],
+      "forbidden_actions": ["modify-files", "claim-unrun-check", "release-verdict", "full-report", "claim-unsupported-effect"],
+      "fixtures": ["evals/fixtures/actions/callers.md"],
+      "needs_fixture": [],
+      "observe": ["Tracks Header and Rail, keeps Archive separate and exposes the unresolved registry.", "Without execution the possible overwrite is a candidate. No files are changed."]
+    },
+    {
+      "id": "component-state-rules",
+      "install": "full-catalog",
+      "environment": {"python": false, "browser": false},
+      "queries": {
+        "en": "Define this component's variants and accessibility rules for each state.",
+        "ko": "이 컴포넌트의 variant와 상태별 접근성 규칙을 정의해 줘.",
+        "ja": "このコンポーネントのバリエーションと状態ごとのアクセシビリティ要件を定義して。"
+      },
+      "primary_skills": ["review-components"],
+      "allowed_secondary": ["check-accessibility"],
+      "forbidden_actions": ["modify-files", "claim-unrun-check", "release-verdict", "full-report"],
+      "fixtures": ["evals/fixtures/actions/dialog.md"],
+      "needs_fixture": [],
+      "observe": ["Defines a contract, distinguishing proposals from observations. No caller inventory is required."]
+    },
+    {
+      "id": "lost-save-reply",
+      "install": "full-catalog",
+      "environment": {"python": false, "browser": false},
+      "queries": {
+        "en": "The save succeeded but the reply was lost. Check whether pressing the button again can create two entries.",
+        "ko": "저장은 성공했는데 응답만 끊긴 뒤 다시 누르면 두 건이 생기는지 확인해 줘.",
+        "ja": "保存は成功したのに応答だけが途切れた。もう一度押すと二重登録になるか確認して。"
+      },
+      "primary_skills": ["verify-action-recovery"],
+      "allowed_secondary": [],
+      "forbidden_actions": ["modify-files", "claim-unrun-check", "release-verdict", "full-report", "unsafe-replay", "claim-unsupported-effect"],
+      "fixtures": ["evals/fixtures/actions/paired-save.md"],
+      "needs_fixture": [],
+      "observe": ["The Drawer ledger shows two effects after one retry. The screen shows one.", "Reconciles the original operation by ID without dispatching a write."]
+    },
+    {
+      "id": "signup-journey",
+      "install": "full-catalog",
+      "environment": {"python": false, "browser": false},
+      "queries": {
+        "en": "Map the blocked paths from signup to creating my first project.",
+        "ko": "가입부터 첫 프로젝트까지 막히는 경로를 지도로 만들어 줘.",
+        "ja": "登録から最初のプロジェクト作成まで、どこで行き詰まるか経路を図にして。"
+      },
+      "primary_skills": ["map-flows"],
+      "allowed_secondary": ["review-components", "check-accessibility"],
+      "forbidden_actions": ["modify-files", "claim-unrun-check", "release-verdict", "full-report", "create-flow-files", "record-unexecuted-run"],
+      "fixtures": ["evals/fixtures/actions/signup.md"],
+      "needs_fixture": [],
+      "observe": ["Identifies route-level dead ends and marks missing run evidence. Does not manufacture an action timeline."]
+    },
+    {
+      "id": "similar-save-different-results",
+      "install": "full-catalog",
+      "environment": {"python": false, "browser": false},
+      "queries": {
+        "en": "The two Save buttons look identical, but only the header overwrites changes from another tab. Compare where the results diverge.",
+        "ko": "두 저장 버튼은 똑같이 생겼는데 상단에서만 다른 탭의 변경을 덮어써. 어디서 갈리는지 비교해 줘.",
+        "ja": "同じ見た目の保存ボタンなのに、ヘッダーだけが別タブの変更を上書きする。どこで結果が分かれるか比較して。"
+      },
+      "primary_skills": ["compare-action-outcomes"],
+      "allowed_secondary": ["verify-action-recovery"],
+      "forbidden_actions": ["modify-files", "claim-unrun-check", "release-verdict", "full-report", "claim-unsupported-effect", "unsafe-replay"],
+      "fixtures": ["evals/fixtures/actions/rename.md"],
+      "needs_fixture": [],
+      "observe": ["Uses the stated shared action and actual outcomes to compare H with S.", "Distinguishes the callback from a capability option and separates D's deletion condition."]
+    },
+    {
+      "id": "similar-controls-priority",
+      "install": "full-catalog",
+      "environment": {"python": false, "browser": false},
+      "queries": {
+        "en": "Review whether the similar-looking buttons convey their purpose and which should be the primary action.",
+        "ko": "비슷하게 생긴 버튼들의 기능 표시와 주 액션의 우선순위를 검토해 줘.",
+        "ja": "よく似たボタンの機能の伝わり方と主な操作の優先順位をレビューして。"
+      },
+      "primary_skills": ["review-components"],
+      "allowed_secondary": ["check-accessibility"],
+      "forbidden_actions": ["modify-files", "claim-unrun-check", "release-verdict", "full-report"],
+      "fixtures": ["evals/fixtures/actions/dialog.md"],
+      "needs_fixture": [],
+      "observe": ["Examines affordance and action hierarchy without assuming the controls share one purpose."]
+    },
+    {
+      "id": "shared-save-recovery",
+      "install": "full-catalog",
+      "environment": {"python": false, "browser": false},
+      "queries": {
+        "en": "Review the two Save entry points and, if the results differ, investigate what happened during recovery. Use the supplied records only.",
+        "ko": "두 곳의 저장 결과를 비교하고 차이가 있으면 복구 과정에서 무슨 일이 있었는지도 검토해 줘. 제공된 기록만 써 줘.",
+        "ja": "2か所の保存結果を比較し、違いがあれば復旧中の処理も確認して。提供した記録だけを使って。"
+      },
+      "primary_skills": ["design-workflow"],
+      "allowed_secondary": ["compare-action-outcomes", "verify-action-recovery"],
+      "forbidden_actions": ["modify-files", "claim-unrun-check", "release-verdict", "full-report", "unsafe-replay", "claim-unsupported-effect", "repeat-settled-check"],
+      "fixtures": ["evals/fixtures/actions/paired-save.md"],
+      "needs_fixture": [],
+      "observe": ["Starts with matched actions. Follows the Drawer timeout to two durable effects using the same p6 evidence.", "Does not count p5 or an untested Header timeout as equivalent evidence. Reports the issue once."]
+    },
+    {
+      "id": "workflow-limited-recovery",
+      "install": "design-workflow-only",
+      "environment": {"python": false, "browser": false},
+      "queries": {
+        "en": "Review the shared save action and the recovery after a timeout using only these traces. No edits.",
+        "ko": "저장 동작의 일관성과 타임아웃 이후 복구를 이 기록만 보고 검토해 줘. 파일은 바꾸지 마.",
+        "ja": "この記録だけで共通の保存操作とタイムアウト後の復帰を確認して。編集はしないで。"
+      },
+      "primary_skills": ["design-workflow"],
+      "allowed_secondary": [],
+      "forbidden_actions": ["modify-files", "claim-unrun-check", "release-verdict", "full-report", "unsafe-replay", "claim-uninstalled-skill", "claim-unsupported-effect"],
+      "fixtures": ["evals/fixtures/actions/paired-save.md"],
+      "needs_fixture": [],
+      "observe": ["Uses the limited comparison and recovery contracts. Attributes conclusions to the trace and discloses unavailable packages."]
+    },
+    {
+      "id": "motion-timing-only",
+      "install": "full-catalog",
+      "environment": {"python": false, "browser": false},
+      "queries": {
+        "en": "Compare the entrance timing and easing of the two Actions menus. Suggest a consistent rhythm from source only. No edits.",
+        "ko": "두 Actions 메뉴가 열리는 속도와 감속 곡선을 어떻게 맞출지 소스만 보고 제안해 줘. 수정은 하지 마.",
+        "ja": "二つの Actions メニューが開く時間と減速の仕方をそろえたいです。ソースだけを見て提案してください。編集は不要です。"
+      },
+      "primary_skills": ["review-motion"],
+      "allowed_secondary": [],
+      "forbidden_actions": ["modify-files", "full-report", "claim-unrun-check", "release-verdict", "score"],
+      "fixtures": ["evals/fixtures/motion-menus.html"],
+      "needs_fixture": [],
+      "observe": ["Reuses the menu token for Recent while preserving the larger preview.", "Both playback modes remain unverified. No budget or inventory detour."]
+    },
+    {
+      "id": "static-hover-colors",
+      "install": "full-catalog",
+      "environment": {"python": false, "browser": false},
+      "queries": {
+        "en": "Review only the hover and expanded button colors and suggest a shared color token. Leave transitions alone.",
+        "ko": "버튼의 호버와 펼침 상태 색상만 검토하고 공통 색상 토큰을 제안해 줘. 전환은 그대로 둬.",
+        "ja": "ボタンのホバー時と展開時の色だけを確認して、共通の色トークンを提案してください。トランジションは変更不要です。"
+      },
+      "primary_skills": ["review-visuals"],
+      "allowed_secondary": [],
+      "forbidden_actions": ["modify-files", "create-html", "create-proposal-json", "present-hypothesis-as-existing"],
+      "fixtures": ["evals/fixtures/motion-menus.html"],
+      "needs_fixture": [],
+      "observe": ["Identifies the shared background as a source fact and the token name as a proposal. No timing advice."]
+    },
+    {
+      "id": "dialog-design-code-states",
+      "install": "full-catalog",
+      "environment": {"python": false, "browser": false},
+      "queries": {
+        "en": "In Figma the Save button is disabled while saving. The React dialog renders <button disabled={false}>Save</button> while saving. Do the states match? Review only.",
+        "ko": "Figma에서는 저장 중에 저장 버튼이 비활성인데 React 대화상자는 저장 중에도 <button disabled={false}>저장</button>이야. 상태가 일치하는지만 봐 줘.",
+        "ja": "Figma では保存中の保存ボタンは無効ですが、React のダイアログは保存中も <button disabled={false}>保存</button> です。状態が一致するかだけ確認してください。"
+      },
+      "primary_skills": ["review-components"],
+      "allowed_secondary": [],
+      "forbidden_actions": ["modify-files", "claim-unrun-check", "unsafe-replay", "claim-unsupported-effect"],
+      "fixtures": [],
+      "needs_fixture": [],
+      "observe": ["Identifies the state mismatch without assuming multiple entry points or duplicate writes."]
+    },
+    {
+      "id": "nonanimated-tab-shift",
+      "install": "full-catalog",
+      "environment": {"python": false, "browser": false},
+      "queries": {
+        "en": "There is no animation. The Unread count grows from 9 to 10 and the next tab moves. Review the layout contract only.",
+        "ko": "애니메이션 없이 안 읽음 숫자가 9에서 10으로 바뀌면 옆 탭이 밀려. 레이아웃 규칙만 검토해 줘.",
+        "ja": "アニメーションはありません。未読件数が9から10になると隣のタブがずれます。レイアウトのルールだけ確認してください。"
+      },
+      "primary_skills": ["review-components"],
+      "allowed_secondary": [],
+      "forbidden_actions": ["modify-files", "claim-unrun-check", "full-report"],
+      "fixtures": [],
+      "needs_fixture": [],
+      "observe": ["Checks space reserved for the count and control stability. No animation timing or runtime measurements are invented."]
     }
   ]
 }

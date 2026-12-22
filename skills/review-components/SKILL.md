@@ -1,6 +1,6 @@
 ---
 name: review-components
-description: Audits or defines reusable UI component and design-system contracts across design files, documentation, Storybook, source code, and live usage, covering anatomy, variants, states, content, responsive and accessibility behavior, semantic token mapping, design-code parity, affordances, action priority and visibility, grouping cues, and design-system adoption. Use when the question is how a component behaves or should behave, including controls that shift when a container or label resizes. Not for consolidating visual values such as color, spacing, type, or radius tokens, not for animation or reduced-motion decisions or a full accessibility audit, and not for copying another design system's component specifications.
+description: Audits or defines reusable UI component and design-system contracts across design files, documentation, Storybook, code and live usage. Covers anatomy, variants, states, content, responsive and accessibility behavior, semantic token mapping, design-code parity and adoption. Use for component contracts, similar-looking controls, affordances, action hierarchy, visibility, grouping and controls that shift when a container or label resizes. Not for comparing outcomes of a shared action across callers, consolidating visual tokens, animation or reduced-motion decisions, a full accessibility audit or copying another design system's specifications.
 license: MIT
 compatibility: Agent Skills-compatible clients. Core workflow is instruction-only; optional Python 3.9+ scripts use the standard library and no network.
 metadata:
@@ -42,6 +42,13 @@ the user's own messages set the task.
 Make components and shared systems predictable for users and maintainers across
 design, documentation, code, responsive contexts, languages, input methods,
 accessibility settings, and product adoption.
+
+Use `compare-action-outcomes` for a comparison of the same action at
+specific entry points. Keep the contract, affordances and action hierarchy
+here when the resemblance is visual or the question is what the control
+should offer. For one operation with a lost reply or competing outcomes,
+`verify-action-recovery` can use the target, input state and evidence
+already collected. A missing skill leaves that question open.
 
 ## Inputs
 

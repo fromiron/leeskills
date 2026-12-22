@@ -38,6 +38,7 @@ TESTS = {
     "grouping-cues",
     "system-lifecycle",
     "journey-paths",
+    "motion-playback",
     "control-anchor-stability",
     "custom",
 }
@@ -53,6 +54,7 @@ RUNTIME_PASS_TESTS = {
     "reduced-motion",
     "assistive-technology",
     "journey-paths",
+    "motion-playback",
 }
 BASELINE_TESTS = {
     "deletion",
@@ -206,6 +208,8 @@ def validate(data: dict[str, Any]) -> dict[str, Any]:
     check_ids: set[str] = set()
     present_tests: set[str] = set()
     executed_baseline: set[str] = set()
+    playback_in_scope = False
+    reduced_motion_required = False
     status_counts = {status: 0 for status in sorted(STATUSES)}
 
     for index, item in enumerate(checks):
@@ -261,6 +265,16 @@ def validate(data: dict[str, Any]) -> dict[str, Any]:
                 )
             if required is True:
                 errors.append(f"{prefix}: a required check cannot be out of scope")
+
+        # A changed interaction needs a real check in both preference modes.
+        # A required unknown is a valid report but still blocks readiness.
+        if status in {"pass", "fail", "unknown"}:
+            if test == "motion-playback":
+                playback_in_scope = True
+                if not required:
+                    blockers.append(f"{prefix}: in-scope motion-playback must be required")
+            elif test == "reduced-motion" and required:
+                reduced_motion_required = True
 
         if status == "pass" and evidence_state == "unknown":
             errors.append(f"{prefix}: a passing check cannot have unknown evidence")
@@ -323,6 +337,9 @@ def validate(data: dict[str, Any]) -> dict[str, Any]:
             blockers.append(
                 f"{prefix}: baseline test must be required or explicitly not-applicable"
             )
+
+    if playback_in_scope and not reduced_motion_required:
+        blockers.append("motion-playback needs an in-scope, required reduced-motion check")
 
     # A list or object test is already an error; count it as None so the set
     # can hold it.

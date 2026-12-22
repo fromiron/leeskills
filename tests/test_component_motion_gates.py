@@ -1568,14 +1568,15 @@ class MotionWordingTests(unittest.TestCase):
 
     def test_korean_and_japanese_output_evals(self) -> None:
         evals = load_json(MOTION / "evals" / "evals.json")["evals"]
-        korean = [e for e in evals if re.search(r"[가-힣]", e["prompt"])]
-        japanese = [e for e in evals if re.search(r"[ぁ-んァ-ン]", e["prompt"])]
-        self.assertEqual(len(korean), 1)
-        self.assertEqual(len(japanese), 1)
-        ko_text = " ".join(korean[0]["assertions"])
+        by_id = {e["id"]: e for e in evals}
+        korean = by_id["autoplay-carousel-korean"]
+        japanese = by_id["scroll-reveal-reduced-motion-japanese"]
+        self.assertRegex(korean["prompt"], r"[가-힣]")
+        self.assertRegex(japanese["prompt"], r"[ぁ-んァ-ン]")
+        ko_text = " ".join(korean["assertions"])
         for phrase in ("Korean", "2.2.2", "starts automatically", "more than five seconds", "in parallel", "pause"):
             self.assertIn(phrase, ko_text)
-        ja_text = " ".join(japanese[0]["assertions"])
+        ja_text = " ".join(japanese["assertions"])
         for phrase in ("Japanese", "reduced motion", "opacity", "IntersectionObserver"):
             self.assertIn(phrase, ja_text)
 

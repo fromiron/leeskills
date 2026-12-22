@@ -43,6 +43,16 @@
       "role": "focused"
     },
     {
+      "name": "compare-action-outcomes",
+      "path": "skills/compare-action-outcomes",
+      "role": "focused"
+    },
+    {
+      "name": "verify-action-recovery",
+      "path": "skills/verify-action-recovery",
+      "role": "focused"
+    },
+    {
       "name": "review-visuals",
       "path": "skills/review-visuals",
       "role": "focused"

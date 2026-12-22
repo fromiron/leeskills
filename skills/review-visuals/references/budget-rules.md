@@ -496,9 +496,10 @@ Count distinct motion behaviors such as:
 - parallax;
 - scroll reveal.
 
-Different durations of the same state transition are not necessarily separate
-patterns, but inconsistent durations should still be normalized by role, using
-the timing relationships that `review-motion` owns.
+Count a repeated behavior once. A shared transition may serve several roles.
+Different distances can justify different durations for the same pattern.
+Compare like uses with `review-motion` for unexplained timing drift. Keep
+the budget finding and any justified exception separate from timing advice.
 
 ## Decorative image families
 

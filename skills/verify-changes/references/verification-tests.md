@@ -9,7 +9,7 @@ verification, run the tests the change affects and record the others as
 execute at least one baseline check to a pass or a fail on observed or
 measured evidence.
 
-Tests 5, 7, 8, 9, 11, and 22 check behavior that has to be run. A pass on any
+Tests 5, 7, 8, 9, 11, 22 and 24 check behavior that has to be run. A pass on any
 of them needs `observed` or `measured` evidence; a prediction from source or
 CSS is `inferred` and leaves the test `unknown`. Test 23 needs `measured`
 evidence for a pass.
@@ -25,6 +25,9 @@ For every removable section, component, sentence, image, animation, and token:
 
 A vague preference such as “it feels premium” is not sufficient evidence by
 itself. Record the specific communication or business requirement.
+For motion, consider a recognizable product motif and the feedback it
+provides. Compare first and repeated use before removing it. Timing advice
+alone does not call for a deletion test.
 
 ## 2. Substitution test
 
@@ -101,8 +104,10 @@ Use the keyboard to operate every interactive path in scope. Confirm:
 ## 9. Reduced-motion test
 
 Enable the platform's reduced-motion preference and exercise every retained
-motion pattern. Remove, reduce, or replace nonessential movement while
-preserving state and task feedback.
+motion pattern. Check that travel, zoom or parallax is reduced or disabled
+where needed. An instant state or a gentle opacity change can preserve
+feedback. Confirm content, focus and the next input still work without a
+completion event. Evidence of normal playback cannot pass this test.
 
 ## 10. Provenance test
 
@@ -386,3 +391,24 @@ Report the file and line, the control that moved, the edge anchored and why,
 and the before and after coordinates. Mark the test not applicable when no
 container in scope changes size after it opens, such as a static confirmation
 dialog. Use the test id `control-anchor-stability`.
+
+## 24. Motion playback test
+
+When a change affects normal motion, record `motion-playback` as a required
+check. Use the changed revision with the normal motion preference. Repeat
+the relevant input under comparable conditions on each affected surface.
+
+1. Check the first response, sequencing and time until the next action is
+   usable. Compare like interactions and confirm intentional differences.
+2. Interrupt reversible motion. For example, open a menu, close it with
+   Escape and reopen before it settles. Check continuity, final state,
+   focus and whether an old completion callback undoes the latest input.
+3. Record conditions, method and outcome. A pass needs observed playback
+   or runtime measurements. Give measurement details for numerical claims.
+   Source or a still image alone leaves playback `unknown`.
+
+Run test 9 as a separate required check for the same interaction, including
+a preference switch during the transition where supported. If either mode
+cannot be run, record that mode as required and unknown. For resizing controls, test
+23 still requires measured coordinates. Check the report against the actual
+changes. A validator cannot infer a missing conditional test from a diff.

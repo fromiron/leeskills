@@ -112,8 +112,11 @@ The orchestrator is useful for broad requests such as:
 - review this generated UI and remove unsupported content;
 - define a minimal, accessible structure from these source materials.
 
-Use focused skills for narrower requests. Avoid loading the full suite when a
-copy-only or motion-only task needs two or three skills.
+A user can keep invoking `design-workflow` even for a narrow request.
+Make the focused packages available alongside it for full functionality.
+If the client chooses skills automatically, a focused skill can handle
+that same request directly. Load each selected package on demand and
+preserve the distinction between explicit and automatic invocation.
 
 ## Multilingual content
 

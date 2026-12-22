@@ -5,7 +5,7 @@
   <img src=".github/assets/banner-light.svg" width="100%" alt="leeskills: 흩어진 인터페이스 조각이 검토 프레임을 지나 정돈된 목록이 되는 그림">
 </picture>
 
-<h3>근거 없는 주장, 뻔한 카피, 사용자의 작업에 도움이 되지 않는 디자인을<br>찾아내는 인터페이스 검토용 Agent Skills</h3>
+<h3>화면의 문구와 디자인부터 모션과 실제 조작 결과까지<br>근거를 바탕으로 검토하는 Agent Skills</h3>
 
 <a href="https://github.com/fromiron/leeskills/actions/workflows/validate.yml"><img alt="검증 상태" src="https://github.com/fromiron/leeskills/actions/workflows/validate.yml/badge.svg"></a>
 <img alt="버전 0.10.0" src="https://img.shields.io/badge/version-0.10.0-007FA8?style=flat-square">
@@ -14,15 +14,15 @@
 
 [English](README.md) · **한국어** · [日本語](README.ja.md)
 
-[빠르게 시작하기](#빠르게-시작하기) · [실제 결과물](#실제-결과물) · [동작 방식](#동작-방식) · [스킬 목록](#스킬-목록) · [받게 되는 결과](#받게-되는-결과) · [문서](#문서)
+[빠르게 시작하기](#빠르게-시작하기) · [실제 결과물](#실제-결과물) · [동작 방식](#동작-방식) · [스킬 목록](#스킬-목록) · [받게 되는 결과](#받게-되는-결과) · [설치 방법](#설치-방법) · [문서](#문서)
 
 </div>
 
 <br>
 
-leeskills는 코딩·디자인 에이전트에 검토용 스킬 11개를 더합니다. 검토 범위를
-정하는 워크플로 스킬 1개와, 콘텐츠·정보 구조·사용자 플로우·컴포넌트·시각 체계·
-카피·모션·접근성·최종 검증을 맡는 집중 스킬 10개입니다. 영어, 한국어, 일본어를 지원합니다.
+leeskills는 코딩·디자인 에이전트에 영어, 한국어, 일본어로 쓸 수 있는 검토용
+스킬 13개를 더합니다. **`design-workflow`**에 작업을 설명하면 집중 스킬 12개
+중 필요한 것만 골라 씁니다. 각 집중 스킬은 단독으로도 쓸 수 있습니다.
 
 > [!NOTE]
 > 스킬은 눈앞의 결과물만 판단합니다. 누가 만들었는지, AI를 썼는지는 추측하지
@@ -39,21 +39,29 @@ npx skills add fromiron/leeskills
 말하듯 요청하면 됩니다.
 
 ```text
-이 랜딩 페이지를 leeskills로 검토해 줘. 근거 없는 카피와 필요 없는 디자인을
+이 랜딩 페이지를 design-workflow로 검토해 줘. 근거 없는 카피와 필요 없는 디자인을
 찾되, 제품의 말투와 중요한 기능, 접근성은 그대로 둬. 직접 확인한 내용과
 추정한 내용을 구분하고, 꼭 필요한 만큼만 고친 뒤 핵심 흐름을 다시 확인해 줘.
 ```
 
-목록을 먼저 보거나 워크플로 스킬만 설치할 수도 있습니다.
+확인할 부분이 분명하면 해당 스킬을 바로 호출하세요. 예를 들어
+“`review-motion`으로 두 메뉴가 열리는 속도를 맞춰 줘. 미리보기 패널은
+더 멀리 움직이니 지금 속도를 유지해 줘.”라고 요청할 수 있습니다.
+
+`--list`로 목록을 확인하거나 `--skill`로 하나만 설치할 수 있습니다.
 
 ```bash
 npx skills add fromiron/leeskills --list
 npx skills add fromiron/leeskills --skill design-workflow
+npx skills add fromiron/leeskills --skill review-motion
+npx skills add fromiron/leeskills --skill compare-action-outcomes
+npx skills add fromiron/leeskills --skill verify-action-recovery
 ```
 
-`design-workflow`만 설치하면 제한된 검토만 합니다. 빠진 전문 스킬을 알려 주고,
-점수·판정·토큰 페이지 렌더링은 하지 않습니다. 전체 워크플로에는 전체 카탈로그를
-설치하세요.
+전체 카탈로그를 설치하면 `design-workflow`에서 집중 스킬 12개를 모두
+활용할 수 있습니다. 필요한 스킬을 직접 호출하거나 같은 상위 폴더에 있는
+패키지를 읽습니다. `design-workflow`만 있으면 검토 범위가 제한됩니다.
+빠진 스킬과 건너뛴 검사를 알리고, 점수·판정·토큰 페이지는 제공하지 않습니다.
 
 > [!TIP]
 > `anti-ai-slop` 같은 이전 이름으로 설치했다면 [이름 전환 안내](docs/skill-name-migration.md)를
@@ -157,53 +165,73 @@ python skills/map-flows/scripts/compare_flows.py evals/fixtures/flow-app/before/
 
 ## 동작 방식
 
-화면 전체를 볼 때는 `design-workflow`로 시작하세요. 결과물에 필요한 단계만 골라
-연결합니다. 그림은 새 인터페이스를 검토할 때의 전체 경로입니다. 범위가 좁으면
-맞는 집중 스킬 하나만 쓰면 됩니다.
+`design-workflow`는 요청에 맞는 검토부터 시작합니다. 검토 중에 요청 범위 안에서
+새로 확인할 문제가 드러날 때만 필요한 단계를 추가합니다. 아래 그림은 선택할 수
+있는 스킬을 주제별로 묶은 것입니다.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset=".github/assets/workflow-ko-dark.svg">
-  <img src=".github/assets/workflow-ko-light.svg" width="100%" alt="design-workflow가 요청을 세 단계로 연결합니다. 기존 결과물이면 audit-design, verify-content, plan-structure, 여러 화면에 걸친 여정이면 map-flows, review-components·review-visuals·edit-copy·review-motion, 그다음 check-accessibility, 요청받은 수정, verify-changes 순서입니다.">
+  <img src=".github/assets/workflow-ko-light.svg" width="100%" alt="design-workflow가 작업에 맞는 스킬을 고르고 요청 범위 안에서 새 의문이 생길 때만 검사를 추가합니다. 위치별로 같은 조작의 결과를 비교할 때는 compare-action-outcomes를, 장애가 난 작업 한 건의 복구를 추적할 때는 verify-action-recovery를 쓸 수 있습니다. 같은 조건에서 유효한 근거는 재사용하고 수정 후에는 영향받은 동작을 다시 확인합니다.">
 </picture>
 
-점선 단계는 필요할 때만 실행합니다. 기존 결과물이면 `audit-design`, 여러 화면에
-걸친 여정이면 `map-flows`, 재사용 컴포넌트가 범위에 있으면
-`review-components`, 수정을 요청했으면 수정 단계가 들어갑니다. 검토만 요청하면 결과물 파일은 바꾸지 않습니다.
+버전과 조건이 같으면 유효한 근거를 재사용합니다. 검토만 요청하면 파일을 바꾸지
+않습니다. 요청에 따라 수정한 뒤에는 영향받은 동작을 다시 확인하고 실행하지
+못한 검사를 알립니다.
+
+### 화면에는 메모가 하나인데 실제로는 몇 건 저장됐을까요?
+
+[저장 예제](evals/fixtures/actions/paired-save.md)에서는 상단과 사이드 패널에서
+같은 양식으로 메모를 저장합니다. 두 경로 모두 화면에 새 메모가 하나 보입니다.
+
+1. [`compare-action-outcomes`](skills/compare-action-outcomes/SKILL.md)로 두 경로를 비교하면 사이드 패널에서만 응답이 끊겨 재시도 버튼이 나타납니다.
+2. [`verify-action-recovery`](skills/verify-action-recovery/SKILL.md)로 처리 기록을 보면 첫 요청은 응답이 끊기기 전에 이미 메모를 만들었습니다. 재시도로 한 건이 더 생겼습니다. 이 경우에는 다시 보내기 전에 첫 요청의 처리 결과를 조회해야 합니다.
+
+### 같은 속도로 맞출 애니메이션은 무엇일까요?
+
+[메뉴 예제](evals/fixtures/motion-menus.html)의 두 메뉴는 모두 8px 움직이지만
+하나는 `160ms ease-out`, 다른 하나는 `320ms linear`로 열립니다.
+[`review-motion`](skills/review-motion/SKILL.md)은 두 메뉴에 공통 토큰을
+쓰도록 제안하고, 48px 움직이는 미리보기 패널의 긴 전환은 유지합니다.
+수정 후에는 메뉴가 열리는 도중에 닫았다가 다시 엽니다. 일반 모드와 동작 줄이기
+모드에서 각각 최종 상태와 키보드 포커스를 확인합니다.
 
 ## 스킬 목록
 
 | 스킬 | 결과 |
 |---|---|
-| **`design-workflow`**<br>인터페이스 전체 검토 | 범위에 맞춘 스킬 순서와 하나로 정리한 결과 |
+| **`design-workflow`**<br>작업을 한 번에 요청 | 작업에 필요한 집중 스킬을 골라 하나로 정리한 결과 |
 | **`audit-design`**<br>기존 결과물 진단 | 확인한 문제와 정리 순서, 요청하면 위험 점수까지 |
 | **`verify-content`**<br>출처가 뒷받침하는 주장 확인 | 출처가 연결된 콘텐츠 목록과 비어 있는 항목 |
 | **`plan-structure`**<br>콘텐츠 순서와 탐색 구조 결정 | 사용자 작업 기준의 구조와 제외한 대안 |
 | **`map-flows`**<br>여러 화면에 걸친 여정을 지도로 정리 | 설계와 제품 근거를 구분한 플로우 맵, 경로·복구·막다른 상태·회귀 분석, 요청하면 [렌더링한 지도](#실제-결과물) |
 | **`review-components`**<br>재사용 UI 규칙 정리 | 구조, 상태, 동작, 접근성, 담당 범위, 디자인과 코드의 차이 |
-| **`review-visuals`**<br>시각 체계 정리 | 시각 규칙, 반응형·타이포그래피·중첩 모서리 반경 검사, 요청하면 AI 분석이나 질문에 대한 답으로 만드는 [토큰 제안 페이지](#실제-결과물) |
+| **`compare-action-outcomes`**<br>화면별 조작 결과 비교 | 같은 조건에서 같은 조작을 한 결과를 비교합니다. 읽기 전용 모드처럼 명시된 옵션으로 설명되는 차이만 제외합니다. |
+| **`verify-action-recovery`**<br>요청 반영과 복구 검증 | 응답 유실이나 취소 경합이 생긴 요청 한 건을 추적합니다. 사용자에게 보인 상태, 서비스 접수, 실제 반영 건수와 안전한 다음 행동을 확인합니다. |
+| **`review-visuals`**<br>시각 체계와 토큰 설계 | 시각 규칙, 반응형·타이포그래피·중첩 모서리 반경 검사, 요청하면 AI 분석이나 질문에 대한 답으로 만드는 [토큰 제안 페이지](#실제-결과물) |
 | **`edit-copy`**<br>제품 문구 다듬기 | 근거가 있고 제품 말투와 각 언어에 맞는 문구 |
-| **`review-motion`**<br>애니메이션과 전환 검토 | 유지·축소·대체·삭제 판단과 모션 감소 대응 |
+| **`review-motion`**<br>모션 타이밍과 연출 조율 | 역할별 속도·이징·등장 순서를 조율하고, 전환 중 입력과 동작 줄이기 설정을 따로 확인합니다. |
 | **`check-accessibility`**<br>접근성 기준별 점검 | 문서 구조, 키보드, 포커스, 리플로, 대비, 상태 검사와 확인하지 못한 항목 |
 | **`verify-changes`**<br>수정한 결과 확인 | 좁은 변경에는 변경 범위 검사, 릴리스 판단에는 삭제·확장·리플로·출처·핵심 작업 전체 검사 |
 
 `verify-content`는 무엇을 말해도 되는지, `edit-copy`는 어떻게 말할지를
-정합니다. 카드나 그라디언트, 모션 자체를 금지하지는 않습니다. 사용자 작업에
-도움이 되고 남길 이유가 있으면 그대로 둡니다.
+정합니다. 카드나 그라디언트, 모션이 작업에 도움이 되거나 제품의 개성을
+드러내면서 접근성과 조작을 해치지 않으면 그대로 둡니다.
 
 <details>
-<summary><b>자주 쓰는 순서</b></summary>
+<summary><b>어떤 스킬이 요청에 맞을까요?</b></summary>
 
 <br>
 
-| 상황 | 순서 |
-|---|---|
-| 새 인터페이스나 랜딩 페이지 | `verify-content` → `plan-structure` → `review-visuals` → `edit-copy` → `review-motion` → `check-accessibility` → 수정 → `verify-changes` |
-| 기존 인터페이스 | `audit-design` → 필요한 집중 스킬 → 수정 → `verify-changes` |
-| 온보딩·결제 같은 여정 | `map-flows` → 나온 항목에 따라 `review-components`나 `check-accessibility` → 수정 → `map-flows`로 비교 → `verify-changes` |
-| 디자인 시스템이나 컴포넌트 | `review-components` → `review-visuals` → `check-accessibility` → 수정 → `verify-changes` |
-| 카피만 | `verify-content` → `edit-copy` → 수정 → 변경 범위 `verify-changes` |
-
-수정 단계는 변경을 요청한 경우에만 실행합니다.
+| 요청 예시 | 처음 쓸 스킬 | 추가 확인이 필요한 경우 |
+|---|---|---|
+| 이 자료로 새 랜딩 페이지의 구성을 잡아 줘. | `plan-structure` | 주장에 출처가 필요하면 `verify-content` |
+| 이 화면에서 집중을 방해하는 요소를 찾아 줘. | `audit-design` | 애니메이션이 작업을 방해하면 `review-motion` |
+| 화면마다 같은 메뉴가 열리는 속도를 맞춰 줘. | `review-motion` | 수정 후 `verify-changes`로 기본 모드와 동작 줄이기 모드에서 각각 확인합니다. |
+| 가입 과정에서 어디가 막히는지 찾아 줘. | `map-flows` | 키보드로 진행할 수 없으면 `check-accessibility` |
+| 공통 대화상자의 상태를 정의해 줘. | `review-components` | 새 상태에 색상 토큰이 필요하면 `review-visuals` |
+| 상단과 사이드바의 이름 변경 결과를 비교해 줘. | `compare-action-outcomes` | 읽기 전용 옵션의 범위가 모호하면 `review-components` |
+| 응답이 끊겨 다시 보냈는데 두 건이 생겼는지 확인해 줘. | `verify-action-recovery` | 근거가 충분하면 여기서 마칩니다. 반영 건수를 확인할 수 없으면 미확인으로 남깁니다. |
+| 이 버튼 문구를 줄여 줘. | `edit-copy` | 수정 후 `verify-changes`로 해당 화면에서 바뀐 문구를 확인합니다. |
 
 </details>
 
@@ -238,6 +266,17 @@ Observed · 히어로 제목 · src/pages/index.html:14
 [`examples/`](examples/README.md)에 있습니다.
 
 ## 설치 방법
+
+### Codex와 Claude Code에 전역 설치하거나 갱신하기
+
+모든 프로젝트에서 13개 스킬을 쓰려면 아래 명령을 실행하세요. 한 클라이언트만
+쓴다면 `--agent` 뒤에 해당 이름만 남기세요. 기존 설치본을 갱신할 때도 같은
+명령을 씁니다. 직접 수정한 파일은 먼저 [백업](docs/skill-name-migration.md)하세요.
+
+```bash
+npx skills add fromiron/leeskills --global --agent codex claude-code --skill '*'
+npx skills list --global
+```
 
 <details>
 <summary><b>클라이언트별 어댑터</b></summary>

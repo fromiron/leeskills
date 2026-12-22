@@ -1,6 +1,6 @@
 ---
 name: map-flows
-description: Maps how people move through a product toward a goal as a graph of states and actions, keeps the intended design separate from evidence about the built product, and analyzes routes, effort, recovery after failure, dead ends, and regressions between revisions, optionally keeping the map and recorded runs in the project. Use when a request concerns a journey across screens or states such as onboarding, checkout, sign-in, or settings, where people get stuck or cannot recover, or whether a change broke a critical path. Not for the content structure of one page, the states of one component, visual styling, copy edits, or claims about conversion or real user behavior without research.
+description: Maps how people move through a product toward a goal as a graph of states and actions, keeps the intended design separate from evidence about the built product, and analyzes routes, effort, recovery after failure, dead ends, and regressions between revisions, optionally keeping the map and recorded runs in the project. Use when a request concerns a journey across screens or states such as onboarding, checkout, sign-in, or settings, where people get stuck or cannot recover, or whether a change broke a critical path. Not for reconciling a single asynchronous operation, the content structure of one page, the states of one component, visual styling, copy edits, or claims about conversion or real user behavior without research.
 license: MIT
 compatibility: Agent Skills-compatible clients. Core workflow is instruction-only; optional Python 3.9+ scripts use the standard library and no network. Recording a run uses whatever browser or test tool the client already provides.
 metadata:
@@ -47,9 +47,16 @@ the skills that own the judgment:
 |---|---|
 | Which screens exist and what grammar organizes one page | `plan-structure` |
 | Whether a control looks operable, how prominent or hidden an action should be, what an error state must contain | `review-components` |
+| Whether the same action has the same result across entry points | `compare-action-outcomes` |
+| Whether one operation took effect or can safely recover after a lost reply | `verify-action-recovery` |
 | Whether a path works for keyboard and assistive technology | `check-accessibility` |
 | Whether a change is ready to release | `verify-changes` |
 | How states connect, which routes exist, where they break, what changed | **this skill** |
+
+Pass the relevant transition, conditions and recorded evidence to an
+available owner only for an unresolved question. A path reaching its goal
+cannot establish how many times a write took effect. Keep that gap explicit
+if no authoritative record is available.
 
 A map is a model. It does not measure comprehension, discoverability,
 conversion, or how real people behave; those need research or product data.

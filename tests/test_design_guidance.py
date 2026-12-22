@@ -491,7 +491,6 @@ class MotionTimingTests(unittest.TestCase):
         text = section(rules, "## Timing and easing")
         for phrase in (
             "per role",
-            "every transition is a finding",
             "not values",
             "distance traveled",
             "no slower than its entrance",
@@ -506,6 +505,18 @@ class MotionTimingTests(unittest.TestCase):
             self.assertIn(phrase, text)
         # The layout-cost rule defers to the anchoring section instead of contradicting it.
         self.assertIn("(#height-and-layout-transitions-on-interactive-containers)", text)
+
+    def test_timing_review_and_edit_share_the_same_source(self) -> None:
+        data = json.loads(read(MOTION / "evals" / "evals.json"))
+        cases = {case["id"]: case for case in data["evals"]}
+        review = cases["menu-timing-coherence"]
+        edit = cases["edit-menu-playback"]
+        self.assertRegex(review["prompt"], r"[가-힣]")
+        self.assertRegex(cases["longer-travel"]["prompt"], r"[ぁ-んァ-ン]")
+        routing = json.loads(read(ROOT / "evals" / "catalog-routing.json"))
+        timing = next(case for case in routing["cases"] if case["id"] == "motion-timing-only")
+        self.assertEqual(timing["fixtures"], review["files"])
+        self.assertEqual(review["files"], edit["files"])
 
     def test_timing_precedes_anchoring_and_keeps_its_fallback_pins(self) -> None:
         rules = read(MOTION_RULES)

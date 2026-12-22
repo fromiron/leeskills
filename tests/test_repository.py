@@ -85,7 +85,7 @@ class CommandTests(unittest.TestCase):
         result = self.run_json("scripts/validate_repo.py")
         self.assertTrue(result["valid"])
         self.assertEqual(result["name"], "leeskills")
-        self.assertEqual(result["skill_count"], 11)
+        self.assertEqual(result["skill_count"], 13)
         self.assertEqual(result["errors"], [])
 
     def test_project_package_name_is_leeskills(self) -> None:
@@ -1244,6 +1244,23 @@ class CommandTests(unittest.TestCase):
                 self.assertGreaterEqual(counts[language][True], 2, msg=f"{path}: {language}")
                 self.assertGreaterEqual(counts[language][False], 2, msg=f"{path}: {language}")
 
+    def test_action_output_cases_have_standalone_inputs(self) -> None:
+        for name in ("compare-action-outcomes", "verify-action-recovery", "design-workflow"):
+            path = ROOT / "skills" / name / "evals" / "evals.json"
+            cases = json.loads(path.read_text(encoding="utf-8"))["evals"]
+            if name != "design-workflow":
+                for language in ("en", "ko", "ja"):
+                    local = [case for case in cases if case.get("language") == language]
+                    self.assertGreaterEqual(len(local), 2, msg=f"{name}: {language}")
+            for case in cases:
+                with self.subTest(skill=name, case=case["id"]):
+                    if name != "design-workflow":
+                        self.assertTrue(case.get("files"))
+                    for raw in case.get("files", []):
+                        fixture = (ROOT / raw).resolve()
+                        self.assertIn((ROOT / "evals" / "fixtures").resolve(), fixture.parents)
+                        self.assertTrue(fixture.read_text(encoding="utf-8").strip())
+
     def test_measured_trigger_results_are_evaluated_per_language(self) -> None:
         queries_path = ROOT / "skills" / "design-workflow" / "evals" / "trigger_queries.json"
         queries = json.loads(queries_path.read_text(encoding="utf-8"))
@@ -1373,6 +1390,35 @@ class CommandTests(unittest.TestCase):
             self.assertEqual(set(case["queries"]), {"en", "ko", "ja"})
             self.assertTrue(set(case["primary_skills"]) <= names)
             self.assertTrue(set(case["allowed_secondary"]) <= names)
+
+        cases = {case["id"]: case for case in document["cases"]}
+        for case_id, owner in {
+            "cross-screen-save": "compare-action-outcomes",
+            "similar-save-different-results": "compare-action-outcomes",
+            "similar-controls-priority": "review-components",
+            "component-state-rules": "review-components",
+            "lost-save-reply": "verify-action-recovery",
+            "signup-journey": "map-flows",
+            "shared-save-recovery": "design-workflow",
+            "workflow-limited-recovery": "design-workflow",
+            "motion-timing-only": "review-motion",
+            "static-hover-colors": "review-visuals",
+            "dialog-design-code-states": "review-components",
+            "nonanimated-tab-shift": "review-components",
+        }.items():
+            with self.subTest(case=case_id):
+                self.assertEqual(cases[case_id]["primary_skills"], [owner])
+                self.assertIn("modify-files", cases[case_id]["forbidden_actions"])
+        combined = cases["shared-save-recovery"]
+        self.assertEqual(
+            set(combined["allowed_secondary"]),
+            {"compare-action-outcomes", "verify-action-recovery"},
+        )
+        self.assertIn("unsafe-replay", combined["forbidden_actions"])
+        self.assertIn("repeat-settled-check", combined["forbidden_actions"])
+        limited = cases["workflow-limited-recovery"]
+        self.assertEqual(limited["install"], "design-workflow-only")
+        self.assertIn("claim-uninstalled-skill", limited["forbidden_actions"])
 
     def test_routing_results_separate_not_run_forbidden_and_extra_skills(self) -> None:
         cases_path = ROOT / "evals" / "catalog-routing.json"
@@ -1763,6 +1809,50 @@ class CommandTests(unittest.TestCase):
         ):
             self.assertIn(phrase, token_summary)
 
+    def test_action_and_motion_skills_install_independently(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            project = Path(directory) / "project"
+            project.mkdir()
+            for name in ("compare-action-outcomes", "verify-action-recovery", "review-motion"):
+                with self.subTest(skill=name):
+                    target = Path(directory) / name / "skills"
+                    subprocess.run(
+                        [
+                            PYTHON, str(ROOT / "scripts" / "install.py"),
+                            "--client", "generic", "--target", str(target),
+                            "--mode", "copy", "--skill", name,
+                        ],
+                        cwd=project, check=True, capture_output=True,
+                    )
+                    package = target / name
+                    self.assertEqual(list(target.iterdir()), [package])
+                    self.assertTrue((package / "SKILL.md").is_file())
+                    for markdown, link in self.package_link_targets(package):
+                        self.assertIn(package.resolve(), link.parents, msg=markdown)
+                        self.assertTrue(link.is_file(), msg=f"{markdown}: missing {link}")
+                    if name == "compare-action-outcomes":
+                        result = subprocess.run(
+                            [
+                                PYTHON, str(package / "scripts" / "group_inventory.py"),
+                                str(package / "assets" / "inventory-example.json"),
+                            ],
+                            cwd=project, check=True, capture_output=True, encoding="utf-8",
+                        )
+                        self.assertEqual(json.loads(result.stdout)["counts"]["call_sites"], 4)
+                    elif name == "review-motion":
+                        result = subprocess.run(
+                            [
+                                PYTHON, str(package / "scripts" / "validate_motion_inventory.py"),
+                                str(package / "assets" / "motion-inventory-example.json"),
+                            ],
+                            cwd=project, check=True, capture_output=True, encoding="utf-8",
+                        )
+                        report = json.loads(result.stdout)
+                        self.assertTrue(report["valid"])
+                        self.assertFalse(report["motion_gates_ready"])
+                        self.assertIn("save-confirmation", report["unverified_patterns"])
+            self.assertEqual(list(project.iterdir()), [])
+
     def test_workflow_only_install_is_self_contained_from_another_workdir(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             workdir = Path(directory) / "project"
@@ -1800,17 +1890,19 @@ class CommandTests(unittest.TestCase):
             workflow = (package / "SKILL.md").read_text(encoding="utf-8")
             self.assertIn("## Skill availability", workflow)
             self.assertIn("relative to this file's directory", workflow)
-            focused = re.findall(r"`([a-z]+-[a-z]+)`", workflow)
-            focused = sorted(set(focused) & {p.name for p in (ROOT / "skills").iterdir()})
+            manifest = json.loads((ROOT / "manifest.json").read_text(encoding="utf-8"))
+            focused = {s["name"] for s in manifest["skills"] if s["role"] == "focused"}
+            composition = (
+                package / "references" / "composition-map.md"
+            ).read_text(encoding="utf-8")
             self.assertIn("review-visuals", focused)
-            for name in focused:
+            for name in sorted(focused):
+                self.assertIn(f"`{name}`", workflow)
+                self.assertIn(f"`{name}`", composition)
                 sibling = (catalog / "design-workflow" / ".." / name / "SKILL.md").resolve()
                 self.assertTrue(sibling.is_file(), msg=f"sibling package missing: {name}")
                 self.assertFalse((alone / name).exists())
 
-            composition = (
-                package / "references" / "composition-map.md"
-            ).read_text(encoding="utf-8")
             self.assertIn("### Audit design (`audit-design`)", composition)
             self.assertIn("limited level", composition)
 
@@ -1819,6 +1911,7 @@ class CommandTests(unittest.TestCase):
             "design-workflow", "audit-design", "verify-content", "plan-structure",
             "map-flows", "review-components", "review-visuals", "edit-copy",
             "review-motion", "check-accessibility", "verify-changes",
+            "compare-action-outcomes", "verify-action-recovery",
         }
         with tempfile.TemporaryDirectory() as directory:
             target = Path(directory) / ".agents" / "skills"

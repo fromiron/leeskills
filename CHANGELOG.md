@@ -4,6 +4,38 @@ All notable changes are documented here.
 
 ## [Unreleased]
 
+### Motion design
+
+- `review-motion` compares timing, easing and input response across related
+  interactions. It records proposed adjustments separately from inventory
+  decisions and preserves purposeful brand motion with safe alternatives.
+- Added the conditional `motion-playback` check for changed interactions in
+  `verify-changes`. Active playback checks require a separate, required
+  `reduced-motion` check. Both need observed or measured behavior to pass.
+  The release baseline stays unchanged.
+- Added multilingual selection cases and an offline fixture for comparing
+  menus, interrupting transitions and testing motion preferences.
+
+### Shared actions and recovery
+
+- Added two independently installable skills. `compare-action-outcomes`
+  compares the same action across callers, accounts for capability options
+  and can group an existing call inventory offline. `verify-action-recovery`
+  checks one logical operation through conflicting changes, lost replies,
+  cancellation and delayed results.
+- For earlier development installs, see the
+  [provisional name mapping](docs/skill-name-migration.md#unreleased-action-skills)
+  before upgrading. The installer does not migrate old copies.
+- `design-workflow` now selects steps by the question at hand, follows new
+  in-scope findings and carries applicable evidence forward. Its limited
+  standalone guidance covers both new skills. All 12 focused skills remain
+  directly usable.
+- Added synthetic comparisons and event traces, multilingual trigger and
+  output cases, catalog boundaries and isolated installation checks. These
+  fixtures do not measure automatic activation or client performance.
+
+### Generated pages and design guidance
+
 This release redesigns the two pages the skills generate, the token proposal
 and the flow map, and adds design guidance the reviews read. The token
 proposal gains brand colors, lists of contrast pairs checked in light and

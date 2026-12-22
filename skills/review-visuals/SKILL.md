@@ -1,6 +1,6 @@
 ---
 name: review-visuals
-description: Audits or defines the visual value system of a website, interface, landing page, portfolio, or design system, including layout grammars, spacing and container roles, typefaces and type roles, typography settings including optical text-box trimming, colors, radii and nested-radius relationships, shadows, surfaces, CTA styles, imagery, and the visual encoding of charts, data tables, and dashboards. Use when visual variants need consolidation, a relationship such as nested radii needs checking, or the user asks for token definitions or a token proposal page. Not for component behavior, states, or parity, motion behavior, or a full accessibility review.
+description: Audits or defines the visual value system of a website, interface, landing page, portfolio, or design system, including layout grammars, spacing and container roles, typefaces and type roles, typography settings including optical text-box trimming, colors, radii and nested-radius relationships, shadows, surfaces, CTA styles, imagery, and the visual encoding of charts, data tables, and dashboards. Use when visual variants need consolidation, a relationship such as nested radii needs checking, or the user asks for visual token definitions or a token proposal page. Not for component behavior, states, or parity, animation timing, easing, motion tokens or a full accessibility review.
 license: MIT
 compatibility: Agent Skills-compatible clients. Core workflow is instruction-only; optional Python 3.9+ scripts use the standard library and no network.
 metadata:
@@ -95,6 +95,11 @@ Use as available:
 | Secondary CTA styles | 0–1 |
 | Motion patterns | 0–2 |
 | Decorative image families | 0 |
+
+Count distinct motion patterns only when the visual budget is in scope.
+For timing, easing or motion tokens alone, use `review-motion` when available.
+Compare like interactions directly if working alone. Timing roles and
+token counts do not determine the number of patterns.
 
 Do not set universal numeric defaults for breakpoint values, spacing steps,
 letter spacing, or line height. Use the project's tokens and rendered evidence.

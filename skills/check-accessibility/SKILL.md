@@ -166,6 +166,11 @@ as universally ideal default letter spacing or line height.
 
 ## Contrast and motion
 
+For an animation, exercise the reduced alternative and check that focus,
+feedback and control survive. Normal playback alone cannot establish this.
+Check autoplay controls and flashing independently of the user's preference.
+Timing and expressive choices for a specific effect belong to `review-motion`.
+
 For WCAG 2.2 AA, normal text generally requires at least 4.5:1 and large text
 at least 3:1. Relevant user-interface components and graphical objects have
 separate non-text contrast requirements.

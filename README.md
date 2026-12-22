@@ -5,7 +5,7 @@
   <img src=".github/assets/banner-light.svg" width="100%" alt="leeskills: scattered interface fragments pass through a review frame and become an ordered list">
 </picture>
 
-<h3>Review interface work for unsupported claims, generic copy,<br>and design that does not help the user's task.</h3>
+<h3>Review the words, design, and motion of an interface.<br>Trace what happens when someone uses it.</h3>
 
 <a href="https://github.com/fromiron/leeskills/actions/workflows/validate.yml"><img alt="Validation status" src="https://github.com/fromiron/leeskills/actions/workflows/validate.yml/badge.svg"></a>
 <img alt="Version 0.10.0" src="https://img.shields.io/badge/version-0.10.0-007FA8?style=flat-square">
@@ -14,16 +14,15 @@
 
 **English** · [한국어](README.ko.md) · [日本語](README.ja.md)
 
-[Quick start](#quick-start) · [See it in action](#see-it-in-action) · [How it works](#how-it-works) · [Skills](#skills) · [What you get back](#what-you-get-back) · [Docs](#documentation)
+[Quick start](#quick-start) · [See it in action](#see-it-in-action) · [How it works](#how-it-works) · [Skills](#skills) · [What you get back](#what-you-get-back) · [Install options](#install-options) · [Docs](#documentation)
 
 </div>
 
 <br>
 
-leeskills gives a coding or design agent eleven review skills: one workflow
-skill that plans the review, and ten focused skills for content, information
-structure, user flows, components, visual systems, copy, motion,
-accessibility, and final verification. They work in English, Korean, and Japanese.
+leeskills gives a coding or design agent 13 review skills in English, Korean,
+and Japanese. Start with **`design-workflow`** and describe the task. It picks
+from 12 focused skills, each of which also works on its own.
 
 > [!NOTE]
 > The skills judge the artifact in front of them. They do not guess who made it
@@ -41,22 +40,31 @@ repository and installs the packages under `skills/`. Nothing is published to
 npm. Then ask your agent in plain language:
 
 ```text
-Review this landing page with leeskills. Point out generic copy, unsupported
+Use design-workflow to review this landing page. Point out generic copy, unsupported
 claims, and design choices that do not help the main task. Keep the product's
 actual voice, required actions, and accessibility. Separate observations from
 inferences, make the smallest complete fix, and check the main flow again.
 ```
 
-To inspect the catalog or install only the workflow skill:
+For a specific task, ask for a focused skill directly. For example, “Use
+`review-motion` to match the opening times of these two menus. Keep the
+longer transition on the preview panel because it travels farther.”
+
+Use `--list` to inspect the catalog or `--skill` to install a single skill.
 
 ```bash
 npx skills add fromiron/leeskills --list
 npx skills add fromiron/leeskills --skill design-workflow
+npx skills add fromiron/leeskills --skill review-motion
+npx skills add fromiron/leeskills --skill compare-action-outcomes
+npx skills add fromiron/leeskills --skill verify-action-recovery
 ```
 
-Installed alone, `design-workflow` runs a limited review: it reports which
-focused skills were missing and gives no scores, verdicts, or rendered token
-pages. Install the full catalog for the complete workflow.
+Install the full catalog to give `design-workflow` access to all 12 focused
+skills. It can invoke a skill or read its package alongside the workflow.
+With only `design-workflow` available, the review is limited. It identifies
+missing skills and skipped checks and provides no scores, verdicts, or
+rendered token pages.
 
 > [!TIP]
 > Upgrading from the previous skill names, such as `anti-ai-slop`? Follow the
@@ -161,53 +169,73 @@ workout, is listed as a change for you to judge.
 
 ## How it works
 
-Start with `design-workflow` for a broad review. It picks only the steps the
-artifact needs; the diagram shows the full route for a new interface. Use a
-single focused skill when the job is narrow.
+`design-workflow` starts with the question you asked. It adds a step only
+when a finding raises a new question within the scope of your request.
+The diagram groups the available skills by topic.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset=".github/assets/workflow-en-dark.svg">
-  <img src=".github/assets/workflow-en-light.svg" width="100%" alt="design-workflow routes a request through three stages: audit-design for an existing artifact, verify-content, plan-structure, and map-flows for a journey across screens; review-components, review-visuals, edit-copy, and review-motion; then check-accessibility, requested edits, and verify-changes.">
+  <img src=".github/assets/workflow-en-light.svg" width="100%" alt="design-workflow selects skills by task and adds checks only for new questions in scope. It can use compare-action-outcomes to compare the same action across entry points or verify-action-recovery to trace one operation through a failure. It reuses valid evidence under the same conditions and rechecks affected behavior after edits.">
 </picture>
 
-Dashed steps run only when needed: `audit-design` for an existing artifact,
-`map-flows` for a journey across screens, `review-components` when reusable
-components are in scope, and edits when you ask for them. Review-only requests leave artifact files unchanged.
+The workflow reuses valid evidence for the same revision and conditions.
+A review leaves files unchanged. After requested edits, it rechecks the
+affected behavior and reports any checks it could not run.
+
+### One note on screen. How many were saved?
+
+In the [save example](evals/fixtures/actions/paired-save.md), the header and
+the drawer open the same form. Both paths end with one new note on screen.
+
+1. [`compare-action-outcomes`](skills/compare-action-outcomes/SKILL.md) compares the two paths. Only the drawer times out and offers a retry.
+2. [`verify-action-recovery`](skills/verify-action-recovery/SKILL.md) traces the drawer's save in the service records. The first request created a note before the timeout. The retry created a second one. Here the client should look up the original request before offering to send it again.
+
+### Which animations should share a timing token?
+
+In the [menu example](evals/fixtures/motion-menus.html), both menus travel
+8px. One opens at `160ms ease-out`, the other at `320ms linear`.
+[`review-motion`](skills/review-motion/SKILL.md) suggests using the same
+token for both menus and keeping the longer transition for a preview that
+travels 48px. After the edit, close each menu mid-transition and reopen it.
+Check the final state and keyboard focus with both normal and reduced motion.
 
 ## Skills
 
 | Skill | Output |
 |---|---|
-| **`design-workflow`**<br>Review an interface end to end | A scoped sequence of skills and one combined result |
+| **`design-workflow`**<br>Describe the task once | The focused skills the task needs and one combined result |
 | **`audit-design`**<br>Diagnose an existing artifact | Observed problems and a cleanup order, with risk scores on request |
 | **`verify-content`**<br>Check which claims the sources support | A source-traced content inventory with gaps left visible |
 | **`plan-structure`**<br>Choose content order and navigation | A task-based structure, with rejected options recorded |
 | **`map-flows`**<br>Map a journey across screens | A flow map that separates the design from product evidence; routes, recovery, dead ends, and regressions; and, on request, a [rendered map](#see-it-in-action) |
 | **`review-components`**<br>Define a reusable UI contract | Anatomy, states, behavior, accessibility, ownership, and design-code parity |
-| **`review-visuals`**<br>Tighten the visual system | A visual budget; responsive, typography, and nested-radius checks; and, on request, a [token proposal page](#see-it-in-action) built by AI analysis or from your answers |
+| **`compare-action-outcomes`**<br>Compare the same action at actual call sites | Side-by-side outcomes under matching conditions. Only an explicit difference in capabilities, such as a documented read-only mode, justifies an exception. |
+| **`verify-action-recovery`**<br>Trace one operation after a lost reply or a race with cancellation | A timeline of what the user saw, what the service accepted, and what persisted. Attempts and confirmed effects are counted separately. |
+| **`review-visuals`**<br>Review visual systems and tokens | A visual budget, checks for responsive layout, typography and nested radii, and an optional [token proposal page](#see-it-in-action) built from analysis or your answers |
 | **`edit-copy`**<br>Edit product copy | Specific, supported copy in the product's voice for each locale |
-| **`review-motion`**<br>Review animation and transitions | Keep, reduce, replace, or remove decisions, with reduced-motion support |
+| **`review-motion`**<br>Tune motion and timing | Timing, easing and sequencing by role, with separate checks for interrupted transitions and reduced motion |
 | **`check-accessibility`**<br>Check accessibility criterion by criterion | Semantics, keyboard, focus, reflow, contrast, and status checks, with what was not checked |
 | **`verify-changes`**<br>Check the finished work | Targeted checks for a narrow change, or the full deletion, growth, reflow, provenance, and primary-task set for a release decision |
 
-`verify-content` decides what may be claimed; `edit-copy` decides how to say
-it. Cards, gradients, and motion are not banned. They stay when they help the
-task and there is a reason for them.
+`verify-content` checks what the sources support. `edit-copy` decides how to
+say it. Keep cards, gradients and motion that support the task or express
+product identity while preserving access and control.
 
 <details>
-<summary><b>Typical sequences</b></summary>
+<summary><b>Which skill fits the question?</b></summary>
 
 <br>
 
-| Situation | Sequence |
-|---|---|
-| New interface or landing page | `verify-content` → `plan-structure` → `review-visuals` → `edit-copy` → `review-motion` → `check-accessibility` → edits → `verify-changes` |
-| Existing interface | `audit-design` → focused skills as needed → edits → `verify-changes` |
-| Journey such as onboarding or checkout | `map-flows` → `review-components` or `check-accessibility` for its findings → edits → `map-flows` to compare → `verify-changes` |
-| Design system or component | `review-components` → `review-visuals` → `check-accessibility` → edits → `verify-changes` |
-| Copy only | `verify-content` → `edit-copy` → edits → targeted `verify-changes` |
-
-The edit step runs only when you ask for changes.
+| Example request | Start with | Add a check if needed |
+|---|---|---|
+| Organize this content for a new landing page. | `plan-structure` | `verify-content` if a claim needs a source |
+| Find distractions on this page. | `audit-design` | `review-motion` if animation interrupts the task |
+| Match the timing of the same menu across screens. | `review-motion` | After edits, check playback with and without reduced motion in `verify-changes`. |
+| Find where people get stuck during onboarding. | `map-flows` | `check-accessibility` if a keyboard path is blocked |
+| Define the states of this shared dialog. | `review-components` | `review-visuals` if a new state needs color tokens |
+| Compare Rename in the header and sidebar. | `compare-action-outcomes` | `review-components` if the read-only option needs clarification |
+| Did retrying after a lost reply create two records? | `verify-action-recovery` | Stop once the evidence answers the question. If the count is unclear, report it as unknown. |
+| Shorten this button label. | `edit-copy` | After the edit, use `verify-changes` to check the changed label in context. |
 
 </details>
 
@@ -242,6 +270,18 @@ When something cannot be checked, the report says so. More requests and data
 examples are in [`examples/`](examples/README.md).
 
 ## Install options
+
+### Install or update globally for Codex and Claude Code
+
+Run the following commands to make all 13 skills available across projects
+and list the installed skills. For one client, keep only its name after
+`--agent`. To update an existing installation, [back up local edits](docs/skill-name-migration.md)
+and run the same commands again.
+
+```bash
+npx skills add fromiron/leeskills --global --agent codex claude-code --skill '*'
+npx skills list --global
+```
 
 <details>
 <summary><b>Client adapters</b></summary>

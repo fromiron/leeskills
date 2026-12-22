@@ -10,7 +10,7 @@ In this repository, a slop signal is an observable symptom of output that is:
 - visually unnecessary for the user task;
 - behaviorally inconsistent across design, documentation, and code;
 - inaccessible because simplicity removed needed cues;
-- animated without a functional reason;
+- animated in a way that delays a task or repeats without a clear purpose;
 - presented with false certainty.
 
 A signal does not establish who or what generated the artifact.
@@ -92,11 +92,13 @@ Use names, dates, prices, actions, constraints, outcomes, and source-backed
 claims. Reject copy that remains equally plausible after swapping in an
 unrelated company name.
 
-### 10. Motion must explain something
+### 10. Motion has rhythm and purpose
 
-Keep motion when it conveys feedback, state change, causality, spatial
-continuity, errors, success, or a user-requested transition. Remove motion that
-exists only to make a page feel active.
+Give related actions consistent timing and easing. Make feedback immediate
+and let movement reflect distance, scale and user input. A signature gesture
+can express product identity when it leaves reading and control intact.
+Compare its first appearance with repeated use. Preserve status, focus and
+control with reduced motion. A static design can already meet these goals.
 
 ### 11. Accessibility is not decoration
 

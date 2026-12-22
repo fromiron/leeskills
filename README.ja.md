@@ -5,7 +5,7 @@
   <img src=".github/assets/banner-light.svg" width="100%" alt="leeskills：散らばったインターフェースの断片がレビューフレームを通り、整った一覧になるイラスト">
 </picture>
 
-<h3>根拠のない主張、ありきたりなコピー、ユーザーのタスクに役立たないデザインを<br>見つけるための、インターフェースレビュー用 Agent Skills</h3>
+<h3>画面の文言やデザイン、動きから実際の操作結果まで<br>根拠に基づいてレビューする Agent Skills</h3>
 
 <a href="https://github.com/fromiron/leeskills/actions/workflows/validate.yml"><img alt="検証ステータス" src="https://github.com/fromiron/leeskills/actions/workflows/validate.yml/badge.svg"></a>
 <img alt="バージョン 0.10.0" src="https://img.shields.io/badge/version-0.10.0-007FA8?style=flat-square">
@@ -14,16 +14,15 @@
 
 [English](README.md) · [한국어](README.ko.md) · **日本語**
 
-[クイックスタート](#クイックスタート) · [実際の出力](#実際の出力) · [仕組み](#仕組み) · [スキル一覧](#スキル一覧) · [返ってくるもの](#返ってくるもの) · [ドキュメント](#ドキュメント)
+[クイックスタート](#クイックスタート) · [実際の出力](#実際の出力) · [仕組み](#仕組み) · [スキル一覧](#スキル一覧) · [返ってくるもの](#返ってくるもの) · [インストール方法](#インストール方法) · [ドキュメント](#ドキュメント)
 
 </div>
 
 <br>
 
-leeskills は、コーディングやデザインを行うエージェントに11個のレビュー用スキルを
-追加します。レビュー範囲を決めるワークフロースキルが1つと、コンテンツ、情報設計、
-ユーザーフロー、コンポーネント、ビジュアル、コピー、モーション、アクセシビリティ、
-仕上げの確認を担当する個別スキルが10個です。英語、韓国語、日本語に対応しています。
+leeskills は、コーディングやデザインを行うエージェントに、英語・韓国語・日本語で
+使える13個のレビュースキルを追加します。**`design-workflow`** に作業を依頼すると、
+12個の個別スキルから必要なものだけを選びます。各スキルは単独でも使えます。
 
 > [!NOTE]
 > スキルが判断するのは、目の前にある成果物だけです。誰が作ったか、AI を使ったかは
@@ -40,22 +39,31 @@ npx skills add fromiron/leeskills
 インストール後は、普段の言葉で依頼できます。
 
 ```text
-このランディングページを leeskills で見直してください。根拠のないコピーや、
+このランディングページを design-workflow で見直してください。根拠のないコピーや、
 主なタスクに役立たないデザインを探し、製品らしい言葉、必要な操作、
 アクセシビリティは残してください。確認したことと推測を分け、必要な範囲だけ
 直した後で、主な操作をもう一度確認してください。
 ```
 
-一覧を先に確認したり、ワークフロースキルだけをインストールしたりもできます。
+確認したいことが決まっていれば、個別スキルを直接指定できます。たとえば
+「`review-motion` で2つのメニューが開く速さをそろえてください。プレビューは
+移動距離が長いので、今の表示時間を保ってください」と依頼できます。
+
+`--list` で一覧を確認し、`--skill` で1つだけインストールできます。
 
 ```bash
 npx skills add fromiron/leeskills --list
 npx skills add fromiron/leeskills --skill design-workflow
+npx skills add fromiron/leeskills --skill review-motion
+npx skills add fromiron/leeskills --skill compare-action-outcomes
+npx skills add fromiron/leeskills --skill verify-action-recovery
 ```
 
-`design-workflow` だけをインストールした場合は限定的なレビューになります。
-不足している専門スキルを示し、スコア・判定・トークンページの生成は行いません。
-ワークフロー全体を使うにはカタログ全体をインストールしてください。
+カタログ全体をインストールすると、`design-workflow` から12個の個別スキルを
+すべて利用できます。必要なスキルを呼び出すか、同じ親フォルダにあるパッケージを
+読み込みます。`design-workflow` しか使えない場合、レビューの範囲は限られます。
+不足しているスキルと省略した確認項目を示し、スコアや判定、トークンの提案ページは
+出力しません。
 
 > [!TIP]
 > `anti-ai-slop` などの旧名称でインストールしている場合は、
@@ -162,53 +170,73 @@ python skills/map-flows/scripts/compare_flows.py evals/fixtures/flow-app/before/
 
 ## 仕組み
 
-画面全体を見直すなら `design-workflow` から始めてください。成果物に必要な
-ステップだけを選んでつなぎます。図は新しいインターフェースをレビューするときの
-全体の流れです。範囲が狭ければ、合う個別スキルを1つだけ使います。
+`design-workflow` は依頼に合った確認から始めます。調べた結果、依頼の範囲内で
+新たな疑問が生じたときだけ、必要な確認を追加します。図は選べるスキルを
+テーマ別にまとめたものです。
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset=".github/assets/workflow-ja-dark.svg">
-  <img src=".github/assets/workflow-ja-light.svg" width="100%" alt="design-workflow が依頼を3つの段階につなぎます。既存の成果物なら audit-design、verify-content、plan-structure、画面をまたぐジャーニーなら map-flows、review-components・review-visuals・edit-copy・review-motion、続いて check-accessibility、依頼された修正、verify-changes の順です。">
+  <img src=".github/assets/workflow-ja-light.svg" width="100%" alt="design-workflow が依頼に合うスキルを選び、範囲内で新たな疑問が出たときだけ確認を追加します。同じ操作の結果を入口ごとに比べるには compare-action-outcomes、障害時に1件の処理の復旧を追うには verify-action-recovery を使えます。同じ条件で有効な根拠を再利用し、修正後は影響を受けた動作を再確認します。">
 </picture>
 
-点線のステップは必要なときだけ実行します。既存の成果物なら `audit-design`、
-画面をまたぐジャーニーなら `map-flows`、再利用コンポーネントが対象なら
-`review-components`、修正を依頼した場合は修正のステップが入ります。レビューのみの場合、成果物のファイルは変更しません。
+バージョンと条件が同じなら、有効な根拠を再利用します。レビューのみの場合は
+ファイルを変更しません。依頼に応じて修正した後は、影響を受けた動作を再確認し、
+実施できなかった検査を報告します。
+
+### 画面に見えるメモは1件。実際に保存されたのは何件でしょうか？
+
+[保存の例](evals/fixtures/actions/paired-save.md)では、ヘッダーとドロワーから
+同じフォームを開けます。どちらの経路でも画面には新しいメモが1件表示されます。
+
+1. [`compare-action-outcomes`](skills/compare-action-outcomes/SKILL.md) で両方の経路を比べると、ドロワーでのみタイムアウトが発生し、再試行ボタンが表示されます。
+2. [`verify-action-recovery`](skills/verify-action-recovery/SKILL.md) でドロワーからの保存記録を追うと、タイムアウトの前に1件、再試行でもう1件作成されています。この場合、再送を促す前に最初のリクエストの処理結果を照会する必要があります。
+
+### どのアニメーションのタイミングをそろえるべきでしょうか？
+
+[メニューの例](evals/fixtures/motion-menus.html)では、どちらも8px移動しますが、
+一方は `160ms ease-out`、もう一方は `320ms linear` で開きます。
+[`review-motion`](skills/review-motion/SKILL.md) は2つのメニューに共通のトークンを
+使い、48px移動するプレビューには長めの遷移時間を残すよう提案します。
+修正後は通常時と「視差効果を減らす」設定時の両方で、開きかけのメニューを
+閉じてから再び開き、最終状態とキーボードフォーカスを確認します。
 
 ## スキル一覧
 
 | スキル | 得られるもの |
 |---|---|
-| **`design-workflow`**<br>インターフェース全体を見直す | 範囲に合うスキルの順序と、まとめた結果 |
+| **`design-workflow`**<br>作業をまとめて依頼する | 必要な個別スキルを選び、ひとつにまとめた結果 |
 | **`audit-design`**<br>既存の成果物を診断する | 確認できた問題と整理の順番。依頼があればリスクスコアも |
 | **`verify-content`**<br>出典が裏付ける主張を確かめる | 出典付きのコンテンツ一覧と、空いたままの項目 |
 | **`plan-structure`**<br>コンテンツの順序とナビゲーションを決める | タスクを基準に選んだ構造と、不採用にした案 |
 | **`map-flows`**<br>画面をまたぐジャーニーをマップにする | 設計と製品の根拠を分けたフローマップ、経路・復旧・行き止まり・リグレッションの分析、依頼があれば[レンダリングしたマップ](#実際の出力) |
 | **`review-components`**<br>再利用する UI の仕様をそろえる | 構造、状態、動作、アクセシビリティ、担当範囲、デザインとコードの差分 |
-| **`review-visuals`**<br>見た目のルールを整理する | ビジュアルの基準、レスポンシブ・文字組み・入れ子の角丸のチェック、依頼があれば AI の分析または質問への回答から作る[トークン提案ページ](#実際の出力) |
+| **`compare-action-outcomes`**<br>同じ操作の結果を実際の呼び出し箇所ごとに比べる | 条件をそろえて比較した結果。読み取り専用モードなど、明示された機能の範囲で説明できる差だけを除外します。 |
+| **`verify-action-recovery`**<br>応答の消失やキャンセルとの競合が起きた処理を1件追う | 画面の表示、サービス側の受け付け、最終的な反映結果を時系列で照合し、試行回数と確認できた反映件数を別々に集計します。 |
+| **`review-visuals`**<br>視覚表現のルールとトークンを設計する | ビジュアルの基準、レスポンシブ・文字組み・入れ子の角丸のチェック、依頼があれば AI の分析または質問への回答から作る[トークン提案ページ](#実際の出力) |
 | **`edit-copy`**<br>プロダクトのコピーを整える | 根拠があり、プロダクトの語り口と各言語に合うコピー |
-| **`review-motion`**<br>アニメーションやトランジションを見直す | 残す・減らす・置き換える・削る判断と、動きを抑える設定への対応 |
+| **`review-motion`**<br>動きのタイミングと演出を調整する | 役割に応じて速さ、イージング、表示順をそろえ、遷移中の入力と動きを抑える設定での挙動を個別に確認します。 |
 | **`check-accessibility`**<br>アクセシビリティを基準ごとに確認する | 文書構造、キーボード、フォーカス、リフロー、コントラスト、状態の確認と、確認できなかった項目 |
 | **`verify-changes`**<br>修正後の成果物を確かめる | 小さな変更には変更範囲の確認、リリース判断には削除後の影響・要素の増加・リフロー・出典・主要タスクの全確認 |
 
 `verify-content` は何を言ってよいかを、`edit-copy` はどう言うかを決めます。
-カードやグラデーション、モーションを一律に禁止するものではありません。
-タスクに役立ち、残す理由があるものは残します。
+カードやグラデーション、モーションは、操作やアクセシビリティを損なわず、
+タスクに役立つ場合やプロダクトの個性を表す場合に残します。
 
 <details>
-<summary><b>よく使う流れ</b></summary>
+<summary><b>どのスキルが依頼に合いますか？</b></summary>
 
 <br>
 
-| 状況 | 流れ |
-|---|---|
-| 新しいインターフェースやランディングページ | `verify-content` → `plan-structure` → `review-visuals` → `edit-copy` → `review-motion` → `check-accessibility` → 修正 → `verify-changes` |
-| 既存のインターフェース | `audit-design` → 必要な個別スキル → 修正 → `verify-changes` |
-| オンボーディングや購入などのジャーニー | `map-flows` → 見つかった項目に応じて `review-components` や `check-accessibility` → 修正 → `map-flows` で比較 → `verify-changes` |
-| デザインシステムやコンポーネント | `review-components` → `review-visuals` → `check-accessibility` → 修正 → `verify-changes` |
-| コピーのみ | `verify-content` → `edit-copy` → 修正 → 変更範囲の `verify-changes` |
-
-修正のステップは、変更を依頼した場合にだけ実行します。
+| 依頼の例 | 最初に使うスキル | 必要に応じて追加する確認 |
+|---|---|---|
+| この資料で新しいランディングページの構成を考えてください。 | `plan-structure` | 主張の出典が必要なら `verify-content` |
+| この画面で気が散る原因を探してください。 | `audit-design` | アニメーションが操作を妨げていれば `review-motion` |
+| 画面ごとに異なるメニューの開く速さをそろえてください。 | `review-motion` | 修正後に `verify-changes` で通常時と動きを抑えた場合を個別に確認します。 |
+| 登録中にどこで行き詰まるか調べてください。 | `map-flows` | キーボードで先に進めなければ `check-accessibility` |
+| 共通ダイアログの状態を定義してください。 | `review-components` | 新しい状態にカラートークンが必要なら `review-visuals` |
+| ヘッダーとサイドバーで名前変更の結果を比べてください。 | `compare-action-outcomes` | 読み取り専用オプションの適用範囲が曖昧なら `review-components` |
+| 応答がなく再送したら、2件登録されましたか？ | `verify-action-recovery` | 根拠が十分ならここで終了します。反映件数を確認できなければ不明と記します。 |
+| このボタンの文言を短くしてください。 | `edit-copy` | 修正後に `verify-changes` で変更した文言を実際の画面で確認します。 |
 
 </details>
 
@@ -243,6 +271,18 @@ Observed · ヒーローの見出し · src/pages/index.html:14
 [`examples/`](examples/README.md) にあります。
 
 ## インストール方法
+
+### Codex と Claude Code にグローバルでインストール・更新する
+
+全プロジェクトで13個のスキルを使うには、以下のコマンドでインストールして
+一覧を確認します。片方のクライアントだけで使う場合は、`--agent` の後に
+その名前だけを残します。更新するときは、[ローカルの変更をバックアップ](docs/skill-name-migration.md)
+してから同じコマンドを実行します。
+
+```bash
+npx skills add fromiron/leeskills --global --agent codex claude-code --skill '*'
+npx skills list --global
+```
 
 <details>
 <summary><b>クライアント別のアダプター</b></summary>

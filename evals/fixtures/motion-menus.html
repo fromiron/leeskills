@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Documents</title>
+  <style>
+    :root {
+      --menu-enter: 160ms ease-out;
+      --preview-enter: 320ms ease-out;
+      --exit: 120ms ease-in;
+    }
+    body { font: 16px/1.5 system-ui, sans-serif; color: #152b40; margin: 0; }
+    main { max-width: 52rem; margin: auto; padding: 1.25rem; }
+    button { font: inherit; padding: .5rem .8rem; border: 1px solid #8194a4; border-radius: .4rem; color: inherit; background: white; }
+    button:hover, button[aria-expanded="true"] { background: #e8f3ff; }
+    button:focus-visible { outline: 3px solid #045ec2; outline-offset: 2px; }
+    .row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem 0; border-bottom: 1px solid #adc0cc; }
+    .actions { position: relative; }
+    .panel {
+      opacity: 0;
+      background: white;
+      padding: 1rem;
+      border: 1px solid #adc0cc;
+      border-radius: .6rem;
+    }
+    .actions .panel { position: absolute; right: 0; top: calc(100% + .5rem); z-index: 1; width: 10rem; }
+    #preview { margin-block: 1rem; min-height: 12rem; }
+    .panel:not([inert]) { opacity: 1; }
+    @media (prefers-reduced-motion: no-preference) {
+      .panel { transition: opacity var(--exit), transform var(--exit); }
+      .actions .panel[inert] { transform: translateY(-8px); }
+      #preview[inert] { transform: translateY(48px); }
+      .panel:not([inert]) {
+        --enter: var(--menu-enter);
+        transition: opacity var(--enter), transform var(--enter);
+      }
+      #recent-actions { --enter: 320ms linear; }
+      #preview { --enter: var(--preview-enter); }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Documents</h1>
+    <section aria-label="Pinned" class="row">
+      <strong>Field notes</strong>
+      <div class="actions">
+        <button aria-expanded="false" aria-controls="pinned-actions">Actions</button>
+        <div class="panel" id="pinned-actions" inert><button>Show title</button></div>
+      </div>
+    </section>
+    <section aria-label="Recent" class="row">
+      <strong>Travel log</strong>
+      <div class="actions">
+        <button aria-expanded="false" aria-controls="recent-actions">Actions</button>
+        <div class="panel" id="recent-actions" inert><button>Show title</button></div>
+      </div>
+    </section>
+    <p role="status"></p>
+    <button aria-expanded="false" aria-controls="preview">Preview</button>
+    <section class="panel" id="preview" inert>
+      <button>Close preview</button>
+      <h2>Field notes</h2>
+      <p>Morning survey · North bank</p>
+    </section>
+  </main>
+  <script>
+    const triggers = document.querySelectorAll('[aria-controls]');
+    function setOpen(trigger, open) {
+      const panel = document.getElementById(trigger.getAttribute('aria-controls'));
+      trigger.setAttribute('aria-expanded', String(open));
+      panel.inert = !open;
+      if (open) panel.querySelector('button').focus();
+      else trigger.focus();
+    }
+    for (const trigger of triggers) {
+      const panel = document.getElementById(trigger.getAttribute('aria-controls'));
+      trigger.addEventListener('click', () => setOpen(trigger, panel.inert));
+      panel.querySelector('button').addEventListener('click', () => {
+        const row = trigger.closest('.row');
+        if (row) document.querySelector('[role="status"]').textContent = row.querySelector('strong').textContent;
+        setOpen(trigger, false);
+      });
+      document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && !panel.inert) setOpen(trigger, false);
+      });
+      document.addEventListener('focusin', event => {
+        if (!panel.inert && event.target !== trigger && !panel.contains(event.target)) {
+          trigger.setAttribute('aria-expanded', 'false');
+          panel.inert = true;
+        }
+      });
+    }
+  </script>
+</body>
+</html>

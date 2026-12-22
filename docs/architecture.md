@@ -6,26 +6,35 @@ The repository is organized around small, composable skills rather than one
 large style guide. Each focused skill owns one decision boundary and produces a
 structured handoff that another skill can consume.
 
-The optional `design-workflow` skill is an orchestrator. It does not replace the
-focused skills; it selects the smallest useful sequence. Installed alone, it
-supports only a limited standalone review: it summarizes each focused skill's
-handoff contract but does not bundle their scoring rules, schemas, validators,
-or renderers, and it reports which steps ran at which availability level.
+Users can enter through `design-workflow` for any scope or call one of
+the twelve focused skills directly. The workflow selects the smallest
+useful set as evidence arrives. It can invoke an installed skill, read
+its package or use a limited summary if neither is available. Installed
+alone it cannot provide the other packages' full procedures, scoring,
+validators or renderers. It reports which steps ran at each level.
 
-## Composition graph
+## Composition
 
-```text
-design-workflow selects only the relevant steps:
+Identify the requested outcome and the first unanswered question. Load the
+relevant package only when needed. After each result, stop that branch if
+the question is settled or the evidence is unavailable. Otherwise select
+the owner of the remaining in-scope question. Do not route back to the same
+question without new evidence. This is guidance for the agent, with no
+additional runner, intermediate skill or mandatory sequence.
 
-verify-content → plan-structure → map-flows (for a journey across screens)
-→ review-components (when relevant)
-→ review-visuals → edit-copy / review-motion / check-accessibility
-→ change plan → requested edits → verify-changes
-```
+For example, `review-components` defines the Save contract. If the problem
+is different results from the header and sidebar, start directly with
+`compare-action-outcomes`. An explicit option may fully explain the difference.
+If a lost receipt leaves the number of saved records in doubt, carry the
+operation ID and existing trace to `verify-action-recovery`. Keep the
+journey graph in `map-flows`. After requested changes, `verify-changes`
+can reuse valid post-edit observations for the same conditions.
 
-`audit-design` can run before the graph for an existing artifact and can
-run again after remediation to compare results. `map-flows` can run again
-after edits to compare the changed journey with its earlier map and runs.
+Keep evidence with its claim, target, revision, inputs, environment, method
+and limits. Reuse an observation only where it applies. A change to a shared
+handler can invalidate results from several screens at once. Retain
+unaffected observations and run independent mandatory checks. A broad
+audit can start with `audit-design` and return for a requested comparison.
 
 Review-only requests leave artifact files unchanged. If verification or a
 comparison leads to another requested edit, repeat affected checks against the
@@ -62,8 +71,16 @@ The skills exchange small JSON artifacts where deterministic structure helps:
 - `verification.json`
 - `audit.json`
 
-JSON schemas are bundled as assets. Markdown output remains appropriate for
-human review.
+A shared-action comparison and an action timeline can be concise text.
+For large supplied inventories, `compare-action-outcomes` optionally groups
+resolved call sites by definition and action. Its output counts known IDs
+and separates unresolved rows. It cannot establish runtime equivalence.
+
+JSON schemas are bundled as assets. For timing work, a compact table can
+link proposed tokens and applied changes to existing motion pattern IDs.
+Inventory decisions describe the patterns. Verify changes to normal playback
+with `motion-playback` and the reduced alternative with `reduced-motion`.
+Each needs its own runtime evidence.
 
 ## Project knowledge
 
