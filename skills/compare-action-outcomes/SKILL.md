@@ -5,7 +5,7 @@ license: MIT
 compatibility: Agent Skills-compatible clients. Core workflow is instruction-only. Optional inventory grouping uses Python 3.9+ standard library offline.
 metadata:
   author: leeskills contributors
-  version: "0.10.0"
+  version: "0.11.0"
   languages: "en, ko, ja"
 ---
 

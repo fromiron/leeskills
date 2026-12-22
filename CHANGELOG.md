@@ -4,6 +4,13 @@ All notable changes are documented here.
 
 ## [Unreleased]
 
+## [0.11.0] - 2026-12-22
+
+The catalog grows from 11 to 13 skills. You can compare the same action
+across screens, trace a save after a lost reply, or tune transitions across
+related controls. The token proposal and flow map pages have also changed.
+Review the token validation changes below before reusing an older proposal.
+
 ### Motion design
 
 - `review-motion` compares timing, easing and input response across related
@@ -24,7 +31,7 @@ All notable changes are documented here.
   checks one logical operation through conflicting changes, lost replies,
   cancellation and delayed results.
 - For earlier development installs, see the
-  [provisional name mapping](docs/skill-name-migration.md#unreleased-action-skills)
+  [provisional name mapping](docs/skill-name-migration.md#action-skills)
   before upgrading. The installer does not migrate old copies.
 - `design-workflow` now selects steps by the question at hand, follows new
   in-scope findings and carries applicable evidence forward. Its limited
@@ -292,11 +299,10 @@ to copy.
   `SKILL.md` loads it only when charts, tables, metric tiles, or dashboards
   are in scope, and the description now names charts, data tables, and
   dashboards.
-- `review-motion`: `motion-rules.md` adds timing and easing: duration grows
-  with distance and changed area, an exit is no slower than its entrance,
-  reversible states reverse from their current value, and animated
-  properties are named. `assets/reduced-motion.css` uses the project's
-  motion tokens.
+- `review-motion` relates timing and easing to distance, area and input.
+  Longer travel can justify a longer transition. Exits usually finish as
+  quickly as entrances or faster. Reversible states reverse from their
+  current value. `assets/reduced-motion.css` uses the project's motion tokens.
 - `review-components`: content checks include line breaking in each script,
   and responsive and state checks include forced colors and the per-color
   focus ring.
@@ -312,6 +318,8 @@ to copy.
 
 ### Tests
 
+- Added coverage for grouping shared actions, installing skills independently
+  and checking normal and reduced motion in targeted and release reports.
 - New `tests/test_token_page_design.py`,
   `tests/test_token_proposal_showcase.py`, `tests/test_flow_map_page.py`,
   and `tests/test_design_guidance.py`. Each

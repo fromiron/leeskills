@@ -8,7 +8,7 @@
 <h3>Review the words, design, and motion of an interface.<br>Trace what happens when someone uses it.</h3>
 
 <a href="https://github.com/fromiron/leeskills/actions/workflows/validate.yml"><img alt="Validation status" src="https://github.com/fromiron/leeskills/actions/workflows/validate.yml/badge.svg"></a>
-<img alt="Version 0.10.0" src="https://img.shields.io/badge/version-0.10.0-007FA8?style=flat-square">
+<a href="https://github.com/fromiron/leeskills/releases/tag/v0.11.0"><img alt="Version 0.11.0" src="https://img.shields.io/badge/version-0.11.0-007FA8?style=flat-square"></a>
 <img alt="Open Agent Skills format" src="https://img.shields.io/badge/format-Agent_Skills-111111?style=flat-square">
 <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-F4E9D8?style=flat-square"></a>
 

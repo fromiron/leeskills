@@ -1,10 +1,11 @@
 # Skill name migration
 
-## Unreleased action skills
+## Action skills
 
-Only installations made from an earlier development copy can have these
-provisional names. The installer leaves them in place. Use the steps below
-to preserve local edits and avoid duplicate discovery or broken symlinks.
+Version 0.11.0 introduces two action skills. Only earlier development
+copies used the provisional names below. The installer leaves them in
+place. Follow the steps below to preserve local edits and avoid duplicate
+discovery or broken symlinks.
 
 | Provisional name | Current name |
 |---|---|
