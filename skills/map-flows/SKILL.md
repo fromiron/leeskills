@@ -90,8 +90,10 @@ describe a designed path as product behavior.
 
 The analysis keeps the layers apart as well: **intended** uses approved and
 proposed transitions and answers "does the design work"; **as-built** uses only
-transitions with evidence and answers "does the product work, as far as we
-know".
+transitions with evidence of the product itself, from code, a screen, the live
+product, or a run, and answers "does the product work, as far as we know". A
+design file or a document can support intent; it never puts a transition in the
+as-built layer.
 
 ## Choose a mode
 

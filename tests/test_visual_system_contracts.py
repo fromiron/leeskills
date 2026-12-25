@@ -295,6 +295,12 @@ class BudgetEvidenceTests(unittest.TestCase):
                 msg=item,
             )
 
+        # One role may differ between locations.
+        roles = [role(), role(location="Footer", status="missing")]
+        code, result, _ = check_budget(budget(metric_evidence=evidence(), text_box_roles=roles))
+        self.assertEqual(code, 0)
+        self.assertEqual(result["text_box"]["suggestions"], [{"role": "heading", "location": "Footer"}])
+
         # A budget written before the field existed keeps its status.
         code, result, _ = check_budget(budget(metric_evidence=evidence()))
         self.assertEqual((code, result["budget_status"]), (0, "pass"))
@@ -303,7 +309,8 @@ class BudgetEvidenceTests(unittest.TestCase):
         for roles, message in (
             ([], "non-empty array"),
             ([role(), role()], "duplicate text-box role"),
-            ([role(status="exception")], "reason is required"),
+            ([role(status="exception")], "an exception requires it"),
+            ([role(reason=42)], "reason must be a non-empty string"),
             ([role(status="missing", defects=["clipped-glyphs"])], "only valid for trimmed"),
             ([role(defects=["ugly"])], "defects must be an array"),
         ):

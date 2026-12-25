@@ -272,8 +272,8 @@ def check_text_box_roles(data: dict[str, Any]) -> dict[str, Any]:
         die("text_box_roles must be a non-empty array when present")
 
     results: list[dict[str, Any]] = []
-    seen: set[str] = set()
-    suggestions: list[str] = []
+    seen: set[tuple[str, str]] = set()
+    suggestions: list[dict[str, str]] = []
     unresolved = 0
     review_items = 0
     for index, item in enumerate(roles_value):
@@ -283,18 +283,18 @@ def check_text_box_roles(data: dict[str, Any]) -> dict[str, Any]:
         for field in ("role", "location", "evidence"):
             if not nonempty(item.get(field)):
                 die(f"{prefix}.{field} must be a non-empty string")
-        role = item["role"].strip()
-        if role in seen:
-            die(f"duplicate text-box role: {role}")
-        seen.add(role)
+        role, location = item["role"].strip(), item["location"].strip()
+        if (role, location) in seen:
+            die(f"duplicate text-box role and location: {role}, {location}")
+        seen.add((role, location))
         status = item.get("status")
         if not isinstance(status, str) or status not in TEXT_BOX_STATUSES:
             die(f"{prefix}.status must be one of {sorted(TEXT_BOX_STATUSES)}")
         evidence_state = item.get("evidence_state")
         if not isinstance(evidence_state, str) or evidence_state not in EVIDENCE_STATES:
             die(f"{prefix}.evidence_state must be one of {sorted(EVIDENCE_STATES)}")
-        if status == "exception" and not nonempty(item.get("reason")):
-            die(f"{prefix}.reason is required for exception")
+        if (status == "exception" or "reason" in item) and not nonempty(item.get("reason")):
+            die(f"{prefix}.reason must be a non-empty string; an exception requires it")
         defects = item.get("defects", [])
         if not isinstance(defects, list) or not all(
             isinstance(defect, str) and defect in TEXT_BOX_DEFECTS for defect in defects
@@ -314,17 +314,17 @@ def check_text_box_roles(data: dict[str, Any]) -> dict[str, Any]:
         else:
             result = "conforming"
         if status == "missing":
-            suggestions.append(role)
+            suggestions.append({"role": role, "location": location})
         record: dict[str, Any] = {
             "role": role,
-            "location": item["location"].strip(),
+            "location": location,
             "status": status,
             "result": result,
             "defects": defects,
             "evidence_state": evidence_state,
             "evidence": item["evidence"].strip(),
         }
-        if nonempty(item.get("reason")):
+        if "reason" in item:
             record["reason"] = item["reason"].strip()
         results.append(record)
 

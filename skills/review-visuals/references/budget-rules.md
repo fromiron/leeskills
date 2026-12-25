@@ -125,6 +125,22 @@ Also record, per role:
   resolved size at each representative project width. The 200% resize check
   belongs to `check-accessibility`.
 
+Count typeface families as they are used, including the partner a product needs
+for another script. Treat two families as one complementary script stack, not as
+a competing style, only when all of these hold:
+
+- they sit in one font stack and serve the same type roles;
+- one covers characters of a supported language that the other lacks, such as
+  Hangul, kana, or kanji, confirmed in the font files or a rendering;
+- mixed-script text renders at matching apparent size and weight.
+
+When the project documents such a stack, set the `typeface_families` limit to
+its size and cite the document in `limit_source`. Otherwise keep the default
+limit and record an exception that names the languages and the coverage
+evidence; its `review-required` result asks for a person's confirmation and is
+not a defect. A family that covers no missing characters, or a partner given a
+style of its own, still needs its own reason.
+
 Compare typography with the project's declared tokens and representative
 multi-line rendering. Flag:
 
@@ -208,10 +224,12 @@ Apply these guardrails:
 3. **Fit the edges to the script, font, and glyph.** `cap alphabetic` follows
    Latin metrics. Hangul, kana, and kanji glyphs often extend above the cap
    height and below the alphabetic baseline, so their ink can leave the trimmed
-   box even when the label looks centered. In one Chrome measurement with Noto
-   Sans CJK KR, trimming moved a Hangul label from 6% of the font size below
-   center to within 1%, with about 10% of ink past each edge; a Latin font with
-   Hangul fallback did not improve. Compare rendered specimens in each
+   box even when the label looks centered. In one measurement (Chrome 159 on
+   Linux, `저장하기` at 100px with a line height of 1.5, ink bounds from canvas
+   `measureText`), trimming moved Noto Sans CJK KR Regular from 6% of the font
+   size below center to within 1%, with about 10% of ink past each edge.
+   Liberation Sans falling back to that font did not improve. Other fonts and
+   browsers can differ. Compare rendered specimens in each
    supported language and fallback font. Keep the untrimmed box, or consider
    `text` edges, where `cap alphabetic` looks worse. Glyphs that do not fill the
    cap height, such as quotation marks, stay off-center either way, and

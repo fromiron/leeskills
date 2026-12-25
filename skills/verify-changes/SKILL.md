@@ -293,8 +293,9 @@ python scripts/validate_verification.py path/to/verification.json
 A report without `scope` is validated as release verification; declare the
 scope explicitly. With `"verification": "targeted"`, the script lists unchecked
 baseline tests under `not_checked`, reports `targeted_pass`, and always reports
-`release_ready: false`. A release report is blocked when no baseline check was
-executed to a pass or a fail on observed or measured evidence, and it warns
+`release_ready: false`. A targeted report is blocked when no check, and a
+release report when no baseline check, was executed to a pass or a fail on
+observed or measured evidence. A release report also gets a warning
 when `primary-task`, `semantic-structure`, `keyboard-focus`, or `reflow` is
 marked not applicable. The script rejects a pass on a runtime test that rests
 on `inferred` or `unknown` evidence.

@@ -524,17 +524,19 @@ class ComponentGuidanceTests(unittest.TestCase):
 
     def test_output_documents_exit_codes_and_optional_validation(self) -> None:
         skill = read(COMPONENTS / "SKILL.md")
-        output = flat(section(skill, "## Output"))
+        self.assertIn("](references/structured-report.md)", section(skill, "## Output"))
+        exit_codes = flat(section(read(COMPONENTS / "references" / "structured-report.md"), "## Exit codes"))
         for phrase in ("exit 0", "1 when", "2 when"):
-            self.assertIn(phrase, output)
+            self.assertIn(phrase, exit_codes)
         procedure = flat(section(skill, "## Procedure"))
         self.assertIn("no validator run", procedure)
 
     def test_mock_gate_is_recorded_by_the_reviewer(self) -> None:
         gates = flat(section(read(COMPONENTS / "SKILL.md"), "## Hard gates"))
         self.assertIn("mock", gates)
-        self.assertIn("parity", gates)
         self.assertIn("not detect", gates)
+        report = flat(read(COMPONENTS / "references" / "structured-report.md"))
+        self.assertIn("`drift` on the required parity surface that presents the mock", report)
 
     def test_sibling_skill_fallbacks(self) -> None:
         governance = flat(read(COMPONENTS / "references" / "interaction-governance.md"))
@@ -680,8 +682,10 @@ class MotionInventoryGateTests(unittest.TestCase):
         result = MOTION_VALIDATOR.validate(inventory(pattern))
         self.assertTrue(result["motion_gates_ready"], msg=result)
 
-    def test_named_scroll_hijacking_fails_in_three_languages(self) -> None:
+    def test_named_scroll_hijacking_needs_the_field_in_three_languages(self) -> None:
         for purpose in (
+            # A negated mention is not a hijack, and words alone cannot decide it.
+            "Shows progress without scroll hijacking",
             "Scroll hijacking between chapters",
             "Scroll-jacking between chapters",
             "Scrolljacking between chapters",
@@ -701,13 +705,12 @@ class MotionInventoryGateTests(unittest.TestCase):
                     )
                     result = MOTION_VALIDATOR.validate(inventory(pattern))
                     self.assertFalse(result["valid"], msg=result)
-                    failures = [
-                        item for item in result["hard_failures"] if "scroll hijacking" in item
-                    ]
-                    self.assertTrue(failures, msg=result)
-                    self.assertIn("hijacks_scroll", failures[0])
+                    self.assertEqual(result["hard_failures"], [], msg=result)
+                    self.assertTrue(any("hijacks_scroll" in e for e in result["errors"]), msg=result)
                     code, _ = run_cli(MOTION_SCRIPT, inventory(pattern))
-                    self.assertEqual(code, 1)
+                    self.assertEqual(code, 2)
+                    pattern["hijacks_scroll"] = True
+                    self.assertTrue(MOTION_VALIDATOR.validate(inventory(pattern))["hard_failures"])
                     pattern["hijacks_scroll"] = False
                     cleared = MOTION_VALIDATOR.validate(inventory(pattern))
                     self.assertTrue(cleared["valid"], msg=cleared)
@@ -1107,18 +1110,64 @@ class RuntimeTermTests(unittest.TestCase):
         self.assertFalse(result["valid"])
         self.assertTrue(any(RUNTIME_MESSAGE in error for error in result["errors"]), msg=result["errors"])
 
-    def test_skill_lists_whole_word_matching(self) -> None:
-        evidence = flat(section(read(COMPONENTS / "SKILL.md"), "## Evidence states"))
-        for phrase in (
-            "whole words", "tab order", "escape", "VoiceOver", "TalkBack",
-            "refocus", "autofocus", "Esc", "tabbing", "best effort",
-        ):
-            self.assertIn(phrase, evidence)
-        self.assertIn(
-            "for example `keyboard-focus`, `reflow`, `reduced-motion`,", evidence
+    def test_report_reference_lists_every_matched_term(self) -> None:
+        names = flat(section(
+            read(COMPONENTS / "references" / "structured-report.md"), "## Runtime checks and names"
+        )).casefold()
+        for term in CONTRACT.RUNTIME_TERMS:
+            self.assertRegex(names, rf"\b{re.escape(term)}\b")
+        for check_type in CONTRACT.CHECK_TYPES:
+            self.assertIn(f"`{check_type}`", names)
+
+    def test_names_in_any_language_need_the_same_evidence(self) -> None:
+        for name in ("키보드 포커스", "キーボードフォーカス", "2.4.7", "ARIA 키보드"):
+            for field, label in (("accessibility", "check"), ("states", "name")):
+                with self.subTest(name=name, field=field):
+                    contract = clean_contract()
+                    record = contract[field][0]
+                    record.update({label: name, "status": "pass", "evidence_state": "inferred"})
+                    result = CONTRACT.validate(contract)
+                    self.assertTrue(result["valid"], msg=result["errors"])
+                    self.assertFalse(result["mechanical_release_ready"])
+                    self.assertTrue(any("check_type" in w for w in result["warnings"]), msg=result)
+
+                    record["check_type"] = "runtime"
+                    result = CONTRACT.validate(contract)
+                    self.assertTrue(any(RUNTIME_MESSAGE in e for e in result["errors"]), msg=result)
+                    record["evidence_state"] = "observed"
+                    self.assertTrue(CONTRACT.validate(contract)["mechanical_release_ready"])
+
+                    record.update(check_type="control-anchor-stability")
+                    self.assertFalse(CONTRACT.validate(contract)["valid"])
+                    record.update(check_type="static", evidence_state="inferred")
+                    self.assertTrue(CONTRACT.validate(contract)["mechanical_release_ready"])
+
+    def test_an_inferred_accessibility_pass_says_what_it_covers(self) -> None:
+        for name in ("WCAG 2.4.7", "SC 2.1.1", "Clavier", "Accessible name"):
+            with self.subTest(name=name):
+                contract = clean_contract()
+                record = contract["accessibility"][0]
+                record.update(check=name, status="pass", evidence_state="inferred")
+                self.assertFalse(CONTRACT.validate(contract)["mechanical_release_ready"])
+                record["check_type"] = "static"
+                self.assertTrue(CONTRACT.validate(contract)["mechanical_release_ready"])
+
+    def test_a_check_needs_a_name(self) -> None:
+        for name in (None, {}, " "):
+            with self.subTest(name=name):
+                contract = clean_contract()
+                contract["accessibility"][0]["check"] = name
+                errors = CONTRACT.validate(contract)["errors"]
+                self.assertTrue(any("accessibility[0].check" in error for error in errors), msg=errors)
+
+    def test_check_type_never_loosens_a_recognized_name(self) -> None:
+        contract = clean_contract()
+        contract["accessibility"][0].update(
+            check="keyboard-focus", check_type="static", status="pass", evidence_state="inferred"
         )
-        raw = section(read(COMPONENTS / "SKILL.md"), "## Evidence states")
-        self.assertNotRegex(raw, r"for\nexample")
+        self.assertFalse(CONTRACT.validate(contract)["valid"])
+        contract["accessibility"][0].update(check_type="visual", evidence_state="observed")
+        self.assertTrue(any("check_type" in e for e in CONTRACT.validate(contract)["errors"]))
 
 
 class ParityEvidenceTests(unittest.TestCase):
@@ -1214,7 +1263,7 @@ class ParityEvidenceTests(unittest.TestCase):
         )
 
     def test_skill_documents_parity_evidence(self) -> None:
-        parity = flat(section(read(COMPONENTS / "SKILL.md"), "## Design-code parity"))
+        parity = flat(section(read(COMPONENTS / "references" / "structured-report.md"), "## Parity records"))
         self.assertIn("`evidence_state`", parity)
         self.assertIn("required `aligned`", parity)
 
@@ -1311,7 +1360,8 @@ class MotionExitCodeTests(unittest.TestCase):
             self.assertIn(phrase, note)
 
     def test_skill_and_help_document_exit_codes(self) -> None:
-        inventory_section = flat(section(read(MOTION / "SKILL.md"), "## Structured inventory"))
+        self.assertIn("](references/structured-inventory.md)", read(MOTION / "SKILL.md"))
+        inventory_section = flat(read(MOTION / "references" / "structured-inventory.md"))
         for phrase in ("exits 0", "1 when", "2 when", "`motion_gates_ready` does not change the exit code"):
             self.assertIn(phrase, inventory_section)
         completed = subprocess.run(
@@ -1434,7 +1484,7 @@ class PauseStopHideTests(unittest.TestCase):
                 self.assertNotIn(name, item["required"])
 
     def test_skill_documents_the_fields(self) -> None:
-        inventory_section = flat(section(read(MOTION / "SKILL.md"), "## Structured inventory"))
+        inventory_section = flat(read(MOTION / "references" / "structured-inventory.md"))
         for name in self.FIELDS:
             self.assertIn(f"`{name}`", inventory_section)
         self.assertIn("2.2.2", inventory_section)
@@ -1724,7 +1774,7 @@ class RoundThreeWordingTests(unittest.TestCase):
             "listed in `unknowns`",
             completion,
         )
-        structured = flat(section(skill, "## Structured inventory"))
+        structured = flat(read(MOTION / "references" / "structured-inventory.md"))
         self.assertIn(
             "`valid` is `false` for a hard failure or an invalid inventory; an unreadable file "
             "produces no result",

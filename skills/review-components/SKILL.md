@@ -97,14 +97,7 @@ A `pass` never rests on `unknown` evidence. A pass on runtime behavior—keyboar
 operation and focus, reflow and text resize, reduced motion, assistive
 technology, or status messages—needs `observed` or `measured` evidence, and a
 control anchor stability pass needs `measured`. A screenshot is observed
-evidence only for static visual properties. The base validator treats every
-`responsive_behavior` record as reflow and recognizes other runtime checks by
-whole words, with common endings, in accessibility check and state names, such
-as keyboard, focus, refocus, autofocus, tab order, tabbing, reading order,
-escape, Esc, zoom, resize, motion, screen reader, VoiceOver, NVDA, JAWS,
-TalkBack, assistive, status, announce, and anchor stability. That match is best
-effort, so name runtime checks plainly, for example `keyboard-focus`, `reflow`,
-`reduced-motion`, `assistive-technology`, or `control-anchor-stability`.
+evidence only for static visual properties.
 
 ## Contract dimensions
 
@@ -220,12 +213,9 @@ Use:
 - `unknown` — evidence exists but is insufficient;
 - `not-inspected` — the surface was outside the supplied scope.
 
-Record how each surface was checked in its `evidence_state`. The field is
-optional, but an absent value counts as `unknown`: a required `aligned` surface
-without it blocks a mechanical release-ready result, and `aligned` on `unknown`
-evidence is a report error. The validator accepts `observed`, `measured`, or
-`inferred` on an `aligned` record; when it is `inferred`, say in `evidence`
-what the alignment was inferred from.
+Record how each surface was checked in its `evidence_state`. An absent value
+counts as `unknown`, and `aligned` never rests on `unknown` evidence. When it
+is `inferred`, say in `evidence` what the alignment was inferred from.
 
 A project may intentionally make one surface authoritative. The other required
 surfaces still need an update path; source-of-truth status does not excuse drift.
@@ -262,15 +252,16 @@ Block a mechanical release-ready result when directly supported evidence shows:
   or adoption is part of the release scope.
 
 The validators do not detect mock behavior shown as live; judge that gate
-yourself. Record it as `drift` on the required parity surface that presents the
-mock, usually `documentation` or `live`, or as a failing required accessibility
-check when the mock misstates state or status to assistive technology. Either
-record then blocks like any other required failure.
+yourself.
 
 An accepted risk records an owner decision but does not mechanically convert a
 failure or unknown into a pass.
 
 ## Output
+
+Before writing a structured report or reading a validator's result, read
+[references/structured-report.md](references/structured-report.md). A review
+delivered in prose does not need it.
 
 For the base component contract, use:
 
@@ -286,9 +277,6 @@ python scripts/validate_component_contract.py path/to/component-contract.json
 The base validator checks report structure, declared release blockers, and
 whether each pass rests on admissible evidence. It does not render the
 component, operate a browser, compare screenshots, or run assistive technology.
-Both validators exit 0 when the report is valid with no blocker, 1 when it is
-valid but a blocker remains, and 2 when the report is invalid or cannot be
-read. Read the result fields, not only the exit code.
 
 ## Recommendation format
 

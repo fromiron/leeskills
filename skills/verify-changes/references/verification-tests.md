@@ -178,8 +178,10 @@ optical spacing at text edges changed:
 5. run applicable text-resize and user-applied text-spacing accessibility tests
    separately.
 
-When optical spacing or `text-box` trimming is in scope, including any change to
-headings, control labels, or decorative text, also:
+When optical spacing or `text-box` trimming is in scope, also run the steps
+below. That covers a change to the trimming, typeface, size, line height,
+spacing, or container of headings, control labels, or decorative text. A
+wording-only change needs only the wrapping and clipping check of the new text.
 
 1. compare the rendered spacing and alignment at the affected text edges before
    and after the change;

@@ -149,41 +149,11 @@ validate one, run the command below from the `review-motion` skill directory:
 python scripts/validate_motion_inventory.py path/to/motion-inventory.json
 ```
 
-Set `hijacks_scroll` to `true` for a pattern that takes over wheel, touch, or
-keyboard scrolling; the validator fails it unless the decision is `replace` or
-`remove`. Without the field, a retained pattern whose trigger or purpose names
-scroll hijacking also fails, for example "scroll hijacking", "scroll-jacking",
-"스크롤 하이재킹", or "スクロールジャック"; set `hijacks_scroll` to `false` when
-the pattern does not take over scrolling. A retained pattern that only mentions
-scroll, wheel, or swipe input gets a warning instead. That word search is best
-effort and does not replace the field.
-
-For WCAG 2.2.2, record `starts_automatically`, `lasts_more_than_five_seconds`,
-`parallel_with_other_content`, and `pause_stop_or_hide` on motion that may
-play without a request. The fields describe the artifact as inspected, not the
-planned fix: record `pause_stop_or_hide` as `true` only when the control
-already exists. A retained pattern with the first three `true` and
-`pause_stop_or_hide` `false` fails, unless it is essential and states why in
-`essential_reason`. When only some of the fields are declared, none of the
-three conditions is `false`, and `pause_stop_or_hide` is not `true`, the
-validator warns that the gate cannot be checked, unless the pattern is
-essential with an `essential_reason`.
-
-The validator reports `motion_gates_ready` and lists in `unverified_patterns`
-each retained pattern whose reduced-motion behavior lacks `observed` or
-`measured` evidence, that may hijack scrolling without declaring
-`hijacks_scroll`, or whose 2.2.2 fields are incomplete. The flag covers only
-what the inventory declares: it checks pause, stop, or hide only through those
-four fields and does not check flashing, as the result's `note` says. An empty
-inventory is valid, but the validator warns and does not report readiness,
-because it cannot tell a static artifact from an unreviewed one; say in the
-report that the artifact is static.
-
-The validator exits 0 when the inventory has no error and no hard failure, 1
-when a hard failure remains, and 2 when the inventory is invalid or cannot be
-read. `valid` is `false` for a hard failure or an invalid inventory; an
-unreadable file produces no result. `motion_gates_ready` does not change the
-exit code, so read it from the result.
+Before writing an inventory or reading the validator's result, read
+[references/structured-inventory.md](references/structured-inventory.md) for the
+`hijacks_scroll` and WCAG 2.2.2 fields, `motion_gates_ready`, and exit codes. A
+valid inventory describes declarations; it does not show that the product passes
+the hard gates below.
 
 ## Decisions
 

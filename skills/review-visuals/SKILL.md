@@ -85,7 +85,7 @@ Use as available:
 | Metric | Default |
 |---|---:|
 | Dominant layout grammars | 1 |
-| Typeface families | 1; a second needs a recorded exception |
+| Typeface families | 1; a second needs a recorded exception, or a documented [script stack](references/budget-rules.md#type-roles-and-typography-context) |
 | Type roles | 4–6 |
 | Accent colors | 0–1 |
 | Radius tokens | 0–2 |

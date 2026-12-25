@@ -340,6 +340,135 @@ class FlowTests(unittest.TestCase):
         self.assertEqual(analysis["parity"]["aligned"], 0)
         self.assertIn("critical-route-unverified", {signal["signal"] for signal in analysis["signals"]})
 
+    def test_design_and_documents_never_show_the_product(self) -> None:
+        for source, shows_product in (("design", False), ("documentation", False), ("code", True)):
+            with self.subTest(source=source):
+                flow = sign_in_map()
+                for item in flow["transitions"]:
+                    item["evidence"] = {**evidence("observed"), "source": source}
+                analysis = self.analyze(flow)
+                default = self.scenario(analysis, "default")
+                self.assertTrue(default["intended"]["success_reachable"])
+                self.assertEqual(default["as_built"] is not None, shows_product)
+                parity = "unknown" if shows_product else "not-inspected"
+                self.assertEqual(analysis["parity"][parity], len(flow["transitions"]))
+
+    def test_a_run_measures_only_its_own_scenario(self) -> None:
+        flow = sign_in_map()
+        for item in flow["transitions"]:
+            item["evidence"] = evidence("observed")
+        steps = [
+            {"transition": "cart.pay", "result": "reached", "landed": "payment", "evidence": "Payment opened."},
+            {"transition": "payment.pay", "result": "reached", "landed": "done", "evidence": "Order number shown."},
+        ]
+        analysis = self.analyze(
+            flow, [self.run_for(flow, steps, outcome="success", success_evidence="Order number shown.")]
+        )
+        self.assertEqual(self.scenario(analysis, "default")["as_built"]["route_evidence"]["measured"], 2)
+        self.assertEqual(self.scenario(analysis, "guest")["as_built"]["route_evidence"]["measured"], 0)
+        unverified = {
+            signal["scenario"] for signal in analysis["signals"] if signal["signal"] == "critical-route-unverified"
+        }
+        self.assertEqual(unverified, {"guest", "declined-card"})
+
+    def test_a_later_failure_is_never_hidden_by_how_its_time_is_written(self) -> None:
+        flow = sign_in_map()
+        reached = [
+            {"transition": "cart.pay", "result": "reached", "landed": "payment", "evidence": "Payment opened."},
+            {"transition": "payment.pay", "result": "reached", "landed": "done", "evidence": "Order number shown."},
+        ]
+        blocked = [{"transition": "cart.pay", "result": "blocked", "evidence": "Nothing happened."}]
+
+        def passing(name: str, at: str) -> dict[str, Any]:
+            return self.run_for(
+                flow, reached, run=name, recorded_at=at, outcome="success", success_evidence="Order number shown."
+            )
+
+        _, before = self.with_store(flow, [passing("old", "2026-01-01")])
+        for passed_at, failed_at in (
+            ("2026-01-02T09:00:00+09:00", "2026-01-02T01:00:00Z"),
+            ("2026-01-02", "2026-01-02"),
+            ("2026-01-02T09:00Z", "2026-01-02"),
+            ("2026-01-02", "2026-01-02T00:00Z"),
+        ):
+            with self.subTest(passed_at=passed_at, failed_at=failed_at):
+                failing = self.run_for(flow, blocked, run="a-failed", recorded_at=failed_at, outcome="blocked")
+                _, after = self.with_store(flow, [passing("z-passed", passed_at), failing])
+                result = self.run_json("compare_flows.py", str(before), str(after), expected=1)
+                self.assertEqual(result["verdict"], "regression")
+
+        # A pass recorded clearly later still clears the failure.
+        failing = self.run_for(flow, blocked, run="z-failed", recorded_at="2026-01-02T01:00:00Z", outcome="blocked")
+        _, after = self.with_store(flow, [passing("a-passed", "2026-01-02T11:00:00+09:00"), failing])
+        self.assertEqual(self.run_json("compare_flows.py", str(before), str(after))["verdict"], "no-regression")
+
+    def test_a_tie_between_runs_never_depends_on_their_names(self) -> None:
+        flow = sign_in_map()
+        open_payment = {"transition": "cart.pay", "result": "reached", "landed": "payment", "evidence": "Payment opened."}
+        pay = {"transition": "payment.pay", "result": "reached", "landed": "done", "evidence": "Order number shown."}
+        cart_blocked = {"transition": "cart.pay", "result": "blocked", "evidence": "Nothing happened."}
+        pay_blocked = {"transition": "payment.pay", "result": "blocked", "evidence": "Nothing happened."}
+        done = {"outcome": "success", "success_evidence": "Order number shown."}
+        retried = ([cart_blocked, open_payment, pay], done)
+        passed = ([open_payment, pay], done)
+        _, before = self.with_store(flow, [self.run_for(flow, passed[0], recorded_at="2026-01-01", **done)])
+        cases = {
+            "a retry that worked": (([cart_blocked], {"outcome": "blocked"}), retried, {"cart.pay"}),
+            "an abandoned run": (([open_payment], {"outcome": "abandoned"}), passed, set()),
+            "two failures": (
+                ([cart_blocked], {"outcome": "blocked"}),
+                ([open_payment, pay_blocked], {"outcome": "blocked"}),
+                {"cart.pay", "payment.pay"},
+            ),
+        }
+        for label, (first, second, lost) in cases.items():
+            for names in (("a", "z"), ("z", "a")):
+                with self.subTest(case=label, names=names):
+                    runs = [
+                        self.run_for(flow, steps, run=name, recorded_at="2026-01-02", **extra)
+                        for name, (steps, extra) in zip(names, (first, second))
+                    ]
+                    _, after = self.with_store(flow, runs)
+                    found = self.run_json("compare_flows.py", str(before), str(after), expected=1)["regressions"]
+                    kinds = {item["regression"] for item in found}
+                    self.assertIn("run-outcome-lost", kinds)
+                    steps_lost = {item["subject"] for item in found if item["regression"] == "run-result-lost"}
+                    self.assertEqual(steps_lost, lost)
+
+        # Within one run the retry stands: its last result counts.
+        _, after = self.with_store(flow, [self.run_for(flow, retried[0], recorded_at="2026-01-02", **done)])
+        self.assertEqual(self.run_json("compare_flows.py", str(before), str(after))["verdict"], "no-regression")
+
+    def test_a_design_alone_makes_no_claim_about_the_product(self) -> None:
+        flow = sign_in_map()
+        for item in flow["transitions"]:
+            item["evidence"] = evidence("observed")
+        for item in flow["transitions"]:
+            if item["id"] == "cart.pay":
+                item.update(intent="none", evidence={**evidence("observed"), "source": "design"})
+
+        def unplanned(analysis: dict[str, Any]) -> bool:
+            return "unplanned-path" in {signal["signal"] for signal in analysis["signals"]}
+
+        self.assertFalse(unplanned(self.analyze(flow)))
+        steps = [
+            {"transition": "cart.wall", "result": "reached", "landed": "sign-in", "evidence": "Sign-in opened."},
+            {"transition": "sign-in.submit", "result": "reached", "landed": "cart", "evidence": "Cart opened."},
+            {"transition": "cart.pay", "result": "reached", "landed": "payment", "evidence": "Payment opened."},
+        ]
+        analysis = self.analyze(flow, [self.run_for(flow, steps, scenario="guest")])
+        self.assertTrue(unplanned(analysis))
+        route = self.scenario(analysis, "default")["as_built"]["route_evidence"]
+        self.assertEqual(route, {"measured": 0, "observed": 1, "inferred": 0, "unknown": 1})
+
+    def test_an_impossible_time_is_rejected(self) -> None:
+        flow = sign_in_map()
+        steps = [{"transition": "cart.pay", "result": "reached", "landed": "payment", "evidence": "Payment opened."}]
+        for value in ("2026-13-45", "2026-01-02T10:00+00:99", "2026-01-02T24:00:00Z"):
+            with self.subTest(value=value):
+                _, path = self.with_store(flow, [self.run_for(flow, steps, recorded_at=value)])
+                self.assertIn("recorded_at", self.run_script("validate_flow.py", str(path), expected=1).stdout)
+
     def test_runs_reveal_unenforced_conditions_and_unmapped_actions(self) -> None:
         flow = sign_in_map()
         flow["journeys"][0]["start_facts"] = []

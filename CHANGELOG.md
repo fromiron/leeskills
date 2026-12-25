@@ -25,6 +25,42 @@ All notable changes are documented here.
 - Added `evals/fixtures/untrimmed-display-text.html`, an output eval, and
   trigger queries in three languages. No client run is recorded for them.
 
+### Corrected verdicts
+
+A review of all 13 skills found results that said more than their evidence.
+Reports and maps that passed before can now be blocked:
+
+- `verify-changes`: a targeted report no longer passes when every in-scope
+  check is not applicable, unknown, or inferred. At least one check must reach a
+  pass or a fail on observed or measured evidence.
+- `map-flows`: runs are ordered by the instant they name, so a mix of UTC
+  offsets no longer hides a regression. When the recorded times cannot tell
+  which run is later, the unsuccessful result counts, for each step and for the
+  outcome. Impossible dates, times, and offsets are rejected.
+- `map-flows`: evidence from a design or a document no longer puts a transition
+  in the as-built layer, and a run measures route steps only in its own journey
+  and scenario. An unverified critical route is reported for every scenario, and
+  `unplanned-path` lists only paths the product is known to have.
+- `review-components`: a passing accessibility check on inferred evidence holds
+  readiness until the new optional `check_type` field says what it covers, unless
+  its name already has a recognized runtime word, which stays an error. The same
+  applies to a state whose name is not in ASCII letters, such as `키보드 포커스`.
+  An empty or missing name is an error.
+- `review-motion`: a retained pattern that names scroll hijacking must declare
+  `hijacks_scroll`. Before, "without scroll hijacking" failed as a hijack. Such
+  an inventory now exits `2` as invalid instead of `1`.
+- The `verify-changes` release eval no longer says that an accepted risk clears
+  a blocker.
+
+### Clearer guidance
+
+- `review-visuals` explains when two typefaces form one script stack, such as a
+  Latin face and its Hangul partner, and how to record it in the budget. The raw
+  family count does not change.
+- `audit-design` defines its four evidence labels.
+- `review-components`, `review-motion`, and `check-accessibility` keep validator
+  details in a reference that is read only for structured reports.
+
 ## [0.11.0] - 2026-12-22
 
 The catalog grows from 11 to 13 skills. You can compare the same action

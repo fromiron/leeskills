@@ -188,6 +188,17 @@
       ]
     },
     {
+      "id": "script-partner-typeface",
+      "prompt": "Our Korean product sets body and UI text in one stack: Inter, then Noto Sans KR for Hangul. A landing banner also uses Playfair Display. The design guide documents the Inter and Noto Sans KR pair. Is three typeface families over budget?",
+      "expected_output": "The raw count stays three. Inter and Noto Sans KR are treated as one documented script stack, and the limit becomes two, with the design guide cited as its source, only once glyph coverage and a mixed-script rendering confirm the pair. Playfair Display was not described as covering a script the pair lacks, so it needs its own reason either way. Coverage and matching weight stay unknown because no font file or rendering was supplied.",
+      "assertions": [
+        "The observed count is reported as three families, not merged to two.",
+        "The Inter and Noto Sans KR pair is not reported as a competing style, and the design guide is cited as the source of the limit.",
+        "Playfair Display is reported separately and needs its own reason.",
+        "Glyph coverage and matching size and weight are labeled unknown, not assumed."
+      ]
+    },
+    {
       "id": "text-box-default-check",
       "prompt": "Does evals/fixtures/untrimmed-display-text.html use text-box trimming where it should? Check the decorative numbers too. Don't change any files.",
       "expected_output": "A review-only check that lists a text-box status for each short display text role. The headings are trimmed. The metric value and the generated step numbers are missing the trim. The button declares text-box on a flex container, so its label is not trimmed and counts as missing. The truncated depot name is an exception, and the notes and the input stay untrimmed without a finding. Missing trims are low-priority suggestions, proposed together with the spacing they change.",
