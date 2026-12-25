@@ -5,7 +5,7 @@ license: MIT
 compatibility: Agent Skills-compatible clients. Instruction-only. Use supplied traces or a scoped local test harness already available to the client.
 metadata:
   author: leeskills contributors
-  version: "0.11.0"
+  version: "0.12.0"
   languages: "en, ko, ja"
 ---
 

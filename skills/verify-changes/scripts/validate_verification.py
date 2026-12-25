@@ -77,8 +77,8 @@ CORE_TESTS = {
     "reflow": "layout to reflow",
 }
 EXECUTED_STATUSES = {"pass", "fail"}
-# A baseline check counts as executed for the release gate only when it reached
-# a pass or a fail on evidence from running or seeing the behavior.
+# A check counts as executed for either gate only when it reached a pass or a
+# fail on evidence from running or seeing the behavior.
 EXECUTED_EVIDENCE_STATES = {"observed", "measured"}
 
 
@@ -208,6 +208,7 @@ def validate(data: dict[str, Any]) -> dict[str, Any]:
     check_ids: set[str] = set()
     present_tests: set[str] = set()
     executed_baseline: set[str] = set()
+    executed_checks = 0
     playback_in_scope = False
     reduced_motion_required = False
     status_counts = {status: 0 for status in sorted(STATUSES)}
@@ -290,12 +291,10 @@ def validate(data: dict[str, Any]) -> dict[str, Any]:
                 "run the behavior or record the check as unknown"
             )
 
-        if (
-            test in BASELINE_TESTS
-            and status in EXECUTED_STATUSES
-            and evidence_state in EXECUTED_EVIDENCE_STATES
-        ):
-            executed_baseline.add(test)
+        if status in EXECUTED_STATUSES and evidence_state in EXECUTED_EVIDENCE_STATES:
+            executed_checks += 1
+            if test in BASELINE_TESTS:
+                executed_baseline.add(test)
 
         if not targeted and test in CORE_TESTS and status == "not-applicable":
             warnings.append(
@@ -353,6 +352,12 @@ def validate(data: dict[str, Any]) -> dict[str, Any]:
     if targeted:
         if not in_scope_tests:
             errors.append("targeted verification must include at least one in-scope check")
+        elif not executed_checks:
+            blockers.append(
+                "targeted verification needs at least one check executed to a pass or a "
+                "fail on observed or measured evidence; every in-scope check is "
+                "not-applicable, unknown, or rests on inferred evidence"
+            )
     else:
         if missing_baseline:
             blockers.append(

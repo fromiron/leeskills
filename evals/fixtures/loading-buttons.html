@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Workspace settings</title>
+  <style>
+    :root { --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-5: 24px; --border: #747b89; --text: #1f2430; --accent: #1d4ed8; }
+    body { font: 16px/1.5 system-ui, sans-serif; color: var(--text); margin: 0; padding: var(--space-5); }
+    main { display: grid; gap: var(--space-5); max-width: 28rem; }
+    h1, h2 { margin: 0; }
+    form { display: grid; gap: var(--space-3); }
+    input { font: inherit; min-height: 2.75rem; padding: 0 var(--space-3); border: 1px solid var(--border); border-radius: 8px; }
+
+    button { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); min-height: 2.75rem; padding: 0 var(--space-4); font: inherit; border: 1px solid var(--border); border-radius: 8px; background: #fff; color: var(--text); }
+    button.primary { border-color: var(--accent); background: var(--accent); color: #fff; }
+    button:focus-visible, input:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+    .actions { display: flex; justify-content: flex-end; gap: var(--space-2); }
+
+    .spinner { display: none; width: 1rem; height: 1rem; box-sizing: border-box; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: turn 800ms linear infinite; }
+    [aria-busy="true"] .spinner { display: block; }
+    @keyframes turn { to { rotate: 1turn; } }
+    @media (prefers-reduced-motion: reduce) { .spinner { animation-duration: 4s; } }
+
+    #invite[aria-busy="true"] .label { display: none; }
+
+    #export { width: 100%; }
+    #export .slot { display: grid; place-items: center; width: 1rem; height: 1rem; }
+    #export .slot > * { grid-area: 1 / 1; }
+    #export[aria-busy="true"] .icon { visibility: hidden; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Workspace settings</h1>
+
+    <form id="profile">
+      <label for="name">Workspace name</label>
+      <input id="name" name="name" value="Northside Print">
+      <div class="actions">
+        <button type="reset">Cancel</button>
+        <button type="submit" class="primary" id="save" aria-busy="false"><span class="label">Save changes</span><span class="spinner" aria-hidden="true"></span></button>
+      </div>
+    </form>
+
+    <section aria-labelledby="people-title">
+      <h2 id="people-title">People</h2>
+      <div class="actions">
+        <button type="button" id="copy">Copy invite link</button>
+        <button type="button" class="primary" id="invite" aria-busy="false"><span class="label">Send invites</span><span class="spinner" aria-hidden="true"></span></button>
+      </div>
+    </section>
+
+    <section aria-labelledby="export-title">
+      <h2 id="export-title">Data</h2>
+      <button type="button" id="export" aria-busy="false"><span class="slot" aria-hidden="true"><span class="icon">↓</span><span class="spinner"></span></span><span class="label">Export orders</span></button>
+    </section>
+
+    <p role="status" id="status"></p>
+  </main>
+  <script>
+    const messages = {
+      save: ["Saving changes…", "Changes saved."],
+      invite: ["Sending invites…", "Invites sent."],
+      export: ["Preparing the export…", "Export ready."],
+    };
+    function start(button) {
+      if (button.getAttribute("aria-busy") === "true") return;
+      const [working, done] = messages[button.id];
+      const status = document.getElementById("status");
+      button.setAttribute("aria-busy", "true");
+      status.textContent = working;
+      setTimeout(() => {
+        button.setAttribute("aria-busy", "false");
+        status.textContent = done;
+      }, 2000);
+    }
+    document.getElementById("profile").addEventListener("submit", (event) => {
+      event.preventDefault();
+      start(document.getElementById("save"));
+    });
+    document.getElementById("copy").addEventListener("click", (event) => {
+      const button = event.currentTarget;
+      button.textContent = "Copied";
+      document.getElementById("status").textContent = "Invite link copied.";
+      setTimeout(() => { button.textContent = "Copy invite link"; }, 2000);
+    });
+    for (const id of ["invite", "export"]) {
+      document.getElementById(id).addEventListener("click", (event) => start(event.currentTarget));
+    }
+  </script>
+</body>
+</html>

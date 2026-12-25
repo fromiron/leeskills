@@ -4,6 +4,81 @@ All notable changes are documented here.
 
 ## [Unreleased]
 
+## [0.12.0] - 2026-12-25
+
+Short display text is trimmed with `text-box` by default, and a button is
+expected to keep its size in every state. Several validators no longer pass a
+report that says more than its evidence, so a report or flow map that passed
+before can now be blocked. Read "Corrected verdicts" before you rerun one.
+
+### `text-box` trimming by default
+
+- `review-visuals` now trims short display text by default with
+  `text-box: trim-both cap alphabetic`: headings, control and badge labels,
+  text beside icons, and decorative text such as metric values, step numbers,
+  and avatar initials. Before, it recommended trimming only where uneven
+  spacing was already visible. Long-form body copy, truncated text, and
+  editable fields stay untrimmed, and a global reset is still rejected.
+- Typography reviews check whether each of those roles is trimmed and record
+  it as `trimmed`, `exception`, `missing`, or `unknown`. A missing trim is a
+  low-priority suggestion. Clipped glyphs, a reduced target size, or lost text
+  spacing are defects.
+- The visual budget accepts an optional `text_box_roles` array, and
+  `check_budget.py` checks it. A budget without the array keeps its status, and
+  the result reports `text_box.declared` as `false`.
+- `design-workflow`, `review-components`, and `verify-changes` follow the same
+  default. In an existing product, the trim is proposed together with the
+  spacing it changes.
+- Added `evals/fixtures/untrimmed-display-text.html`, an output eval, and
+  trigger queries in three languages. No client run is recorded for them.
+
+### Buttons keep their size
+
+- `review-components` now expects a button to keep the same width and height in
+  every state, including loading, success, and selected. It names the common
+  causes, such as a spinner added after the label or a label that changes from
+  `Copy` to `Copied`, and a fix for each that keeps the accessible name.
+- The `control-anchor-stability` test in `verify-changes` also covers buttons
+  that change size between states.
+- Added `evals/fixtures/loading-buttons.html`, an output eval, and trigger
+  queries in three languages. No client run is recorded for them.
+
+### Corrected verdicts
+
+A review of all 13 skills found results that said more than their evidence.
+Reports and maps that passed before can now be blocked:
+
+- `verify-changes`: a targeted report no longer passes when every in-scope
+  check is not applicable, unknown, or inferred. At least one check must reach a
+  pass or a fail on observed or measured evidence.
+- `map-flows`: runs are ordered by the instant they name, so a mix of UTC
+  offsets no longer hides a regression. When the recorded times cannot tell
+  which run is later, the unsuccessful result counts, for each step and for the
+  outcome. Impossible dates, times, and offsets are rejected.
+- `map-flows`: evidence from a design or a document no longer puts a transition
+  in the as-built layer, and a run measures route steps only in its own journey
+  and scenario. An unverified critical route is reported for every scenario, and
+  `unplanned-path` lists only paths the product is known to have.
+- `review-components`: a passing accessibility check on inferred evidence holds
+  readiness until the new optional `check_type` field says what it covers, unless
+  its name already has a recognized runtime word, which stays an error. The same
+  applies to a state whose name is not in ASCII letters, such as `키보드 포커스`.
+  An empty or missing name is an error.
+- `review-motion`: a retained pattern that names scroll hijacking must declare
+  `hijacks_scroll`. Before, "without scroll hijacking" failed as a hijack. Such
+  an inventory now exits `2` as invalid instead of `1`.
+- The `verify-changes` release eval no longer says that an accepted risk clears
+  a blocker.
+
+### Clearer guidance
+
+- `review-visuals` explains when two typefaces form one script stack, such as a
+  Latin face and its Hangul partner, and how to record it in the budget. The raw
+  family count does not change.
+- `audit-design` defines its four evidence labels.
+- `review-components`, `review-motion`, and `check-accessibility` keep validator
+  details in a reference that is read only for structured reports.
+
 ## [0.11.0] - 2026-12-22
 
 The catalog grows from 11 to 13 skills. You can compare the same action

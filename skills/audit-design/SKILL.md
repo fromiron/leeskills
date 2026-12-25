@@ -5,7 +5,7 @@ license: MIT
 compatibility: Agent Skills-compatible clients. Core workflow is instruction-only; optional Python 3.9+ scripts use the standard library and no network.
 metadata:
   author: leeskills contributors
-  version: "0.11.0"
+  version: "0.12.0"
   languages: "en, ko, ja"
 ---
 
@@ -66,12 +66,17 @@ Record anything not inspected.
 
 Use exactly:
 
-- `observed`
-- `measured`
-- `inferred`
-- `unknown`
+- `measured` — a value read by running a check on the artifact or its
+  rendering, such as a computed contrast ratio, a runtime position, or a count
+  a script took from the artifact;
+- `observed` — seen directly in the artifact, its source, a rendering, a
+  recording, or a keyboard or assistive-technology walk, without a numeric
+  reading;
+- `inferred` — reasoned from other evidence without seeing it directly;
+- `unknown` — not checked, or not verifiable from the supplied material.
 
-An inferred finding must state its supporting evidence. An unknown item receives
+A validator's or scorer's result describes the report, never the product. An
+inferred finding must state its supporting evidence. An unknown item receives
 no passing credit merely because it was not visible.
 
 ## Modes

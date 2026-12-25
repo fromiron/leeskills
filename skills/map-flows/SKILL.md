@@ -5,7 +5,7 @@ license: MIT
 compatibility: Agent Skills-compatible clients. Core workflow is instruction-only; optional Python 3.9+ scripts use the standard library and no network. Recording a run uses whatever browser or test tool the client already provides.
 metadata:
   author: leeskills contributors
-  version: "0.11.0"
+  version: "0.12.0"
   languages: "en, ko, ja"
 ---
 
@@ -90,8 +90,10 @@ describe a designed path as product behavior.
 
 The analysis keeps the layers apart as well: **intended** uses approved and
 proposed transitions and answers "does the design work"; **as-built** uses only
-transitions with evidence and answers "does the product work, as far as we
-know".
+transitions with evidence of the product itself, from code, a screen, the live
+product, or a run, and answers "does the product work, as far as we know". A
+design file or a document can support intent; it never puts a transition in the
+as-built layer.
 
 ## Choose a mode
 

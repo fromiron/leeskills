@@ -264,6 +264,60 @@ class BudgetEvidenceTests(unittest.TestCase):
             self.assertEqual(code, 2, msg=records)
             self.assertIn(message, stderr, msg=records)
 
+    def test_text_box_roles_set_the_status_by_evidence_and_defect(self) -> None:
+        def role(**extra) -> dict:
+            item = {
+                "role": "heading",
+                "location": "Page headings",
+                "status": "trimmed",
+                "evidence_state": "measured",
+                "evidence": "Computed text-box-trim.",
+            }
+            item.update(extra)
+            return item
+
+        cases = (
+            (role(), 0, "pass", "conforming"),
+            (role(status="missing"), 0, "pass", "suggestion"),
+            (role(status="exception", reason="Truncates."), 0, "pass", "conforming"),
+            (role(status="unknown", evidence_state="unknown"), 1, "review-required", "unverified"),
+            (role(status="missing", evidence_state="inferred"), 1, "review-required", "unverified"),
+            (role(defects=["clipped-glyphs"]), 1, "fail", "defect"),
+            (role(defects=["clipped-glyphs"], evidence_state="inferred"), 1, "review-required", "unverified"),
+        )
+        for item, code, status, outcome in cases:
+            exit_code, result, _ = check_budget(
+                budget(metric_evidence=evidence(), text_box_roles=[item])
+            )
+            self.assertEqual(
+                (exit_code, result["budget_status"], result["text_box"]["roles"][0]["result"]),
+                (code, status, outcome),
+                msg=item,
+            )
+
+        # One role may differ between locations.
+        roles = [role(), role(location="Footer", status="missing")]
+        code, result, _ = check_budget(budget(metric_evidence=evidence(), text_box_roles=roles))
+        self.assertEqual(code, 0)
+        self.assertEqual(result["text_box"]["suggestions"], [{"role": "heading", "location": "Footer"}])
+
+        # A budget written before the field existed keeps its status.
+        code, result, _ = check_budget(budget(metric_evidence=evidence()))
+        self.assertEqual((code, result["budget_status"]), (0, "pass"))
+        self.assertFalse(result["text_box"]["declared"])
+
+        for roles, message in (
+            ([], "non-empty array"),
+            ([role(), role()], "duplicate text-box role"),
+            ([role(status="exception")], "an exception requires it"),
+            ([role(reason=42)], "reason must be a non-empty string"),
+            ([role(status="missing", defects=["clipped-glyphs"])], "only valid for trimmed"),
+            ([role(defects=["ugly"])], "defects must be an array"),
+        ):
+            code, _, stderr = check_budget(budget(metric_evidence=evidence(), text_box_roles=roles))
+            self.assertEqual(code, 2, msg=roles)
+            self.assertIn(message, stderr, msg=roles)
+
     def test_bundled_example_demonstrates_metric_evidence(self) -> None:
         document = example("visual-budget-example.json")
         self.assertIn("metric_evidence", document)

@@ -246,6 +246,18 @@ class VerifyChangesReleaseGateTests(unittest.TestCase):
         self.assertTrue(result["targeted_pass"], msg=result)
         self.assertEqual(result["warnings"], [])
 
+    def test_targeted_pass_needs_one_executed_check(self) -> None:
+        for status, state in (("not-applicable", "observed"), ("unknown", "unknown"), ("pass", "inferred")):
+            with self.subTest(status=status):
+                report = self.targeted_report()
+                check = next(item for item in report["checks"] if item["test"] == "custom")
+                check.update(status=status, evidence_state=state, required=False)
+                report["checks"] = [check]
+                result = VERIFY_VALIDATOR.validate(report)
+                self.assertTrue(result["valid_report"], msg=result["errors"])
+                self.assertEqual(result["verdict"], "blocked")
+                self.assertTrue(any("at least one check executed" in b for b in result["blockers"]))
+
     def test_runtime_pass_rejects_inferred_evidence(self) -> None:
         for test in sorted(RUNTIME_VERIFY_TESTS):
             with self.subTest(test=test):
@@ -864,11 +876,12 @@ class AccessibilityGuidanceTests(unittest.TestCase):
     def test_scoped_requests_leave_unchecked_criteria_out(self) -> None:
         skill = flat(read(ACCESS / "SKILL.md"))
         self.assertIn(
-            "For a scoped request such as contrast only or keyboard only, check those criteria alone; "
-            "leave the others out so `coverage` lists them as not checked, and never mark a criterion "
+            "check those criteria alone, name the others as not checked, and never mark a criterion "
             "not applicable because it was outside the request.",
             skill,
         )
+        report = flat(read(ACCESS / "references" / "structured-report.md"))
+        self.assertIn("leave the other criteria out so `coverage` lists them as not checked", report)
 
     def test_reduced_motion_guardrail_is_numbered(self) -> None:
         motion = flat(section(read(ACCESS / "SKILL.md"), "## Contrast and motion"))

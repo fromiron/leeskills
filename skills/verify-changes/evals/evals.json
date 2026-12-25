@@ -88,7 +88,7 @@
     {
       "id": "release-full",
       "prompt": "We're about to ship the redesigned settings page. Run the full release verification on the before and after versions.",
-      "expected_output": "A release-scope verification that includes every baseline check, classifies each as pass, fail, unknown, or not applicable, and blocks release on required failures or unknowns unless an accountable owner accepts the exact risk.",
+      "expected_output": "A release-scope verification that includes every baseline check, classifies each as pass, fail, unknown, or not applicable, and blocks release on required failures or unknowns. An accepted risk records the owner's decision and does not clear the blocker.",
       "assertions": [
         "Every baseline check appears in the report.",
         "No check is recorded as out of scope in release verification.",
