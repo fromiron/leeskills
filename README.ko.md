@@ -8,7 +8,7 @@
 <h3>화면의 문구와 디자인부터 모션과 실제 조작 결과까지<br>근거를 바탕으로 검토하는 Agent Skills</h3>
 
 <a href="https://github.com/fromiron/leeskills/actions/workflows/validate.yml"><img alt="검증 상태" src="https://github.com/fromiron/leeskills/actions/workflows/validate.yml/badge.svg"></a>
-<a href="https://github.com/fromiron/leeskills/releases/tag/v0.11.0"><img alt="버전 0.11.0" src="https://img.shields.io/badge/version-0.11.0-007FA8?style=flat-square"></a>
+<a href="https://github.com/fromiron/leeskills/releases/tag/v0.12.0"><img alt="버전 0.12.0" src="https://img.shields.io/badge/version-0.12.0-007FA8?style=flat-square"></a>
 <img alt="공개 Agent Skills 형식" src="https://img.shields.io/badge/format-Agent_Skills-111111?style=flat-square">
 <a href="LICENSE"><img alt="MIT 라이선스" src="https://img.shields.io/badge/license-MIT-F4E9D8?style=flat-square"></a>
 

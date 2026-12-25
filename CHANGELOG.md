@@ -4,6 +4,13 @@ All notable changes are documented here.
 
 ## [Unreleased]
 
+## [0.12.0] - 2026-12-25
+
+Short display text is trimmed with `text-box` by default, and a button is
+expected to keep its size in every state. Several validators no longer pass a
+report that says more than its evidence, so a report or flow map that passed
+before can now be blocked. Read "Corrected verdicts" before you rerun one.
+
 ### `text-box` trimming by default
 
 - `review-visuals` now trims short display text by default with

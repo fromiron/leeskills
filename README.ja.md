@@ -8,7 +8,7 @@
 <h3>画面の文言やデザイン、動きから実際の操作結果まで<br>根拠に基づいてレビューする Agent Skills</h3>
 
 <a href="https://github.com/fromiron/leeskills/actions/workflows/validate.yml"><img alt="検証ステータス" src="https://github.com/fromiron/leeskills/actions/workflows/validate.yml/badge.svg"></a>
-<a href="https://github.com/fromiron/leeskills/releases/tag/v0.11.0"><img alt="バージョン 0.11.0" src="https://img.shields.io/badge/version-0.11.0-007FA8?style=flat-square"></a>
+<a href="https://github.com/fromiron/leeskills/releases/tag/v0.12.0"><img alt="バージョン 0.12.0" src="https://img.shields.io/badge/version-0.12.0-007FA8?style=flat-square"></a>
 <img alt="オープンな Agent Skills 形式" src="https://img.shields.io/badge/format-Agent_Skills-111111?style=flat-square">
 <a href="LICENSE"><img alt="MIT ライセンス" src="https://img.shields.io/badge/license-MIT-F4E9D8?style=flat-square"></a>
 
