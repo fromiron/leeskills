@@ -282,8 +282,13 @@ hypotheses checked for contrast unless the user or brief excludes it, and leave
 its adoption as an open decision. Report contrast or reflow as measured only
 after checking the rendered proposal.
 
-Where optical spacing at text edges is in scope, prefer targeted `text-box`
-trimming to negative margins and offsets, and never put it in a global reset.
+Trim short display text with `text-box: trim-both cap alphabetic` by default:
+headings, control and badge labels, text beside icons, and decorative text such
+as metric values and step numbers. Leave long-form body copy, truncated text,
+and editable fields untrimmed. Set it on the text element or its shared style,
+never in a global reset or on a flex or grid wrapper. In an existing product,
+propose it together with the spacing it changes; a missing trim is a
+low-priority suggestion.
 Keep clearance on text that clips or truncates, keep the interactive size of
 trimmed controls, and keep the layout correct where `text-box` is unsupported.
 Korean, Japanese, and fallback fonts have their own metrics, so judge them only

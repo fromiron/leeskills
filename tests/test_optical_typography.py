@@ -33,7 +33,7 @@ def section(text: str, heading: str) -> str:
 
 
 class OpticalTypographyGuidanceTests(unittest.TestCase):
-    def test_budget_rules_define_the_rule_and_its_four_guardrails(self) -> None:
+    def test_budget_rules_define_the_default_and_its_four_guardrails(self) -> None:
         rules = read(VISUALS / "references" / "budget-rules.md")
         typography = rules.split("## Type roles and typography context", 1)[1].split("\n## ", 1)[0]
         self.assertIn(HEADING, typography)
@@ -45,7 +45,9 @@ class OpticalTypographyGuidanceTests(unittest.TestCase):
             "does not apply to or propagate through flex, grid, or table formatting contexts",
             "Never set it in a global reset",
             "long-form body copy",
-            "Untrimmed text is not a defect by itself",
+            "Trim that space by default on short display text",
+            "Decorative and display text",
+            "Do not report untrimmed body copy, truncated text, or editable fields",
             "`overflow: hidden`",
             "ellipsis truncation",
             "Hangul, kana, and kanji",
@@ -62,6 +64,14 @@ class OpticalTypographyGuidanceTests(unittest.TestCase):
         self.assertIn(
             "](references/budget-rules.md#optical-typography-and-text-box-trimming)", skill
         )
+
+    def test_workflow_carries_the_default_without_the_visual_skill(self) -> None:
+        text = flat(read(ROOT / "skills" / "design-workflow" / "references" / "composition-map.md"))
+        for phrase in (
+            "Trim short display text with `text-box: trim-both cap alphabetic` by default",
+            "never in a global reset or on a flex or grid wrapper",
+        ):
+            self.assertIn(phrase, text)
 
     def test_component_rules_keep_target_size(self) -> None:
         rules = read(COMPONENTS / "references" / "contract-rules.md")
@@ -100,9 +110,18 @@ class OpticalTypographyGuidanceTests(unittest.TestCase):
         self.assertNotRegex(fixture, r"(?m)^\s*\*\s*\{[^}]*text-box")
         self.assertNotRegex(fixture, r'(?:src|href)=["\']https?://')
 
+    def test_default_check_fixture_covers_each_status(self) -> None:
+        fixture = read(ROOT / "evals" / "fixtures" / "untrimmed-display-text.html")
+        self.assertRegex(fixture, r"h1, h2 \{[^}]*text-box: trim-both cap alphabetic")
+        self.assertRegex(fixture, r"button \{ display: inline-flex[^}]*text-box: trim-both cap alphabetic")
+        # Only the headings and the flex button declare a trim.
+        self.assertEqual(fixture.count("text-box:"), 2)
+        self.assertRegex(fixture, r"\.depot \{[^}]*overflow: hidden")
+        self.assertNotRegex(fixture, r'(?:src|href)=["\']https?://')
+
     def test_evals_triggers_and_routing_cover_the_rule(self) -> None:
         visual_evals = {e["id"] for e in load_json(VISUALS / "evals" / "evals.json")["evals"]}
-        self.assertTrue({"optical-text-box-trim", "text-box-global-reset"} <= visual_evals)
+        self.assertTrue({"optical-text-box-trim", "text-box-default-check", "text-box-global-reset"} <= visual_evals)
         verify_evals = {e["id"]: e for e in load_json(VERIFY / "evals" / "evals.json")["evals"]}
         self.assertTrue({"verify-text-box-trim", "verify-text-box-global-reset"} <= set(verify_evals))
         # A prose review must not fail for lacking a structured-report test id.

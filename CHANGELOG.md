@@ -4,6 +4,27 @@ All notable changes are documented here.
 
 ## [Unreleased]
 
+### `text-box` trimming by default
+
+- `review-visuals` now trims short display text by default with
+  `text-box: trim-both cap alphabetic`: headings, control and badge labels,
+  text beside icons, and decorative text such as metric values, step numbers,
+  and avatar initials. Before, it recommended trimming only where uneven
+  spacing was already visible. Long-form body copy, truncated text, and
+  editable fields stay untrimmed, and a global reset is still rejected.
+- Typography reviews check whether each of those roles is trimmed and record
+  it as `trimmed`, `exception`, `missing`, or `unknown`. A missing trim is a
+  low-priority suggestion. Clipped glyphs, a reduced target size, or lost text
+  spacing are defects.
+- The visual budget accepts an optional `text_box_roles` array, and
+  `check_budget.py` checks it. A budget without the array keeps its status, and
+  the result reports `text_box.declared` as `false`.
+- `design-workflow`, `review-components`, and `verify-changes` follow the same
+  default. In an existing product, the trim is proposed together with the
+  spacing it changes.
+- Added `evals/fixtures/untrimmed-display-text.html`, an output eval, and
+  trigger queries in three languages. No client run is recorded for them.
+
 ## [0.11.0] - 2026-12-22
 
 The catalog grows from 11 to 13 skills. You can compare the same action

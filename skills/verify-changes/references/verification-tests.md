@@ -178,7 +178,8 @@ optical spacing at text edges changed:
 5. run applicable text-resize and user-applied text-spacing accessibility tests
    separately.
 
-When optical spacing or `text-box` trimming is in scope, also:
+When optical spacing or `text-box` trimming is in scope, including any change to
+headings, control labels, or decorative text, also:
 
 1. compare the rendered spacing and alignment at the affected text edges before
    and after the change;
@@ -191,7 +192,11 @@ When optical spacing or `text-box` trimming is in scope, also:
    `overflow: hidden`, `overflow: clip`, or ellipsis truncation;
 4. confirm that a browser without `text-box` support still renders the layout
    without breakage or spacing-token drift;
-5. confirm that trimmed controls keep their interactive target size.
+5. confirm that trimmed controls keep their interactive target size;
+6. confirm that the trim reaches the element that holds the text, not only a
+   flex or grid wrapper, and that body copy keeps its spacing. Report short
+   display text the change left untrimmed as a low-priority suggestion, not a
+   failure.
 
 The ideographic em box extends above cap height and below the alphabetic
 baseline, so a `cap alphabetic` trim can leave Hangul, kana, and ideograph ink
