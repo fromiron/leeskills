@@ -367,14 +367,16 @@ route is not by itself an improvement. Use the test id `journey-paths`.
 When a change touched a container that resizes during interaction—tabs,
 filters, segmented controls, chips, steppers, toggles, validation errors,
 loading states, or result lists—or the position, centering, or transition of
-such a container:
+such a container, or the label, icon, spinner, border, or weight a button shows
+in one of its states:
 
 1. identify the control people operate repeatedly and the edge it sits next
    to; that is the edge that must stay still;
 2. read the control's relevant coordinate before the state change—
    `getBoundingClientRect().top` for controls above changing content,
    `.bottom` for controls below it, `.left` or `.right` for a row whose labels
-   change width;
+   change width. For a button whose state changes, read its own `width` and
+   `height` as well as its neighbors' positions;
 3. trigger the state change through the real interaction and read the same
    coordinate again after layout and any transition have settled;
 4. pass only when the change is within `1px`, and fail when it is larger;
@@ -397,7 +399,7 @@ evidence.
 Report the file and line, the control that moved, the edge anchored and why,
 and the before and after coordinates. Mark the test not applicable when no
 container in scope changes size after it opens, such as a static confirmation
-dialog. Use the test id `control-anchor-stability`.
+dialog, and no button in scope changes what it shows between states. Use the test id `control-anchor-stability`.
 
 ## 24. Motion playback test
 

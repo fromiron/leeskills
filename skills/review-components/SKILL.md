@@ -1,6 +1,6 @@
 ---
 name: review-components
-description: Audits or defines reusable UI component and design-system contracts across design files, documentation, Storybook, code and live usage. Covers anatomy, variants, states, content, responsive and accessibility behavior, semantic token mapping, design-code parity and adoption. Use for component contracts, similar-looking controls, affordances, action hierarchy, visibility, grouping and controls that shift when a container or label resizes. Not for comparing outcomes of a shared action across callers, consolidating visual tokens, animation or reduced-motion decisions, a full accessibility audit or copying another design system's specifications.
+description: Audits or defines reusable UI component and design-system contracts across design files, documentation, Storybook, code and live usage. Covers anatomy, variants, states, content, responsive and accessibility behavior, semantic token mapping, design-code parity and adoption. Use for component contracts, similar-looking controls, affordances, action hierarchy, visibility, grouping, buttons that change size between states such as loading, and controls that shift when a container or label resizes. Not for comparing outcomes of a shared action across callers, consolidating visual tokens, animation or reduced-motion decisions, a full accessibility audit or copying another design system's specifications.
 license: MIT
 compatibility: Agent Skills-compatible clients. Core workflow is instruction-only; optional Python 3.9+ scripts use the standard library and no network.
 metadata:
@@ -108,7 +108,8 @@ Review the applicable dimensions:
 3. **Variants and sizes** — distinct communication or task roles.
 4. **States** — visual state, behavior, feedback, and accessible representation.
 5. **Interaction** — keyboard, pointer, touch, focus, timing, dismissal, and
-   whether controls stay in place when their container or labels change size.
+   whether controls stay in place when their container or labels change size. By
+   default, a button keeps its size in every state, including loading.
 6. **Content** — labels, length, localization, truncation, overflow, and errors.
 7. **Responsive behavior** — what changes and what information must remain.
 8. **Tokens** — semantic color, type, spacing, radius, elevation, and icon roles.
@@ -129,8 +130,8 @@ Review the applicable dimensions:
 Read [references/contract-rules.md](references/contract-rules.md) for the base
 contract rules (ownership, selection, anatomy, states, content, responsive and
 input behavior, semantic tokens, parity, and exceptions) before writing a
-contract or normalizing another system's component guidance. Read it also when
-controls beside a label move sideways as the label changes width, or when a
+contract or normalizing another system's component guidance. Read it also when a
+button changes size between states, when controls beside a label move sideways as the label changes width, or when a
 label trimmed with `text-box-trim` may shrink a control's target size. Read the
 conditional references only when their dimensions are in scope:
 

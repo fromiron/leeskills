@@ -25,6 +25,17 @@ All notable changes are documented here.
 - Added `evals/fixtures/untrimmed-display-text.html`, an output eval, and
   trigger queries in three languages. No client run is recorded for them.
 
+### Buttons keep their size
+
+- `review-components` now expects a button to keep the same width and height in
+  every state, including loading, success, and selected. It names the common
+  causes, such as a spinner added after the label or a label that changes from
+  `Copy` to `Copied`, and a fix for each that keeps the accessible name.
+- The `control-anchor-stability` test in `verify-changes` also covers buttons
+  that change size between states.
+- Added `evals/fixtures/loading-buttons.html`, an output eval, and trigger
+  queries in three languages. No client run is recorded for them.
+
 ### Corrected verdicts
 
 A review of all 13 skills found results that said more than their evidence.
