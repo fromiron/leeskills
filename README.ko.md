@@ -8,7 +8,7 @@
 <h3>화면의 문구와 디자인부터 모션과 실제 조작 결과까지<br>근거를 바탕으로 검토하는 Agent Skills</h3>
 
 <a href="https://github.com/fromiron/leeskills/actions/workflows/validate.yml"><img alt="검증 상태" src="https://github.com/fromiron/leeskills/actions/workflows/validate.yml/badge.svg"></a>
-<a href="https://github.com/fromiron/leeskills/releases/tag/v0.12.0"><img alt="버전 0.12.0" src="https://img.shields.io/badge/version-0.12.0-007FA8?style=flat-square"></a>
+<a href="https://github.com/fromiron/leeskills/releases/tag/v0.12.1"><img alt="버전 0.12.1" src="https://img.shields.io/badge/version-0.12.1-007FA8?style=flat-square"></a>
 <img alt="공개 Agent Skills 형식" src="https://img.shields.io/badge/format-Agent_Skills-111111?style=flat-square">
 <a href="LICENSE"><img alt="MIT 라이선스" src="https://img.shields.io/badge/license-MIT-F4E9D8?style=flat-square"></a>
 
@@ -20,13 +20,13 @@
 
 <br>
 
-leeskills는 코딩·디자인 에이전트에 영어, 한국어, 일본어로 쓸 수 있는 검토용
-스킬 13개를 더합니다. **`design-workflow`**에 작업을 설명하면 집중 스킬 12개
-중 필요한 것만 골라 씁니다. 각 집중 스킬은 단독으로도 쓸 수 있습니다.
+leeskills는 코딩·디자인 에이전트에서 영어, 한국어, 일본어로 사용할 수 있는
+검토용 스킬 13개를 제공합니다. **`design-workflow`**에 작업을 설명하면 분야별
+스킬 12개 중 필요한 것만 골라 실행합니다. 각 스킬은 단독으로도 쓸 수 있습니다.
 
 > [!NOTE]
-> 스킬은 눈앞의 결과물만 판단합니다. 누가 만들었는지, AI를 썼는지는 추측하지
-> 않고, 빈 곳을 지어낸 고객명이나 수치, 후기, 성과로 채우지 않습니다.
+> 스킬은 제공된 결과물을 검토합니다. 누가 만들었는지, AI를 사용했는지는
+> 추측하지 않습니다. 자료에 없는 고객명, 수치, 인용문, 성과도 지어내지 않습니다.
 
 ## 빠르게 시작하기
 
@@ -34,19 +34,20 @@ leeskills는 코딩·디자인 에이전트에 영어, 한국어, 일본어로 �
 npx skills add fromiron/leeskills
 ```
 
-공개 [`skills` CLI](https://skills.sh/docs/cli)가 이 GitHub 저장소를 가져와
-`skills/` 아래의 패키지를 설치합니다. npm 배포는 없습니다. 설치한 뒤에는 평소
-말하듯 요청하면 됩니다.
+[`skills` CLI](https://skills.sh/docs/cli)가 이 GitHub 저장소를 가져와
+`skills/` 아래의 패키지를 설치합니다. leeskills는 npm 패키지로 배포하지 않습니다.
+설치한 뒤에는 평소 말하듯 요청하면 됩니다.
 
 ```text
-이 랜딩 페이지를 design-workflow로 검토해 줘. 근거 없는 카피와 필요 없는 디자인을
-찾되, 제품의 말투와 중요한 기능, 접근성은 그대로 둬. 직접 확인한 내용과
-추정한 내용을 구분하고, 꼭 필요한 만큼만 고친 뒤 핵심 흐름을 다시 확인해 줘.
+이 랜딩 페이지를 design-workflow로 검토해 줘. 어느 제품에나 쓸 법한 문구,
+근거 없는 주장, 핵심 작업에 도움이 되지 않는 디자인 요소를 찾아 줘.
+제품의 말투와 필수 기능, 접근성은 유지해 줘. 직접 확인한 내용과 추정한 내용을
+구분하고, 꼭 필요한 만큼만 고친 뒤 핵심 흐름을 다시 확인해 줘.
 ```
 
 확인할 부분이 분명하면 해당 스킬을 바로 호출하세요. 예를 들어
-“`review-motion`으로 두 메뉴가 열리는 속도를 맞춰 줘. 미리보기 패널은
-더 멀리 움직이니 지금 속도를 유지해 줘.”라고 요청할 수 있습니다.
+“`review-motion`으로 두 메뉴가 열리는 데 걸리는 시간을 맞춰 줘.
+미리보기 패널은 더 멀리 움직이니까 전환 시간을 지금처럼 길게 유지해 줘.”라고 요청할 수 있습니다.
 
 `--list`로 목록을 확인하거나 `--skill`로 하나만 설치할 수 있습니다.
 
@@ -58,63 +59,65 @@ npx skills add fromiron/leeskills --skill compare-action-outcomes
 npx skills add fromiron/leeskills --skill verify-action-recovery
 ```
 
-전체 카탈로그를 설치하면 `design-workflow`에서 집중 스킬 12개를 모두
+전체 카탈로그를 설치하면 `design-workflow`에서 분야별 스킬 12개를 모두
 활용할 수 있습니다. 필요한 스킬을 직접 호출하거나 같은 상위 폴더에 있는
-패키지를 읽습니다. `design-workflow`만 있으면 검토 범위가 제한됩니다.
+스킬 패키지의 지침을 읽습니다.
+`design-workflow`만 있으면 검토 범위가 제한됩니다.
 빠진 스킬과 건너뛴 검사를 알리고, 점수·판정·토큰 페이지는 제공하지 않습니다.
 
 > [!TIP]
 > `anti-ai-slop` 같은 이전 이름으로 설치했다면 [이름 전환 안내](docs/skill-name-migration.md)를
-> 따르세요. 직접 수정한 내용을 보존하고, 구이름과 새 이름이 함께 등록되지 않게
+> 따르세요. 직접 수정한 내용을 보존하고, 이전 이름과 새 이름이 함께 등록되지 않게
 > 하는 절차입니다.
 
 ## 실제 결과물
 
-아래 스크린샷은 모두 [`examples/`](examples/README.md)의 예시 데이터를 번들
-스크립트로 실제 렌더링한 페이지입니다. 꾸며 낸 목업은 없습니다.
+아래는 저장소에 포함된 스크립트로 만든 페이지를 캡처한 화면입니다.
+토큰 제안서는 [예시 데이터](examples/README.md)로, 플로우 맵은
+[예제 앱의 지도와 실행 기록](evals/fixtures/flow-app/before/ux-flows/)으로 만들었습니다.
 
 ### 토큰 제안 방식 고르기
 
-디자인 토큰을 제안하기 전에 에이전트가 한 번 묻습니다. 프로젝트를 스스로
-분석할지, 몇 가지를 먼저 물어볼지. 질문은 하나의 질문 은행에서 평문으로
-나오므로 Claude Code, Codex 등 어떤 클라이언트에서도 똑같이 묻습니다.
+제안 방식을 지정하지 않았다면 에이전트가 먼저 어떤 방식으로 진행할지 묻습니다. 프로젝트 분석만으로
+제안할지, 몇 가지 질문에 대한 답변도 반영할지 선택하세요. Claude Code나 Codex
+등에서 같은 질문 목록을 사용할 수 있습니다.
 
 ```text
 1. 디자인 토큰 제안을 어떻게 진행할까요?
-   A. AI 자동 제안: 프로젝트를 분석해 바로 제안
-   B. 질의 기반 제안: 짧은 질문 4개에 먼저 답하기
+   A. AI에 프로젝트 분석과 토큰 제안 맡기기
+   B. 기본 질문에 먼저 답하기(최대 4개)
 
 나 › B
 
-1. 화면의 주된 색 계열은 무엇이 좋을까요?
+1. 화면의 강조색은 어떤 계열로 할까요?
    A. 파랑·남색
    B. 초록·청록
    C. 따뜻한 색(빨강·주황)
    D. AI에게 맡기기
    직접 입력: 다른 색 계열, 무채색, 또는 기존 브랜드 색
    (예: #0f766e, rgb(15, 118, 110), oklch(51.1% 0.086 186.4))
-… 화면 테마, 글꼴 스타일, 모서리 질문이 이어집니다 …
+… 화면 테마, 글꼴 스타일, 모서리의 둥근 정도를 묻는 질문이 이어집니다 …
 
 나 › 1 oklch(52% 0.17 255)  2C  3D  4B
 ```
 
 ### 한 페이지로 검토하는 제안서
 
-<img src=".github/assets/showcase/token-proposal-cover-ko.png" width="100%" alt="토큰 제안서 '병원 예약 서비스 토큰 (예시)'의 표지. 제안서의 파란 브랜드 색 위에 둥근 모서리와 간격 호를 그린 선, 작성일, 제안 방식, 상태가 있음">
+<img src=".github/assets/showcase/token-proposal-cover-ko.png" width="100%" alt="‘병원 예약 서비스의 디자인 토큰 (예시)’ 표지. 파란 배경에 모서리 반경과 간격을 선과 호로 표시했습니다. 예시 데이터로 만든 AI 자동 제안이며 아직 도입되지 않았습니다.">
 
-<sub>**브랜드 색으로 시작합니다.** 표지는 제안서의 첫 번째 브랜드 색으로 칠합니다. 글자는 제안서의 `primary-foreground`가 4.5:1에 이르면 그 색을, 아니면 흰색이나 먹색을 씁니다. 표지의 선 그림은 제안서의 radius와 간격 토큰으로 그립니다.</sub>
+<sub>**첫 번째 브랜드 색을 표지 배경에 씁니다.** `primary-foreground`와 배경의 대비가 4.5:1 이상이면 이 색을 글자에 쓰고, 기준에 못 미치면 흰색이나 검은색 계열을 씁니다. 선 그림에는 모서리 반경과 간격 토큰을 적용합니다.</sub>
 
-<img src=".github/assets/showcase/token-proposal-themes-ko.png" width="100%" alt="컬러 역할 섹션. 작은 예약 카드를 라이트와 다크 테마로 나란히 그렸고, 'primary' 단계가 보이는 동안 주요 버튼에 윤곽선이 표시되며, 옆에는 그 역할의 라이트·다크 원시 토큰이 있음">
+<img src=".github/assets/showcase/token-proposal-themes-ko.png" width="100%" alt="라이트·다크 테마의 예약 카드 두 장. ‘primary’에 해당하는 ‘예약하기’ 버튼에 테두리가 표시되고, 옆에는 테마별 색상 토큰 blue-700과 blue-300이 보입니다.">
 
-<sub>**모든 역할을 라이트와 다크로.** 컬러 역할을 스크롤하면, 제안서의 역할로만 칠한 작은 화면에서 지금 역할이 쓰이는 곳에 두 테마 모두 윤곽선이 표시됩니다. 모든 텍스트 조합과 포커스 링은 테마마다 대비를 검사합니다.</sub>
+<sub>**두 테마에서 색상별 쓰임을 비교합니다.** 색상 역할 목록을 스크롤하면 라이트·다크 테마의 미리보기에서 해당 색상이 쓰인 곳에 테두리가 표시됩니다. 각 테마에서 제안한 글자색과 배경색의 조합마다 대비를 검사하고 포커스 링의 대비도 확인합니다.</sub>
 
-<img src=".github/assets/showcase/token-proposal-type-ko.png" width="100%" alt="system-ui 서체 포스터. 프라이머리 라이트, 뉴트럴 라이트, 프라이머리 다크 표면마다 큰 'Aa', 글리프, 제목과 본문 견본, 굵기, 제공 방식, 라이선스, 컬러 램프를 따라 12px에서 48px까지 이어지는 타입 스케일이 있음">
+<img src=".github/assets/showcase/token-proposal-type-ko.png" width="100%" alt="배경색이 다른 system-ui 포스터 세 장. 글리프, 굵기, 제목과 본문 견본, 제공 방식과 라이선스 정보를 보여 줍니다. 아래에서는 글자 크기가 12px에서 48px까지 커집니다.">
 
-<sub>**포스터 시리즈로 보는 서체.** 서체마다 제안서의 표면 위에 글리프, 굵기, 제공 방식, 라이선스를 보여 줍니다. 아래의 타입 스케일은 실제 크기를 쓰고 실제 컬러 램프 단계를 따라 칠합니다.</sub>
+<sub>**포스터 시리즈로 보는 서체.** 각 포스터는 제안서의 배경색에 맞춰 서체의 글리프와 굵기를 보여 주고, 제공 방식과 라이선스를 안내합니다. 아래에서는 제안한 크기대로 글자를 표시하고 단계마다 배경색을 달리합니다.</sub>
 
-페이지 끝에는 라이트와 다크를 포함한 토큰이 CSS 사용자 정의 속성과 디자인
-토큰 JSON으로 나오고, 각각 복사 버튼이 있습니다. 같은 페이지를 직접
-렌더링해 보세요.
+페이지 하단에서 두 테마의 토큰을 CSS 사용자 정의 속성이나 디자인 토큰
+JSON으로 복사할 수 있습니다. 형식마다 복사 버튼이 있습니다. 다음 명령으로
+같은 페이지를 렌더링해 보세요.
 
 ```bash
 python skills/review-visuals/scripts/render_token_proposal.py examples/token-proposal-showcase.ko.json --output token-proposal.html
@@ -123,11 +126,11 @@ python skills/review-visuals/scripts/render_token_proposal.py examples/token-pro
 위 질문의 답변이 어떤 토큰에 반영됐는지 보려면
 `skills/review-visuals/assets/token-proposal-guided-example.json`을 렌더링하세요.
 
-### 범위를 아는 검증
+### 변경한 범위만 검증하기
 
-버튼 문구 하나를 바꾸면 변경 범위만 검증합니다. 바뀐 부분은 통과할 수
-있지만, 그것으로 제품 전체를 릴리스 가능하다고 판정하지는 않습니다. 아래는
-번들 검증기가 이 경우에 낸 출력 일부입니다.
+버튼 문구 하나를 바꾸면 그 영향을 받는 부분만 검증합니다. 이 검사를 통과해도
+제품 전체의 출시 가능 여부는 별도로 판단해야 합니다. 아래는 검증 스크립트가
+이 예시에서 출력한 결과의 일부입니다.
 
 ```json
 {
@@ -137,20 +140,20 @@ python skills/review-visuals/scripts/render_token_proposal.py examples/token-pro
 }
 ```
 
-### 여정을 지도로 그리고, 무엇이 확인됐는지 보기
+### 플로우 맵에서 검증된 단계 확인하기
 
-`map-flows`는 사용자가 여러 화면을 거쳐 목표에 이르는 과정을 지도 하나로
-관리합니다. 지도는 설계한 것과 제품에 대해 아는 것을 따로 기록합니다. 실행
-기록이 실제로 수행한 단계만 확인된 것으로 셉니다. 아래 화면은 함께 들어 있는
-픽스처 앱을 실제 브라우저에서 포인터와 키보드로 걸어 본 결과입니다.
+`map-flows`는 사용자가 여러 화면을 거쳐 목표에 이르는 과정을 하나의 플로우 맵으로
+정리합니다. 맵에는 설계한 경로와 제품에서 확인한 경로를 구분해 기록합니다.
+조건별 최신 실행 결과 중 하나라도 예상한 상태에 도달했다면 해당 단계를 검증된
+것으로 봅니다. 아래는 실제 브라우저에서 포인터와 키보드로 예제 앱을 조작한 결과입니다.
 
-<img src=".github/assets/showcase/flow-map-overview-ko.png" width="100%" alt="'Log a workout' 플로우 맵 페이지 윗부분. 실행 기록 4건, 전이 19개 중 7개 실행 확인, 검토한 리비전 flow-app-before, 실행으로 확인한 단계, 확인했으나 실행하지 않은 단계, 근거 없는 단계로 나뉜 근거 막대, 그리고 '목표에 도달할 수 없음'과 '복구할 수 없는 실패' 항목">
+<img src=".github/assets/showcase/flow-map-overview-ko.png" width="100%" alt="‘Log a workout’ 요약. flow-app-before의 실행 기록 4건으로 전이 19개 중 7개를 검증했습니다. 첫 두 항목은 ‘목표에 도달할 수 없음’과 ‘실패 후 복구 불가’입니다.">
 
-<sub>**얼마나 아는지 한눈에.** 막대는 실행으로 확인한 단계, 코드에서 보기만 한 단계, 근거가 없는 단계를 나눠 보여 줍니다. 다른 스킬이 판단할 항목에는 그 스킬이 적혀 있습니다.</sub>
+<sub>**검증 범위를 한눈에 볼 수 있습니다.** 막대그래프는 실행으로 검증한 단계, 자료에서 확인한 단계, 근거가 없는 단계를 구분해 보여 줍니다. 추가 검토가 필요한 항목에는 담당 스킬을 표시합니다.</sub>
 
-<img src=".github/assets/showcase/flow-map-diagram-ko.png" width="100%" alt="상태 카드로 그린 플로우 맵과 옆의 범례. 기본 경로가 먼저 나오고, 번호가 붙은 단계의 선 아래에 옅은 띠가 깔림. 각 줄은 동작이며 도착 상태, 조건, 그리고 '실행 확인', '확인만', '근거 없음', '막힘 · 키보드' 같은 상태 문구가 붙어 있고, 선의 시작점에 있는 ×는 일부 실행 기록이 통과하지 못한 단계를 나타냄">
+<img src=".github/assets/showcase/flow-map-diagram-ko.png" width="100%" alt="플로우 맵의 첫 네 카드와 범례. ‘실행 확인’, ‘자료 확인’, ‘근거 없음’, ‘막힘 · 키보드’ 등의 표시가 있습니다. 선 시작점의 ×는 일부 조건에서만 예상한 상태에 도달한 단계를 나타냅니다.">
 
-<sub>**카드는 상태, 줄은 동작입니다.** 기본 경로가 먼저 나오고, 그 단계마다 번호와 옅은 띠가 붙습니다. 오른쪽 선은 아래쪽 카드로, 왼쪽 선은 위쪽 카드로 이어집니다. 상태는 색만이 아니라 문구와 선 모양으로 표시합니다. 이 예에서는 포인터로는 "Add set"에 도달했지만 키보드로는 도달하지 못해, 선의 시작점에 ×가 붙었습니다.</sub>
+<sub>**카드는 상태를, 각 행은 동작을 나타냅니다.** 기본 경로가 먼저 나오고, 각 단계에는 번호와 옅은 띠가 표시됩니다. 오른쪽 선은 아래쪽 카드로, 왼쪽 선은 위쪽 카드로 이어집니다. 색상과 함께 문구와 선 모양으로 상태를 구분합니다. 이 예에서 ‘Add set’은 포인터로 선택할 수 있었지만 키보드로는 접근할 수 없어 선 시작점에 ×가 표시됩니다.</sub>
 
 같은 페이지를 직접 만들거나, 두 리비전을 비교해 보세요.
 
@@ -159,9 +162,9 @@ python skills/map-flows/scripts/render_flow.py evals/fixtures/flow-app/before/ux
 python skills/map-flows/scripts/compare_flows.py evals/fixtures/flow-app/before/ux-flows/log-workout.flow.json evals/fixtures/flow-app/after/ux-flows/log-workout.flow.json
 ```
 
-비교는 되던 것이 안 되게 된 경우만 회귀로 보고합니다. 운동 기록을 버리기 전에
-확인 단계가 생겨 경로가 길어진 것 같은 변화는 직접 판단할 변경으로 따로
-적습니다.
+두 버전을 비교할 때는 이전에 가능했던 작업을 더 이상 할 수 없는 경우만 회귀로
+보고합니다. 운동 기록을 버리기 전에 확인 단계가 추가돼 경로가 길어진 경우처럼
+판단이 필요한 변경 사항은 따로 표시합니다.
 
 ## 동작 방식
 
@@ -183,10 +186,10 @@ python skills/map-flows/scripts/compare_flows.py evals/fixtures/flow-app/before/
 [저장 예제](evals/fixtures/actions/paired-save.md)에서는 상단과 사이드 패널에서
 같은 양식으로 메모를 저장합니다. 두 경로 모두 화면에 새 메모가 하나 보입니다.
 
-1. [`compare-action-outcomes`](skills/compare-action-outcomes/SKILL.md)로 두 경로를 비교하면 사이드 패널에서만 응답이 끊겨 재시도 버튼이 나타납니다.
-2. [`verify-action-recovery`](skills/verify-action-recovery/SKILL.md)로 처리 기록을 보면 첫 요청은 응답이 끊기기 전에 이미 메모를 만들었습니다. 재시도로 한 건이 더 생겼습니다. 이 경우에는 다시 보내기 전에 첫 요청의 처리 결과를 조회해야 합니다.
+1. [`compare-action-outcomes`](skills/compare-action-outcomes/SKILL.md)로 두 경로를 비교하면 사이드 패널에서만 응답 대기 시간이 지나 재시도 버튼이 나타납니다.
+2. [`verify-action-recovery`](skills/verify-action-recovery/SKILL.md)로 처리 기록을 살펴보면 대기 시간이 지나기 전에 이미 첫 요청으로 메모 한 건이 저장됐고, 재시도로 한 건이 더 생겼습니다. 이 경우에는 재시도를 안내하기 전에 첫 요청의 처리 결과를 조회해야 합니다.
 
-### 같은 속도로 맞출 애니메이션은 무엇일까요?
+### 어떤 애니메이션에 같은 타이밍 토큰을 쓸까요?
 
 [메뉴 예제](evals/fixtures/motion-menus.html)의 두 메뉴는 모두 8px 움직이지만
 하나는 `160ms ease-out`, 다른 하나는 `320ms linear`로 열립니다.
@@ -199,23 +202,23 @@ python skills/map-flows/scripts/compare_flows.py evals/fixtures/flow-app/before/
 
 | 스킬 | 결과 |
 |---|---|
-| **`design-workflow`**<br>작업을 한 번에 요청 | 작업에 필요한 집중 스킬을 골라 하나로 정리한 결과 |
+| **`design-workflow`**<br>작업을 한 번에 요청 | 필요한 분야별 스킬을 골라 검토한 뒤 하나로 정리한 결과 |
 | **`audit-design`**<br>기존 결과물 진단 | 확인한 문제와 정리 순서, 요청하면 위험 점수까지 |
 | **`verify-content`**<br>출처가 뒷받침하는 주장 확인 | 출처가 연결된 콘텐츠 목록과 비어 있는 항목 |
 | **`plan-structure`**<br>콘텐츠 순서와 탐색 구조 결정 | 사용자 작업 기준의 구조와 제외한 대안 |
-| **`map-flows`**<br>여러 화면에 걸친 여정을 지도로 정리 | 설계와 제품 근거를 구분한 플로우 맵, 경로·복구·막다른 상태·회귀 분석, 요청하면 [렌더링한 지도](#실제-결과물) |
+| **`map-flows`**<br>여러 화면에 걸친 사용자 흐름 정리 | 설계한 경로와 제품에서 확인한 경로를 구분한 플로우 맵, 경로·복구·막다른 상태·회귀 분석, 요청하면 [렌더링한 플로우 맵](#실제-결과물) |
 | **`review-components`**<br>재사용 UI 규칙 정리 | 구조, 상태, 동작, 접근성, 담당 범위, 디자인과 코드의 차이 |
-| **`compare-action-outcomes`**<br>화면별 조작 결과 비교 | 같은 조건에서 같은 조작을 한 결과를 비교합니다. 읽기 전용 모드처럼 명시된 옵션으로 설명되는 차이만 제외합니다. |
-| **`verify-action-recovery`**<br>요청 반영과 복구 검증 | 응답 유실이나 취소 경합이 생긴 요청 한 건을 추적합니다. 사용자에게 보인 상태, 서비스 접수, 실제 반영 건수와 안전한 다음 행동을 확인합니다. |
+| **`compare-action-outcomes`**<br>같은 조작의 결과를 진입점별로 비교 | 같은 조건에서 같은 조작을 한 결과를 비교합니다. 읽기 전용 모드처럼 명시된 옵션으로 설명되는 차이만 제외합니다. |
+| **`verify-action-recovery`**<br>요청 반영과 복구 검증 | 응답을 받지 못했거나 처리 도중 취소 요청이 들어온 작업 한 건을 추적합니다. 화면 표시, 서비스 접수 여부, 실제 반영 결과를 시간순으로 대조하고 시도 횟수와 반영 건수를 따로 셉니다. 안전한 다음 조치도 제안합니다. |
 | **`review-visuals`**<br>시각 체계와 토큰 설계 | 시각 규칙, 반응형·타이포그래피·중첩 모서리 반경 검사, 요청하면 AI 분석이나 질문에 대한 답으로 만드는 [토큰 제안 페이지](#실제-결과물) |
-| **`edit-copy`**<br>제품 문구 다듬기 | 근거가 있고 제품 말투와 각 언어에 맞는 문구 |
+| **`edit-copy`**<br>제품 문구 다듬기 | 근거가 분명하고 제품의 말투와 각 언어의 특성에 맞는 구체적인 문구 |
 | **`review-motion`**<br>모션 타이밍과 연출 조율 | 역할별 속도·이징·등장 순서를 조율하고, 전환 중 입력과 동작 줄이기 설정을 따로 확인합니다. |
-| **`check-accessibility`**<br>접근성 기준별 점검 | 문서 구조, 키보드, 포커스, 리플로, 대비, 상태 검사와 확인하지 못한 항목 |
-| **`verify-changes`**<br>수정한 결과 확인 | 좁은 변경에는 변경 범위 검사, 릴리스 판단에는 삭제·확장·리플로·출처·핵심 작업 전체 검사 |
+| **`check-accessibility`**<br>접근성 기준별 점검 | 문서 구조, 키보드 탐색, 포커스, 리플로, 대비, 상태 메시지의 검사 결과와 확인하지 못한 항목 |
+| **`verify-changes`**<br>수정한 결과 확인 | 작은 변경은 영향을 받은 부분만 검증합니다. 릴리스 여부를 판단할 때는 삭제의 영향, 콘텐츠 증가, 리플로, 출처, 핵심 작업 등 필수 항목을 모두 점검합니다. |
 
-`verify-content`는 무엇을 말해도 되는지, `edit-copy`는 어떻게 말할지를
-정합니다. 카드나 그라디언트, 모션이 작업에 도움이 되거나 제품의 개성을
-드러내면서 접근성과 조작을 해치지 않으면 그대로 둡니다.
+`verify-content`는 출처가 어떤 주장을 뒷받침하는지 확인하고, `edit-copy`는 그 내용을
+어떻게 표현할지 정합니다. 카드나 그라디언트, 모션이 작업에 도움이 되거나 제품의
+개성을 드러내면서 접근성과 조작을 해치지 않으면 그대로 둡니다.
 
 <details>
 <summary><b>어떤 스킬이 요청에 맞을까요?</b></summary>
@@ -230,7 +233,7 @@ python skills/map-flows/scripts/compare_flows.py evals/fixtures/flow-app/before/
 | 가입 과정에서 어디가 막히는지 찾아 줘. | `map-flows` | 키보드로 진행할 수 없으면 `check-accessibility` |
 | 공통 대화상자의 상태를 정의해 줘. | `review-components` | 새 상태에 색상 토큰이 필요하면 `review-visuals` |
 | 상단과 사이드바의 이름 변경 결과를 비교해 줘. | `compare-action-outcomes` | 읽기 전용 옵션의 범위가 모호하면 `review-components` |
-| 응답이 끊겨 다시 보냈는데 두 건이 생겼는지 확인해 줘. | `verify-action-recovery` | 근거가 충분하면 여기서 마칩니다. 반영 건수를 확인할 수 없으면 미확인으로 남깁니다. |
+| 응답이 없어 다시 보냈는데 중복으로 저장됐는지 확인해 줘. | `verify-action-recovery` | 근거가 충분하면 여기서 마칩니다. 반영 건수를 확인할 수 없으면 미확인으로 남깁니다. |
 | 이 버튼 문구를 줄여 줘. | `edit-copy` | 수정 후 `verify-changes`로 해당 화면에서 바뀐 문구를 확인합니다. |
 
 </details>
@@ -241,7 +244,7 @@ python skills/map-flows/scripts/compare_flows.py evals/fixtures/flow-app/before/
 |---|---|
 | **검토** | 문제마다 위치, 근거, 최소 수정안, 확인 방법. 결과물 파일은 바꾸지 않습니다. |
 | **수정** | 실제 변경 후 최종 확인, 실행한 검사, 확인하지 못한 항목, 되돌리는 방법 |
-| **작은 초안 훑어보기** | `audit-design`의 quick pass. 점수나 출시 판정 없이 5개 이하로 추린 지적과 건너뛴 검사 목록 |
+| **작은 초안 훑어보기** | `audit-design`의 간단 검토(quick pass). 주요 문제 최대 5건과 생략한 검사 목록을 제공하며 점수나 출시 여부는 제시하지 않습니다. |
 
 검토 결과는 다음과 같은 형식입니다. 아래 내용은 형식을 보여 주기 위한 예시이며,
 실제 제품을 검토한 결과가 아닙니다.
@@ -258,11 +261,11 @@ Observed · 히어로 제목 · src/pages/index.html:14
 | 표시 | 뜻 |
 |---|---|
 | ![Observed](https://img.shields.io/badge/Observed-2E7D32?style=flat-square) | 제공된 문구, 화면, 마크업, 코드, 디자인 파일, 토큰에서 바로 확인한 내용 |
-| ![Measured](https://img.shields.io/badge/Measured-007FA8?style=flat-square) | 결정적인 테스트나 계산으로 나온 값 |
+| ![Measured](https://img.shields.io/badge/Measured-007FA8?style=flat-square) | 결과물이나 렌더링한 화면에서 직접 측정하거나 계산한 값 |
 | ![Inferred](https://img.shields.io/badge/Inferred-B26A00?style=flat-square) | 근거로 뒷받침되지만 직접 확인하지는 못한 내용 |
 | ![Unknown](https://img.shields.io/badge/Unknown-6E7781?style=flat-square) | 제공된 자료만으로는 알 수 없는 내용 |
 
-확인할 수 없는 내용은 확인할 수 없다고 적습니다. 다른 요청 예시와 데이터 예시는
+검증하지 못한 항목은 ‘Unknown’으로 표시합니다. 다른 요청 예시와 데이터 예시는
 [`examples/`](examples/README.md)에 있습니다.
 
 ## 설치 방법
@@ -319,18 +322,19 @@ skill-name/
 ├── SKILL.md      # 스킬 지침
 ├── references/   # 필요할 때 읽는 자료
 ├── assets/       # 스키마와 템플릿
-├── scripts/      # 선택형 반복 검사
+├── scripts/      # 필요할 때 실행하는 검사 스크립트
 └── evals/        # 트리거·출력 평가 항목
 ```
 
 - `SKILL.md`는 공개 Agent Skills의 frontmatter 필드만 사용합니다.
-- 판단 기준은 Markdown에 있습니다. 필수 필드나 파일 구조처럼 반복해서 확인할
-  수 있는 항목은 선택형 Python 3.9+ 스크립트가 검사합니다. 표준 라이브러리만
-  쓰고, 비대화형으로 실행되며, 네트워크에 연결하지 않습니다.
-- 트리거 평가 항목은 영어·한국어·일본어 예시와, 비슷해 보여도 호출되면 안 되는
-  예시를 함께 담습니다. [evals/](evals/README.md)에는 전체 카탈로그 라우팅 사례와
-  실행 기록 형식이 있습니다. 평가 항목이 다루는 범위를 확인할 뿐, 실제 클라이언트의
-  호출률을 측정하지는 않으며 아직 기록된 실행은 없습니다.
+- 판단 기준은 Markdown에 정리되어 있습니다. 필요하면 Python 3.9 이상에서
+  제공된 스크립트로 필수 필드와 파일 구조를 검사할 수 있습니다. 스크립트는
+  표준 라이브러리만 사용하며 사용자 입력이나 네트워크 연결이 필요 없습니다.
+- 영어·한국어·일본어로 된 트리거 평가 사례에는 비슷해 보여도 스킬을 호출하면
+  안 되는 요청이 포함되어 있습니다. [evals/](evals/README.md)에는 전체 카탈로그의
+  라우팅 사례와 실행 기록 형식이 있습니다. 저장소 검증에서는 평가 사례가 필요한
+  범위를 다루는지 확인합니다. 실제 클라이언트의 스킬 호출률은 측정하지 않으며
+  클라이언트 평가 실행 기록도 아직 없습니다.
 
 </details>
 
@@ -352,7 +356,7 @@ Python 3.9와 3.12로 같은 검사를 실행합니다. 스킬을 추가하기 �
 |---|---|
 | [아키텍처](docs/architecture.md) | 구성, 데이터 계약, 이식 범위 |
 | [통합](docs/integration.md) | 클라이언트 설정과 호출 방식 |
-| [이름 전환](docs/skill-name-migration.md) | 구이름·새 이름 대응표와 기존 설치본 전환 |
+| [이름 전환](docs/skill-name-migration.md) | 이전 이름과 새 이름의 대응표 및 기존 설치본 전환 방법 |
 | [평가](docs/evaluation.md) | 호출 측정, 결과 비교, 릴리스 기준 |
 | [디자인 기초](docs/design-foundations.md) | 스킬이 따르는 제품·디자인 원칙 |
 | [출처 노트](docs/source-notes.md) | 출처와 외부 지침을 다루는 방식 |

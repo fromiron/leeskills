@@ -190,7 +190,8 @@ def validate_evals(skill_dir: Path, skill_name: str, errors: list[str]) -> None:
             language = item.get("language")
             if not isinstance(trigger_id, str) or not TRIGGER_ID_RE.fullmatch(trigger_id):
                 errors.append(
-                    f"{prefix}: id must match en|ko|ja-positive|negative-N"
+                    f"{prefix}: id must match (en|ko|ja)-(positive|negative)-N, "
+                    "where N is a positive integer with no leading zeros"
                 )
             elif trigger_id in ids:
                 errors.append(f"{prefix}: duplicate id {trigger_id!r}")
@@ -489,7 +490,7 @@ def parse_args() -> argparse.Namespace:
         "--root",
         type=Path,
         default=repo_root(),
-        help="Repository root. Defaults to the parent of this script.",
+        help="Repository root. Defaults to the directory that contains the scripts folder.",
     )
     parser.add_argument(
         "--skip-script-help",

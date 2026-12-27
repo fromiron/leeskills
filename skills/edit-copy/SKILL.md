@@ -5,7 +5,7 @@ license: MIT
 compatibility: Agent Skills-compatible clients. Core workflow is instruction-only; optional Python 3.9+ scripts use the standard library and no network.
 metadata:
   author: leeskills contributors
-  version: "0.12.0"
+  version: "0.12.1"
   languages: "en, ko, ja"
 ---
 
@@ -25,10 +25,11 @@ final verification**. Include the actual diff or changed-file paths. A proposal
 is not an applied fix. Report checks actually run and their outcomes, unverified
 items, and how to undo your changes while preserving unrelated work.
 
-Verify through the intended user flow where available and state environment
-limits. Bundled report validators check declarations, not product behavior.
-Re-run affected checks after any later edit. Keep the delivery proportionate to
-the request; a small fix does not need a full report.
+When possible, follow the intended user flow to verify your findings or
+changes. Describe any limits of the test environment. Bundled report validators
+check declarations, not product behavior. Re-run affected checks after any
+later edit. Keep the delivery proportionate to the request; a small fix does
+not need a full report.
 
 ## Supplied material
 
@@ -220,11 +221,11 @@ such as a figure from an unsourced draft note, is `unknown`. In both cases
 Reason names `prohibited`.
 
 Edit directly only when the user asked for edits or a rewrite: apply the
-`correct` decisions and the rewrite requested, and list the remaining
-`suggest` decisions and unresolved claims separately for the user to accept.
-When the user asked for a review, or did not say, propose the changes and leave
-the files unchanged. Do not force the full template onto a simple copy-editing
-request.
+`correct` decisions and the rewrite requested, and list the remaining `suggest`
+decisions and unresolved claims separately for the user to accept. If the user
+requested a review or did not specify whether to apply edits, propose changes
+and leave the files unchanged. Do not force the full template onto a simple
+copy-editing request.
 
 ## Completion
 

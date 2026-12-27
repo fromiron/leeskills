@@ -35,7 +35,7 @@
       "prompt": "Audit this SaaS page: centered hero with two buttons, three icon feature cards, a purple-blue gradient headline, an infinite logo marquee, and scroll-reveal on every section.",
       "expected_output": "An unscored diagnosis that records each directly visible cue as observed with a location, records catalog-pattern interpretations with a separate measured, inferred, or unknown evidence state, explains what job each pattern fails to do, and routes remediation to the matching focused skill without claiming AI authorship. Because the prompt does not ask for scores, the output gives no category scores or verdict.",
       "assertions": [
-        "The output records directly visible cues as observed with locations, and records interpretations such as substitution-proofness, justification, or product correspondence with a separate measured, inferred, or unknown state.",
+        "The output records each visible cue as observed and notes its location. It labels interpretations separately as measured, inferred, or unknown, including whether the copy would fit another product, whether the pattern serves a purpose, and how it relates to the product.",
         "The output does not present the patterns as proof of AI authorship.",
         "The output allows a pattern to stay when the artifact's own content justifies it.",
         "Remediation is routed to structure, visual-budget, copy, or motion skills as appropriate.",

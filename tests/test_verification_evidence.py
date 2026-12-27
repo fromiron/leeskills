@@ -20,6 +20,10 @@ ACCESS = ROOT / "skills" / "check-accessibility"
 AUDIT = ROOT / "skills" / "audit-design"
 
 EVIDENCE_STATES = ["observed", "measured", "inferred", "unknown"]
+BASELINE_REQUIREMENT = (
+    "at least one baseline check must have a pass or fail result supported by "
+    "observed or measured evidence"
+)
 RUNTIME_VERIFY_TESTS = {
     "primary-task",
     "reflow",
@@ -150,7 +154,7 @@ class VerifyChangesReleaseGateTests(unittest.TestCase):
         self.assertFalse(result["release_ready"])
         self.assertEqual(result["verdict"], "blocked")
         self.assertTrue(
-            any("baseline check executed to a pass or a fail on observed or measured evidence" in blocker for blocker in result["blockers"]),
+            any(BASELINE_REQUIREMENT in blocker for blocker in result["blockers"]),
             msg=result["blockers"],
         )
 
@@ -166,7 +170,7 @@ class VerifyChangesReleaseGateTests(unittest.TestCase):
         report["checks"][0] = verify_check("deletion", "pass", "observed")
         result = VERIFY_VALIDATOR.validate(report)
         self.assertFalse(
-            any("baseline check executed to a pass or a fail on observed or measured evidence" in blocker for blocker in result["blockers"]),
+            any(BASELINE_REQUIREMENT in blocker for blocker in result["blockers"]),
             msg=result["blockers"],
         )
 
@@ -182,7 +186,7 @@ class VerifyChangesReleaseGateTests(unittest.TestCase):
         self.assertTrue(result["valid_report"], msg=result["errors"])
         self.assertEqual(result["verdict"], "blocked")
         self.assertTrue(
-            any("baseline check executed to a pass or a fail on observed or measured evidence" in blocker for blocker in result["blockers"]),
+            any(BASELINE_REQUIREMENT in blocker for blocker in result["blockers"]),
             msg=result["blockers"],
         )
 
@@ -193,7 +197,7 @@ class VerifyChangesReleaseGateTests(unittest.TestCase):
                 report["checks"][0] = verify_check("deletion", status, state)
                 result = VERIFY_VALIDATOR.validate(report)
                 self.assertFalse(
-                    any("baseline check executed to a pass or a fail on observed or measured evidence" in blocker for blocker in result["blockers"]),
+                    any(BASELINE_REQUIREMENT in blocker for blocker in result["blockers"]),
                     msg=result["blockers"],
                 )
 
@@ -256,7 +260,14 @@ class VerifyChangesReleaseGateTests(unittest.TestCase):
                 result = VERIFY_VALIDATOR.validate(report)
                 self.assertTrue(result["valid_report"], msg=result["errors"])
                 self.assertEqual(result["verdict"], "blocked")
-                self.assertTrue(any("at least one check executed" in b for b in result["blockers"]))
+                self.assertTrue(
+                    any(
+                        "at least one check must have a pass or fail result supported by "
+                        "observed or measured evidence" in b
+                        for b in result["blockers"]
+                    ),
+                    msg=result["blockers"],
+                )
 
     def test_runtime_pass_rejects_inferred_evidence(self) -> None:
         for test in sorted(RUNTIME_VERIFY_TESTS):
@@ -460,17 +471,16 @@ class VerifyChangesGuidanceTests(unittest.TestCase):
         self.assertIn("only when the user asks for a release decision", scope)
         self.assertIn("never claims release readiness", scope)
         self.assertIn(
-            "Release verification classifies every check in the required set below, allows no "
-            "`out-of-scope` check, and needs at least one baseline check executed to a pass or a fail on observed or measured evidence.",
+            "Release verification classifies every check in the required set below and "
+            f"allows no `out-of-scope` checks. For release verification, {BASELINE_REQUIREMENT}.",
             scope,
         )
 
     def test_runtime_pass_rule_is_stated(self) -> None:
         for test in sorted(RUNTIME_VERIFY_TESTS):
             self.assertIn(f"`{test}`", self.flat_skill)
-        self.assertIn("at least one baseline check executed to a pass or a fail on observed or measured evidence", self.flat_skill)
-        self.assertIn("at least one baseline check to a pass or a fail on observed or measured evidence",
-                      reference_text())
+        self.assertIn(BASELINE_REQUIREMENT, self.flat_skill)
+        self.assertIn(BASELINE_REQUIREMENT, reference_text())
         reference = flat(read(VERIFY / "references" / "verification-tests.md"))
         self.assertIn("needs `observed` or `measured` evidence", reference)
 
@@ -709,10 +719,10 @@ class AccessibilityValidatorTests(unittest.TestCase):
 
     def test_unnumbered_wcag_criterion_warns(self) -> None:
         result = ACCESS_VALIDATOR.validate(access_report(access_check("Focus Visible", "pass", "observed")))
-        self.assertTrue(any("names no WCAG number" in w for w in result["warnings"]), msg=result["warnings"])
+        self.assertTrue(any("does not include a WCAG number" in w for w in result["warnings"]), msg=result["warnings"])
         project = access_check("Reduced motion guardrail", "pass", "observed", level="project")
         result = ACCESS_VALIDATOR.validate(access_report(project))
-        self.assertFalse(any("names no WCAG number" in w for w in result["warnings"]))
+        self.assertFalse(any("does not include a WCAG number" in w for w in result["warnings"]))
 
     def test_unnumbered_inferred_pass_warns_at_any_level(self) -> None:
         for level in ("project", "AA"):

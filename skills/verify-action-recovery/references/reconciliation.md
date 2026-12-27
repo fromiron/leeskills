@@ -11,7 +11,7 @@ from lookups about it. The following examples depend on those contracts.
 | Evidence | What to check next |
 |---|---|
 | Rename rejected with 409 and a definitive revision mismatch | Stop pending confirmation. Read the latest title, retain the unsaved name and require explicit resolution. Replacing the original precondition with the latest revision silently discards the competing edit. |
-| Receipt lookup returns 404 after a locally blocked first send | Check whether the service guarantees non-acceptance and safe retry for that identity. Only under that guarantee test retry with the **same** logical ID and unchanged intent. Count effects after recovery. |
+| Receipt lookup returns 404 after a locally blocked first send | Check whether the service guarantees non-acceptance and safe retry for that identity. Test a retry only if the service provides that guarantee. Keep the **same** logical ID and the original intent. Count effects after recovery. |
 | Target lookup returns 404 and the contract confirms deletion | End recovery for that target. Preserve the draft and explain the missing target. Never recreate it implicitly. |
 | Receipt is absent from a lagging replica, expired or unavailable | Keep the outcome unknown. Check the authoritative operation history by original identity, including terminal jobs. Do not start a replacement. |
 | Operation accepted but the following read fails | Keep the receipt. Retry only the read within the bound. Acknowledgement does not necessarily establish completion. |

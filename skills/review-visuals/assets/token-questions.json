@@ -13,14 +13,24 @@
       "ja": "AかBで答えてください。"
     },
     "core_intro": {
-      "en": "To set the direction of the design tokens, please answer {count} short questions.",
-      "ko": "디자인 토큰 방향을 정하기 위해 짧은 질문 {count}개에 답해 주세요.",
-      "ja": "デザイントークンの方向を決めるため、短い質問{count}つに答えてください。"
+      "en": "To help shape the design tokens, please answer {count} short questions.",
+      "ko": "디자인 토큰을 정하는 데 필요한 질문 {count}개에 답해 주세요.",
+      "ja": "デザイントークンの方針を決めるため、次の{count}問にお答えください。"
+    },
+    "core_intro_1": {
+      "en": "To help shape the design tokens, please answer {count} short question.",
+      "ko": "디자인 토큰을 정하는 데 필요한 질문 {count}개에 답해 주세요.",
+      "ja": "デザイントークンの方針を決めるため、次の{count}問にお答えください。"
+    },
+    "answer_hint_options_only": {
+      "en": "Reply on one line (e.g. {example}).",
+      "ko": "한 줄로 답해 주세요(예: {example}).",
+      "ja": "1行でお答えください（例：{example}）。"
     },
     "answer_hint": {
-      "en": "Reply on one line, for example: {example}. To answer in your own words, write the question number followed by your answer.",
-      "ko": "한 줄로 답해 주세요. 예: {example}. 목록에 없으면 질문 번호 뒤에 직접 적어 주세요.",
-      "ja": "1行で答えてください。例：{example}。一覧にない場合は、質問の番号に続けて書いてください。"
+      "en": "Reply on one line (e.g. {example}). For questions marked “Or write your own,” you can write your answer after the question number.",
+      "ko": "한 줄로 답해 주세요(예: {example}). ‘직접 입력’이 있는 질문은 번호 뒤에 답을 직접 적어도 됩니다.",
+      "ja": "1行でお答えください（例：{example}）。「自由入力」とある質問では、番号の後に自由に回答を書けます。"
     },
     "follow_up_intro": {
       "en": "One more question:",
@@ -53,7 +63,7 @@
       "id": "approach",
       "stage": "approach",
       "prompt": {
-        "en": "How should the design token proposal be made?",
+        "en": "How would you like to choose your design tokens?",
         "ko": "디자인 토큰 제안을 어떻게 진행할까요?",
         "ja": "デザイントークンの提案をどう進めますか？"
       },
@@ -61,17 +71,17 @@
         {
           "id": "auto",
           "label": {
-            "en": "AI proposal: analyze the project and propose",
-            "ko": "AI 자동 제안: 프로젝트를 분석해 바로 제안",
-            "ja": "AI自動提案：プロジェクトを分析して提案"
+            "en": "Let the AI analyze the project and propose tokens",
+            "ko": "AI에 프로젝트 분석과 토큰 제안 맡기기",
+            "ja": "AIにプロジェクトの分析と提案を任せる"
           }
         },
         {
           "id": "guided",
           "label": {
-            "en": "Guided: answer 4 short questions first",
-            "ko": "질의 기반 제안: 짧은 질문 4개에 먼저 답하기",
-            "ja": "質問で決める：先に短い質問4つに答える"
+            "en": "Answer up to 4 initial questions",
+            "ko": "기본 질문에 먼저 답하기(최대 4개)",
+            "ja": "先に基本の質問に答える（最大4問）"
           }
         }
       ],
@@ -81,9 +91,9 @@
       "id": "color-family",
       "stage": "core",
       "prompt": {
-        "en": "Which color family should lead the interface?",
-        "ko": "화면의 주된 색 계열은 무엇이 좋을까요?",
-        "ja": "画面の主な色の系統はどれがよいですか？"
+        "en": "Which color family should the interface use for accents?",
+        "ko": "화면의 강조색은 어떤 계열로 할까요?",
+        "ja": "アクセントカラーにはどの系統の色を使いますか？"
       },
       "options": [
         {"id": "blue", "label": {"en": "Blue or navy", "ko": "파랑·남색", "ja": "青・紺"}},
@@ -92,7 +102,7 @@
         {"id": "delegate", "label": {"en": "Let the AI choose", "ko": "AI에게 맡기기", "ja": "AIに任せる"}}
       ],
       "custom": {
-        "en": "another hue, neutral, or an existing brand color such as #0f766e, rgb(15, 118, 110), or oklch(51.1% 0.086 186.4)",
+        "en": "a different hue, a neutral color, or an existing brand color such as #0f766e, rgb(15, 118, 110), or oklch(51.1% 0.086 186.4)",
         "ko": "다른 색 계열, 무채색, 또는 기존 브랜드 색(예: #0f766e, rgb(15, 118, 110), oklch(51.1% 0.086 186.4))",
         "ja": "ほかの色の系統、無彩色、または既存のブランドカラー（例：#0f766e、rgb(15, 118, 110)、oklch(51.1% 0.086 186.4)）"
       }
@@ -101,14 +111,14 @@
       "id": "theme",
       "stage": "core",
       "prompt": {
-        "en": "Which screen theme should the tokens support?",
-        "ko": "어떤 화면 테마를 지원할까요?",
-        "ja": "どの画面テーマに対応しますか？"
+        "en": "Which themes should the tokens support?",
+        "ko": "어떤 테마를 지원할까요?",
+        "ja": "どのテーマに対応しますか？"
       },
       "options": [
-        {"id": "light", "label": {"en": "Light screens", "ko": "밝은 화면", "ja": "明るい画面"}},
-        {"id": "dark", "label": {"en": "Dark screens", "ko": "어두운 화면", "ja": "暗い画面"}},
-        {"id": "both", "label": {"en": "Both light and dark", "ko": "밝은 화면과 어두운 화면 모두", "ja": "明るい画面と暗い画面の両方"}},
+        {"id": "light", "label": {"en": "Light theme", "ko": "라이트 테마", "ja": "ライトテーマ"}},
+        {"id": "dark", "label": {"en": "Dark theme", "ko": "다크 테마", "ja": "ダークテーマ"}},
+        {"id": "both", "label": {"en": "Both themes", "ko": "두 테마 모두", "ja": "両方のテーマ"}},
         {"id": "delegate", "label": {"en": "Let the AI choose", "ko": "AI에게 맡기기", "ja": "AIに任せる"}}
       ],
       "custom": null
@@ -119,12 +129,12 @@
       "prompt": {
         "en": "What typeface style fits the product?",
         "ko": "어떤 글꼴 스타일이 어울릴까요?",
-        "ja": "どの書体のスタイルが合いますか？"
+        "ja": "どんな書体が合いますか？"
       },
       "options": [
-        {"id": "system", "label": {"en": "System default (light, covers Korean and Japanese)", "ko": "시스템 기본 글꼴(가볍고 한글·일본어 지원)", "ja": "システム標準（軽く、韓国語・日本語に対応）"}},
+        {"id": "system", "label": {"en": "System fonts (Korean and Japanese support depends on the device)", "ko": "시스템 글꼴(한국어·일본어 지원은 기기에 따라 다름)", "ja": "システムフォント（韓国語・日本語への対応は端末によって異なります）"}},
         {"id": "sans", "label": {"en": "Clean sans-serif", "ko": "깔끔한 산세리프", "ja": "すっきりしたサンセリフ"}},
-        {"id": "serif", "label": {"en": "Serif for a reading or editorial tone", "ko": "읽기·에디토리얼 느낌의 세리프", "ja": "読み物らしいセリフ"}},
+        {"id": "serif", "label": {"en": "Serif for long-form or editorial content", "ko": "긴 글이나 잡지에 어울리는 세리프체", "ja": "記事や読み物に合うセリフ体"}},
         {"id": "delegate", "label": {"en": "Let the AI choose", "ko": "AI에게 맡기기", "ja": "AIに任せる"}}
       ],
       "custom": {
@@ -142,7 +152,7 @@
         "ja": "角はどのくらい丸くしますか？"
       },
       "options": [
-        {"id": "sharp", "label": {"en": "Square", "ko": "각지게", "ja": "角ばった形"}},
+        {"id": "sharp", "label": {"en": "Square", "ko": "각지게", "ja": "直角にする"}},
         {"id": "subtle", "label": {"en": "Slightly rounded", "ko": "약간 둥글게", "ja": "少し丸く"}},
         {"id": "rounded", "label": {"en": "Rounded", "ko": "둥글게", "ja": "丸く"}},
         {"id": "delegate", "label": {"en": "Let the AI choose", "ko": "AI에게 맡기기", "ja": "AIに任せる"}}
@@ -160,13 +170,13 @@
       "when": "The color-family answer mentions an existing brand color without giving its value.",
       "prompt": {
         "en": "What is the brand color value? Hex, rgb(), rgba(), or oklch() all work, for example #0f766e or oklch(51.1% 0.086 186.4).",
-        "ko": "브랜드 색 값은 무엇인가요? hex, rgb(), rgba(), oklch() 모두 됩니다. 예: #0f766e 또는 oklch(51.1% 0.086 186.4)",
-        "ja": "ブランドカラーの値は何ですか？hex、rgb()、rgba()、oklch() のどれでも構いません。例：#0f766e または oklch(51.1% 0.086 186.4)"
+        "ko": "브랜드 색상 값을 알려 주세요. hex, rgb(), rgba(), oklch() 중 편한 형식으로 적어 주세요. 예: #0f766e 또는 oklch(51.1% 0.086 186.4)",
+        "ja": "ブランドカラーの値を教えてください。16進数、rgb()、rgba()、oklch() のいずれかで入力できます。例：#0f766e または oklch(51.1% 0.086 186.4)"
       },
       "options": [],
       "custom": {
         "en": "a color value in hex, rgb(), rgba(), or oklch()",
-        "ko": "hex, rgb(), rgba(), oklch() 형식의 색 값",
+        "ko": "hex, rgb(), rgba(), oklch() 형식의 색상 값",
         "ja": "hex、rgb()、rgba()、oklch() 形式の色の値"
       }
     },
@@ -177,7 +187,7 @@
       "when": "The type-style answer names a specific font and the content languages are unknown.",
       "prompt": {
         "en": "Which languages will the interface show? The font has to cover them.",
-        "ko": "화면에 어떤 언어가 나오나요? 글꼴이 그 언어를 지원해야 합니다.",
+        "ko": "화면에 어떤 언어를 표시할까요? 선택한 글꼴이 해당 언어를 지원해야 합니다.",
         "ja": "画面に表示する言語は何ですか？フォントがその言語に対応している必要があります。"
       },
       "options": [],

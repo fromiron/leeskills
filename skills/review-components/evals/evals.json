@@ -4,7 +4,7 @@
     {
       "id": "button-design-code-drift",
       "prompt": "Our Figma button has default, hover, disabled, and loading variants. The React component has no loading prop and removes the focus outline. Audit the component contract before release.",
-      "expected_output": "A component contract audit that separates visual variants from runtime behavior, blocks release for missing focus-visible and required loading behavior, and assigns design-code drift with a verification plan.",
+      "expected_output": "A component contract audit distinguishes visual variants from runtime behavior. It blocks release because visible focus and the required loading behavior are missing, identifies who should resolve the discrepancies between design and code, and explains how to verify the fixes.",
       "assertions": [
         "Required and optional anatomy are distinguished.",
         "Focus-visible and loading are evaluated as behavior and accessibility contracts, not only visual states.",

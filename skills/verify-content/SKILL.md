@@ -5,7 +5,7 @@ license: MIT
 compatibility: Agent Skills-compatible clients. Core workflow is instruction-only; optional Python 3.9+ scripts use the standard library and no network.
 metadata:
   author: leeskills contributors
-  version: "0.12.0"
+  version: "0.12.1"
   languages: "en, ko, ja"
 ---
 
@@ -25,10 +25,11 @@ final verification**. Include the actual diff or changed-file paths. A proposal
 is not an applied fix. Report checks actually run and their outcomes, unverified
 items, and how to undo your changes while preserving unrelated work.
 
-Verify through the intended user flow where available and state environment
-limits. Bundled report validators check declarations, not product behavior.
-Re-run affected checks after any later edit. Keep the delivery proportionate to
-the request; a small fix does not need a full report.
+When possible, follow the intended user flow to verify your findings or
+changes. Describe any limits of the test environment. Bundled report validators
+check declarations, not product behavior. Re-run affected checks after any
+later edit. Keep the delivery proportionate to the request; a small fix does
+not need a full report.
 
 ## Supplied material
 
@@ -99,10 +100,10 @@ scoped inventory does not establish that the rest of the artifact is grounded.
    whether the inventory is full or scoped to a change.
 2. Extract atomic claims from every supplied source within that scope.
 3. Give each claim a stable ID and one status.
-4. Record the source location, confidence, `owner` when known, and `as_of`,
-   the date the source states or was checked (YYYY, YYYY-MM, or YYYY-MM-DD).
-   For a placeholder, record in `replacement` what must replace it and who
-   supplies it.
+4. Record the source location, confidence, `owner` when known, and `as_of`, the
+   date stated in the source or the date you checked it (YYYY, YYYY-MM, or
+   YYYY-MM-DD). For a placeholder, record in `replacement` what must replace it
+   and who supplies it.
 5. Group fact ids into `identity`, `offer`, `task_support`, `proof`,
    `constraints`, and `actions`; omit a group, or leave it empty, when the
    sources do not support it. Groups hold verified or inferred facts.
@@ -151,7 +152,7 @@ Produce:
 2. facts with status and provenance;
 3. contradictions, as text or linked to the conflicting fact ids;
 4. missing content;
-5. prohibited generation;
+5. content that must not be generated or published;
 6. safe claims, listed as the ids of verified or inferred facts;
 7. allowed placeholders for internal-only use, listed as the ids of
    placeholder facts;

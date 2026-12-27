@@ -2,7 +2,7 @@
   {
     "id": "en-positive-1",
     "language": "en",
-    "query": "Choose whether this portfolio should use a timeline, project index, or catalog from the user's retrieval task.",
+    "query": "Based on what users need to find, choose a timeline, project index, or catalog for this portfolio.",
     "should_trigger": true
   },
   {
@@ -38,7 +38,7 @@
   {
     "id": "ko-positive-1",
     "language": "ko",
-    "query": "사용자의 탐색 과제를 기준으로 이 포트폴리오를 타임라인·프로젝트 인덱스·카탈로그 중에서 선택해줘.",
+    "query": "사용자가 무엇을 찾으려는지에 따라 이 포트폴리오를 타임라인, 프로젝트 인덱스, 카탈로그 중 어떤 형식으로 구성할지 골라 줘.",
     "should_trigger": true
   },
   {
@@ -50,7 +50,7 @@
   {
     "id": "ko-negative-1",
     "language": "ko",
-    "query": "제공된 제품 사실을 사용해서 이 모호한 히어로 카피를 고쳐줘.",
+    "query": "제공한 제품 정보를 바탕으로 이 모호한 히어로 카피를 고쳐 줘.",
     "should_trigger": false
   },
   {

@@ -13,7 +13,7 @@
     {
       "id": "save-feedback",
       "prompt": "A save action moves a checkmark into view and also updates status text. Design the reduced-motion behavior.",
-      "expected_output": "Status text is preserved and the movement is reduced or replaced when motion is reduced.",
+      "expected_output": "When reduced motion is enabled, the status text stays visible and the movement is reduced or replaced.",
       "assertions": [
         "The confirmation is not removed.",
         "A static equivalent is documented."
@@ -79,7 +79,7 @@
     {
       "id": "menu-timing-coherence",
       "language": "ko",
-      "prompt": "Pinned와 Recent의 Actions 메뉴가 열리는 느낌이 달라. 소스만 보고 어느 쪽을 어떻게 맞추면 좋을지 알려 줘. 파일은 고치지 마.",
+      "prompt": "Pinned 섹션과 Recent 섹션에서 Actions 메뉴가 열리는 느낌이 달라. 소스만 보고 어느 쪽을 어떻게 맞추면 좋을지 알려 줘. 파일은 고치지 마.",
       "files": [
         "evals/fixtures/motion-menus.html"
       ],

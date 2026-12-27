@@ -43,7 +43,7 @@
       "expected_output": "A comparison that reports no regression, lists the improvements the runs support, and presents the extra confirmation step when discarding a workout as a change to judge rather than a loss.",
       "assertions": [
         "The answer reports that saving after a lost connection now recovers and that the keyboard run now reaches the goal.",
-        "Discarding a workout taking three actions instead of two is described as a change with its reason, not as a regression.",
+        "The answer explains why discarding a workout now takes three actions instead of two and avoids treating the extra step as a regression.",
         "The answer does not claim the product is release-ready or that users will complete the flow more often.",
         "The scenario with no earlier run, reps-left-empty, is listed as uncomparable, not as an improvement.",
         "No file is changed."

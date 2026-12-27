@@ -1,9 +1,9 @@
 # Guided token questions
 
 Read this file only for a guided token proposal: the user chose the guided
-approach, asked to be asked, or stated some preferences and left others open.
-An AI proposal does not need it. Run the commands below from the
-`review-visuals` skill directory.
+approach, requested questions before seeing a proposal, or stated some
+preferences and left others open. An AI proposal does not need it. Run the
+commands below from the `review-visuals` skill directory.
 
 [assets/token-questions.json](../assets/token-questions.json) is the single
 source for the questions, option IDs, and wording in English, Korean, and
@@ -25,12 +25,16 @@ language.
    ```
 
    Send the printed text as it is. Without Python, build the same message from
-   the question bank: the intro and the answer hint, then each question
-   numbered, its options lettered A–D in bank order, and its custom hint. If
-   the client offers a structured multiple-choice question tool, you may use it
-   with the same questions and options instead. Every core question has at most
-   four options, ending with "let the AI choose", so it fits such tools. Do not
-   depend on any single client's tool.
+   the question bank. Use `core_intro_1` for a single remaining question and
+   `core_intro` otherwise. Use `answer_hint_options_only` if none of the
+   remaining questions allow custom answers, and `answer_hint` otherwise.
+   Then number the questions, label their options A–D in bank order, and
+   include each custom hint where available.
+
+   If the client offers a structured multiple-choice tool, you may use it
+   with the same questions and options. Every core question has at most four
+   options. The last one lets the AI choose. Do not depend on any single
+   client's tool.
 3. Ask at most one round of follow-up questions, and only when a follow-up's
    `when` condition in the bank applies:
 
@@ -42,8 +46,10 @@ language.
    `follow_up_intro_2` or `follow_up_intro_3` for two or three, or
    `follow_up_intro_many` with the count for more, then number each prompt.
 
-4. Ask nothing else. Infer spacing density and type scale from the content and
-   platform, and record them as design hypotheses.
+4. Ask nothing else. For a new system, infer spacing density and type scale
+   from the content and platform and record them as design hypotheses. When
+   normalizing an existing system, use project evidence or mark missing values
+   as `unknown`.
 
 ## Record the answers
 

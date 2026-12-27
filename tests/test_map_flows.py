@@ -203,7 +203,7 @@ class FlowTests(unittest.TestCase):
         cases = {
             "not a declared state": lambda flow: flow["transitions"][0].update({"to": "nowhere"}),
             "undeclared fact": lambda flow: flow["transitions"][0].update({"requires": ["vip"]}),
-            "both required true and false": lambda flow: flow["transitions"][0].update(
+            "assigns conflicting values to 'signed-in' (true and false)": lambda flow: flow["transitions"][0].update(
                 {"requires": ["signed-in", "!signed-in"]}
             ),
             "duplicate transition id": lambda flow: flow["transitions"].append(copy.deepcopy(flow["transitions"][0])),
@@ -560,7 +560,7 @@ class FlowTests(unittest.TestCase):
             self.assertNotIn('role="img"', html)
         self.assertEqual(pages["en"], self.run_script("render_flow.py", str(BEFORE), "--language", "en").stdout)
         self.assertIn("BLOCKED · KEYBOARD", pages["en"])
-        self.assertIn("Hand to check-accessibility", pages["en"])
+        self.assertIn("Refer to check-accessibility for review", pages["en"])
         self.assertIn("막힘 · 키보드", pages["ko"])
         self.assertIn("ブロック・キーボード", pages["ja"])
 
@@ -571,6 +571,30 @@ class FlowTests(unittest.TestCase):
         defined = set(re.findall(r"\.([a-z][a-z0-9-]*)", style))
         used = {name for group in re.findall(r'class="([^"]+)"', pages["en"]) for name in group.split()}
         self.assertEqual(sorted(used - defined), [], msg="rendered classes missing from the template stylesheet")
+
+    def test_rendered_results_keep_blocked_and_diverged_inputs_distinct(self) -> None:
+        flow = sign_in_map()
+        blocked = self.run_for(
+            flow, [{"transition": "cart.pay", "result": "blocked", "landed": "cart", "evidence": "No response."}],
+            run="keyboard", outcome="blocked",
+        )
+        blocked["environment"]["input"] = "keyboard"
+        diverged = self.run_for(
+            flow, [{"transition": "cart.pay", "result": "diverged", "landed": "sign-in", "evidence": "Sign-in opened."}],
+            run="touch",
+        )
+        diverged["environment"]["input"] = "touch"
+        _, path = self.with_store(flow, [blocked, diverged])
+        for lang, short, long in (
+            ("en", "BLOCKED · KEYBOARD, DIVERGED · TOUCH", "Blocked · keyboard / Diverged · touch"),
+            ("ko", "막힘 · 키보드, 다른 상태로 전이 · 터치", "막힘 · 키보드 / 다른 상태로 전이 · 터치"),
+            ("ja", "ブロック・キーボード、別の状態に遷移・タッチ", "ブロック・キーボード／別の状態に遷移・タッチ"),
+        ):
+            html = self.run_script("render_flow.py", str(path), "--language", lang).stdout
+            mermaid = self.run_script("render_flow.py", str(path), "--language", lang, "--format", "mermaid").stdout
+            self.assertIn(short, html)
+            self.assertIn(long, html)
+            self.assertIn(f"[{long}]", mermaid)
 
     def test_page_strings_are_complete_in_every_language(self) -> None:
         bank = json.loads((SKILL / "assets" / "flow-page-strings.json").read_text(encoding="utf-8"))

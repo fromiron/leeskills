@@ -93,7 +93,7 @@
           },
           "evidence": {
             "type": "object",
-            "description": "Static evidence only. `measured` is never written here; it is earned by a recorded run that reaches the transition.",
+            "description": "Record only static evidence for a state. The analysis assigns `measured` to transitions verified by recorded runs.",
             "required": [
               "state"
             ],
@@ -195,7 +195,7 @@
               "type": "string",
               "pattern": "^!?[a-z0-9]+(?:-[a-z0-9]+)*$"
             },
-            "description": "Every literal must hold for the transition to be available. Prefix a fact with ! to require it false."
+            "description": "Every literal must hold for the transition to be available. Prefix a fact with ! to require it to be false."
           },
           "effects": {
             "type": "array",
@@ -203,12 +203,12 @@
               "type": "string",
               "pattern": "^!?[a-z0-9]+(?:-[a-z0-9]+)*$"
             },
-            "description": "Facts the transition sets true, or false with a ! prefix."
+            "description": "The transition sets each listed fact to true unless the fact starts with !, in which case it sets it to false."
           },
           "inputs": {
             "type": "integer",
             "minimum": 0,
-            "description": "Fields or choices the action asks the person to provide."
+            "description": "Number of fields to fill in or choices to make for this action."
           },
           "visibility": {
             "enum": [
@@ -228,7 +228,7 @@
           },
           "evidence": {
             "type": "object",
-            "description": "Static evidence only. `measured` is never written here; it is earned by a recorded run that reaches the transition.",
+            "description": "Record only static evidence here. The analysis assigns `measured` when a recorded run verifies this transition.",
             "required": [
               "state"
             ],
@@ -363,7 +363,7 @@
               "string",
               "null"
             ],
-            "description": "Id of the run accepted as the reference for comparison. Set only after explicit approval."
+            "description": "The ID of the run approved as the baseline for comparison. Set only after explicit approval."
           },
           "scenarios": {
             "type": "array",

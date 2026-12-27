@@ -3,7 +3,7 @@
   "map": "log-workout",
   "title": "Log a workout",
   "product": "Example workout log app (flow-app fixture)",
-  "scope": "From the Today screen to a saved workout, including discarding a workout. Sign-in, the exercise library, and history are out of scope.",
+  "scope": "The flow starts on the Today screen and covers saving or discarding a workout. Sign-in, the exercise library, and history are out of scope.",
   "facts": [
     {
       "id": "has-sets",
@@ -362,7 +362,7 @@
     {
       "id": "log-workout",
       "user": "A member logging sets between exercises, often with one hand",
-      "goal": "Log the sets of a workout and save it",
+      "goal": "Log sets and save the workout",
       "success_condition": "The summary screen lists the logged sets under “Workout saved”.",
       "entry": "today",
       "success": [
@@ -384,7 +384,7 @@
         },
         {
           "id": "reps-left-empty",
-          "description": "The person saves a set without entering reps.",
+          "description": "The user tries to save a set without entering the number of reps.",
           "facts": [
             "reps-missing"
           ]
@@ -409,7 +409,7 @@
     }
   ],
   "unknowns": [
-    "Touch input and screen readers were not exercised.",
-    "How often members save a workout without a connection is not known."
+    "Touch input and screen readers were not tested.",
+    "It’s unclear how often members try to save workouts offline."
   ]
 }

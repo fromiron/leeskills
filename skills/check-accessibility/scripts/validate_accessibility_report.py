@@ -227,16 +227,17 @@ def validate(data: dict[str, Any]) -> dict[str, Any]:
                 # number later in the text is handled by the rule below.
                 if not runtime:
                     warnings.append(
-                        f"{prefix}: criterion names no WCAG number and passes on inferred "
-                        "evidence, so the runtime pass rule cannot check it; start the "
-                        "criterion with its number, such as 2.3.3 Animation from "
-                        "Interactions for reduced motion, or record observed or measured "
-                        "evidence"
+                        f"{prefix}: the criterion does not include a WCAG number and "
+                        "passes on inferred evidence. The validator cannot tell whether "
+                        "runtime testing is required. Start the criterion with its "
+                        "number, such as 2.3.3 Animation from Interactions for reduced "
+                        "motion, or record observed or measured evidence"
                     )
             elif level in {"A", "AA", "AAA"}:
                 warnings.append(
-                    f"{prefix}: criterion names no WCAG number, so coverage and the runtime "
-                    "pass rule cannot read it"
+                    f"{prefix}: the criterion does not include a WCAG number. "
+                    "Add the number so the validator can track coverage and "
+                    "determine whether runtime testing is required"
                 )
         # A pass resting on absent or unknown evidence does not count as checked.
         evidence_known = evidence_state in EVIDENCE_STATES - {"unknown"}
@@ -261,8 +262,8 @@ def validate(data: dict[str, Any]) -> dict[str, Any]:
                     else "a passing check whose criterion names " + ", ".join(runtime)
                 )
                 errors.append(
-                    f"{prefix}: {subject} requires observed or measured evidence; run the "
-                    "behavior or record the check as unknown"
+                    f"{prefix}: {subject} requires observed or measured evidence. "
+                    "Test the behavior at runtime or mark the check as unknown"
                 )
 
         if status == "fail":

@@ -136,7 +136,7 @@ def evaluate(
         if item.get("installed_catalog") != expected_install:
             die(
                 f"{prefix}.installed_catalog must be {expected_install!r}, "
-                f"the install layout routing case {case_id} assumes"
+                f"the installation layout expected for routing case {case_id}"
             )
         status = item.get("status")
         if status not in ("executed", "not-run"):

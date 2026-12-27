@@ -38,7 +38,7 @@
       "decision": "reduce",
       "information_conveyed": true,
       "static_equivalent": true,
-      "reduced_motion_behavior": "Show the status text immediately without translation.",
+      "reduced_motion_behavior": "Show the status text immediately without moving it.",
       "verification": "Submit by keyboard and confirm status text is announced.",
       "evidence_state": "inferred"
     },
@@ -53,7 +53,7 @@
       "reduced_motion_behavior": "Change the height instantly; the top edge stays pinned.",
       "anchored_edge": "top",
       "protected_control": "Filter tabs",
-      "verification": "Read the active tab's getBoundingClientRect() before the switch, on each animation frame during the transition (for example with requestAnimationFrame; it includes transforms), and after it settles, with normal and reduced-motion preferences; the tab passes only if no reading moves more than 1px.",
+      "verification": "Track the tab that was active before the switch. Call getBoundingClientRect() before the switch and once the transition settles. Use requestAnimationFrame to repeat the measurement on each animation frame during the transition. The coordinates include transforms. Repeat with normal and reduced-motion preferences. The tab passes only if its position stays within 1px of its starting position in both modes.",
       "evidence_state": "inferred"
     },
     {
@@ -72,7 +72,7 @@
     }
   ],
   "unknowns": [
-    "Reduced-motion behavior of the save confirmation and the filter panel was read from CSS, not run.",
+    "We inferred the reduced-motion behavior of the save confirmation and filter panel from the CSS. We did not test either at runtime.",
     "The hero demo video was not checked with a flash analysis (WCAG 2.3.1)."
   ]
 }

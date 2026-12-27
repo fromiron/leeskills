@@ -35,8 +35,9 @@ The validator does not detect the language, so two cases are left to the author:
 
 - a runtime state named in another language with ASCII letters, such as
   `Clavier`;
-- a control anchor stability check whose name is not in English, which passes on
-  `observed` evidence like any other runtime check.
+- a control anchor stability check whose name the validator does not recognize.
+  Without `check_type`, the validator may accept `observed` evidence even
+  though the check requires `measured` evidence.
 
 Set `check_type` on both.
 

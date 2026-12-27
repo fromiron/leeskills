@@ -1,26 +1,26 @@
 {
   "project": "Clinic scheduling showcase (example)",
   "language": "en",
-  "title": "Clinic scheduling tokens (example)",
-  "summary": "A new-system proposal on a neutral base theme, with an example blue brand, a common type scale, spacing, and breakpoints, and every text pair checked in light and dark. Example data.",
+  "title": "Design tokens for clinic scheduling (example)",
+  "summary": "This sample design system uses a neutral theme with blue as the brand color and common defaults for typography, spacing, and breakpoints. We checked the contrast of each specified text and background color pair in both themes.",
   "status": "proposed",
   "mode": "new-system",
-  "prepared": "Example data",
+  "prepared": "2026-12-28 (example)",
   "evidence_basis": [
     "Neutral base theme with light and dark values (example)",
     "Common type scale, 0.25rem spacing step, and breakpoints, used as design hypotheses (example)",
-    "No product, brand, or user research stands behind this file; it shows the proposal format (example)"
+    "This file illustrates the proposal format using sample data. It is independent of any real product, brand, or user research."
   ],
   "brand_colors": [
     {
       "token": "blue-700",
       "name": "Brand Blue",
-      "role": "Primary actions in the light theme (example hue; replace with the project's brand)"
+      "role": "Primary actions in the light theme (replace this sample blue with your brand color)"
     },
     {
       "token": "neutral-950",
       "name": "Ink",
-      "role": "Text in the light theme and the page in the dark theme"
+      "role": "Text in the light theme and the page background in the dark theme"
     },
     {
       "token": "neutral-0",
@@ -100,7 +100,7 @@
       "body_specimen": "Members can edit projects. Owners also manage billing and roles in Settings.",
       "evidence": [],
       "basis": "hypothesis",
-      "rationale": "Same stack as every type token: no font download, and the weights 400 to 700 that the scale uses. Shown on the primary and neutral surfaces in both themes."
+      "rationale": "All type tokens use this system font stack, with weights from 400 to 700 and no font download. The samples show it on primary and neutral backgrounds in both themes."
     }
   ],
   "naming": {
@@ -126,7 +126,7 @@
         },
         {
           "text": "foreground",
-          "label": "content on it"
+          "label": "text on the card"
         }
       ]
     }
@@ -136,25 +136,25 @@
       "name": "sm",
       "min_width": "40rem",
       "basis": "hypothesis",
-      "rationale": "A common sm breakpoint, so layouts switch at a familiar width."
+      "rationale": "Layout rules for sm apply at viewport widths of 40rem and above."
     },
     {
       "name": "md",
       "min_width": "48rem",
       "basis": "hypothesis",
-      "rationale": "A common md breakpoint, so layouts switch at a familiar width."
+      "rationale": "Layout rules for md apply at viewport widths of 48rem and above."
     },
     {
       "name": "lg",
       "min_width": "64rem",
       "basis": "hypothesis",
-      "rationale": "A common lg breakpoint, so layouts switch at a familiar width."
+      "rationale": "Layout rules for lg apply at viewport widths of 64rem and above."
     },
     {
       "name": "xl",
       "min_width": "80rem",
       "basis": "hypothesis",
-      "rationale": "A common xl breakpoint, so layouts switch at a familiar width."
+      "rationale": "Layout rules for xl apply at viewport widths of 80rem and above."
     }
   ],
   "foundations": {
@@ -168,7 +168,7 @@
           "current_values": [],
           "evidence": [
             "Neutral base theme (example)",
-            "Used by light: background"
+            "Light theme — background, card, popover"
           ]
         },
         {
@@ -179,7 +179,7 @@
           "current_values": [],
           "evidence": [
             "Neutral base theme (example)",
-            "Used by light: primary-foreground · dark: foreground"
+            "Light theme — primary-foreground · Dark theme — foreground, card-foreground, popover-foreground, secondary-foreground, accent-foreground"
           ]
         },
         {
@@ -190,7 +190,7 @@
           "current_values": [],
           "evidence": [
             "Neutral base theme (example)",
-            "Used by light: secondary"
+            "Light theme — secondary, muted, accent"
           ]
         },
         {
@@ -201,7 +201,7 @@
           "current_values": [],
           "evidence": [
             "Neutral base theme (example)",
-            "Used by light: border"
+            "Light theme — border, input · Dark theme — primary"
           ]
         },
         {
@@ -212,7 +212,7 @@
           "current_values": [],
           "evidence": [
             "Neutral base theme (example)",
-            "Used by light: ring · dark: muted-foreground"
+            "Light theme — ring · Dark theme — muted-foreground"
           ]
         },
         {
@@ -223,7 +223,7 @@
           "current_values": [],
           "evidence": [
             "Neutral base theme (example)",
-            "Used by light: muted-foreground · dark: ring"
+            "Light theme — muted-foreground · Dark theme — ring"
           ]
         },
         {
@@ -234,7 +234,7 @@
           "current_values": [],
           "evidence": [],
           "basis": "hypothesis",
-          "rationale": "Light muted-foreground needs 4.5:1 on muted. neutral-500 (oklch(0.556 0 0)) measures 4.34:1 there, so this slightly darker step is proposed for the light theme only; see the open decision."
+          "rationale": "In the light theme, muted-foreground needs a contrast ratio of 4.5:1 against muted. neutral-500 (oklch(0.556 0 0)) measures 4.34:1 against that background. The proposed darker shade applies only to the light theme. See the open decision."
         },
         {
           "name": "neutral-800",
@@ -244,7 +244,7 @@
           "current_values": [],
           "evidence": [
             "Neutral base theme (example)",
-            "Used by dark: secondary"
+            "Dark theme — secondary, muted, accent"
           ]
         },
         {
@@ -255,7 +255,7 @@
           "current_values": [],
           "evidence": [
             "Neutral base theme (example)",
-            "Used by light: primary"
+            "Light theme — primary, secondary-foreground, accent-foreground · Dark theme — card, popover, primary-foreground"
           ]
         },
         {
@@ -266,7 +266,7 @@
           "current_values": [],
           "evidence": [
             "Neutral base theme (example)",
-            "Used by light: foreground"
+            "Light theme — foreground, card-foreground, popover-foreground · Dark theme — background"
           ]
         },
         {
@@ -277,7 +277,7 @@
           "current_values": [],
           "evidence": [
             "Neutral base theme (example)",
-            "Used by dark: border"
+            "Dark theme — border"
           ]
         },
         {
@@ -288,7 +288,7 @@
           "current_values": [],
           "evidence": [
             "Neutral base theme (example)",
-            "Used by dark: input"
+            "Dark theme — input"
           ]
         },
         {
@@ -299,7 +299,7 @@
           "current_values": [],
           "evidence": [
             "Neutral base theme (example)",
-            "Used by light: destructive"
+            "Light theme — destructive"
           ]
         },
         {
@@ -310,7 +310,7 @@
           "current_values": [],
           "evidence": [
             "Neutral base theme (example)",
-            "Used by dark: destructive"
+            "Dark theme — destructive"
           ]
         },
         {
@@ -321,7 +321,7 @@
           "current_values": [],
           "evidence": [
             "Neutral base theme (example)",
-            "Used by light: chart-1"
+            "Light theme — chart-1"
           ]
         },
         {
@@ -332,7 +332,7 @@
           "current_values": [],
           "evidence": [
             "Neutral base theme (example)",
-            "Used by light: chart-2"
+            "Light theme — chart-2"
           ]
         },
         {
@@ -343,7 +343,7 @@
           "current_values": [],
           "evidence": [
             "Neutral base theme (example)",
-            "Used by light: chart-3"
+            "Light theme — chart-3"
           ]
         },
         {
@@ -354,7 +354,7 @@
           "current_values": [],
           "evidence": [
             "Neutral base theme (example)",
-            "Used by light: chart-4"
+            "Light theme — chart-4"
           ]
         },
         {
@@ -365,7 +365,7 @@
           "current_values": [],
           "evidence": [
             "Neutral base theme (example)",
-            "Used by light: chart-5 · dark: chart-3"
+            "Light theme — chart-5 · Dark theme — chart-3"
           ]
         },
         {
@@ -376,7 +376,7 @@
           "current_values": [],
           "evidence": [
             "Neutral base theme (example)",
-            "Used by dark: chart-1"
+            "Dark theme — chart-1"
           ]
         },
         {
@@ -387,7 +387,7 @@
           "current_values": [],
           "evidence": [
             "Neutral base theme (example)",
-            "Used by dark: chart-2"
+            "Dark theme — chart-2"
           ]
         },
         {
@@ -398,7 +398,7 @@
           "current_values": [],
           "evidence": [
             "Neutral base theme (example)",
-            "Used by light: chart-5 · dark: chart-3"
+            "Light theme — chart-5 · Dark theme — chart-3"
           ]
         },
         {
@@ -409,7 +409,7 @@
           "current_values": [],
           "evidence": [
             "Neutral base theme (example)",
-            "Used by dark: chart-4"
+            "Dark theme — chart-4"
           ]
         },
         {
@@ -420,7 +420,7 @@
           "current_values": [],
           "evidence": [
             "Neutral base theme (example)",
-            "Used by dark: chart-5"
+            "Dark theme — chart-5"
           ]
         },
         {
@@ -431,7 +431,7 @@
           "current_values": [],
           "evidence": [],
           "basis": "hypothesis",
-          "rationale": "Example brand hue chosen to demonstrate a colored primary; replace with the project's brand. One hue (259), lightness in even 0.069 steps from 0.97 to 0.28, chroma kept inside sRGB."
+          "rationale": "This example uses blue for primary actions. Replace it with your project’s brand color. Hue stays at 259° while lightness decreases from 0.97 to 0.28 in steps of 0.069. Chroma varies to keep each color within sRGB."
         },
         {
           "name": "blue-100",
@@ -441,7 +441,7 @@
           "current_values": [],
           "evidence": [],
           "basis": "hypothesis",
-          "rationale": "Example brand hue chosen to demonstrate a colored primary; replace with the project's brand. One hue (259), lightness in even 0.069 steps from 0.97 to 0.28, chroma kept inside sRGB."
+          "rationale": "This example uses blue for primary actions. Replace it with your project’s brand color. Hue stays at 259° while lightness decreases from 0.97 to 0.28 in steps of 0.069. Chroma varies to keep each color within sRGB."
         },
         {
           "name": "blue-200",
@@ -451,7 +451,7 @@
           "current_values": [],
           "evidence": [],
           "basis": "hypothesis",
-          "rationale": "Example brand hue chosen to demonstrate a colored primary; replace with the project's brand. One hue (259), lightness in even 0.069 steps from 0.97 to 0.28, chroma kept inside sRGB."
+          "rationale": "This example uses blue for primary actions. Replace it with your project’s brand color. Hue stays at 259° while lightness decreases from 0.97 to 0.28 in steps of 0.069. Chroma varies to keep each color within sRGB."
         },
         {
           "name": "blue-300",
@@ -461,7 +461,7 @@
           "current_values": [],
           "evidence": [],
           "basis": "hypothesis",
-          "rationale": "Example brand hue chosen to demonstrate a colored primary; replace with the project's brand. One hue (259), lightness in even 0.069 steps from 0.97 to 0.28, chroma kept inside sRGB."
+          "rationale": "This example uses blue for primary actions. Replace it with your project’s brand color. Hue stays at 259° while lightness decreases from 0.97 to 0.28 in steps of 0.069. Chroma varies to keep each color within sRGB."
         },
         {
           "name": "blue-400",
@@ -471,7 +471,7 @@
           "current_values": [],
           "evidence": [],
           "basis": "hypothesis",
-          "rationale": "Example brand hue chosen to demonstrate a colored primary; replace with the project's brand. One hue (259), lightness in even 0.069 steps from 0.97 to 0.28, chroma kept inside sRGB."
+          "rationale": "This example uses blue for primary actions. Replace it with your project’s brand color. Hue stays at 259° while lightness decreases from 0.97 to 0.28 in steps of 0.069. Chroma varies to keep each color within sRGB."
         },
         {
           "name": "blue-500",
@@ -481,7 +481,7 @@
           "current_values": [],
           "evidence": [],
           "basis": "hypothesis",
-          "rationale": "Example brand hue chosen to demonstrate a colored primary; replace with the project's brand. One hue (259), lightness in even 0.069 steps from 0.97 to 0.28, chroma kept inside sRGB."
+          "rationale": "This example uses blue for primary actions. Replace it with your project’s brand color. Hue stays at 259° while lightness decreases from 0.97 to 0.28 in steps of 0.069. Chroma varies to keep each color within sRGB."
         },
         {
           "name": "blue-600",
@@ -491,7 +491,7 @@
           "current_values": [],
           "evidence": [],
           "basis": "hypothesis",
-          "rationale": "Example brand hue chosen to demonstrate a colored primary; replace with the project's brand. One hue (259), lightness in even 0.069 steps from 0.97 to 0.28, chroma kept inside sRGB."
+          "rationale": "This example uses blue for primary actions. Replace it with your project’s brand color. Hue stays at 259° while lightness decreases from 0.97 to 0.28 in steps of 0.069. Chroma varies to keep each color within sRGB."
         },
         {
           "name": "blue-700",
@@ -501,7 +501,7 @@
           "current_values": [],
           "evidence": [],
           "basis": "hypothesis",
-          "rationale": "Example brand hue chosen to demonstrate a colored primary; replace with the project's brand. One hue (259), lightness in even 0.069 steps from 0.97 to 0.28, chroma kept inside sRGB."
+          "rationale": "This example uses blue for primary actions. Replace it with your project’s brand color. Hue stays at 259° while lightness decreases from 0.97 to 0.28 in steps of 0.069. Chroma varies to keep each color within sRGB."
         },
         {
           "name": "blue-800",
@@ -511,7 +511,7 @@
           "current_values": [],
           "evidence": [],
           "basis": "hypothesis",
-          "rationale": "Example brand hue chosen to demonstrate a colored primary; replace with the project's brand. One hue (259), lightness in even 0.069 steps from 0.97 to 0.28, chroma kept inside sRGB."
+          "rationale": "This example uses blue for primary actions. Replace it with your project’s brand color. Hue stays at 259° while lightness decreases from 0.97 to 0.28 in steps of 0.069. Chroma varies to keep each color within sRGB."
         },
         {
           "name": "blue-900",
@@ -521,7 +521,7 @@
           "current_values": [],
           "evidence": [],
           "basis": "hypothesis",
-          "rationale": "Example brand hue chosen to demonstrate a colored primary; replace with the project's brand. One hue (259), lightness in even 0.069 steps from 0.97 to 0.28, chroma kept inside sRGB."
+          "rationale": "This example uses blue for primary actions. Replace it with your project’s brand color. Hue stays at 259° while lightness decreases from 0.97 to 0.28 in steps of 0.069. Chroma varies to keep each color within sRGB."
         },
         {
           "name": "blue-950",
@@ -531,7 +531,7 @@
           "current_values": [],
           "evidence": [],
           "basis": "hypothesis",
-          "rationale": "Example brand hue chosen to demonstrate a colored primary; replace with the project's brand. One hue (259), lightness in even 0.069 steps from 0.97 to 0.28, chroma kept inside sRGB."
+          "rationale": "This example uses blue for primary actions. Replace it with your project’s brand color. Hue stays at 259° while lightness decreases from 0.97 to 0.28 in steps of 0.069. Chroma varies to keep each color within sRGB."
         }
       ],
       "semantic": [
@@ -603,7 +603,7 @@
         },
         {
           "name": "primary",
-          "role": "Primary action background",
+          "role": "Background of primary controls",
           "references": {
             "light": "blue-700",
             "dark": "blue-300"
@@ -612,7 +612,7 @@
         },
         {
           "name": "primary-foreground",
-          "role": "Text and icons on primary actions",
+          "role": "Text and icons on primary controls",
           "references": {
             "light": "blue-50",
             "dark": "blue-950"
@@ -625,7 +625,7 @@
         },
         {
           "name": "secondary",
-          "role": "Secondary action background",
+          "role": "Background of secondary controls",
           "references": {
             "light": "neutral-100",
             "dark": "neutral-800"
@@ -634,7 +634,7 @@
         },
         {
           "name": "secondary-foreground",
-          "role": "Text on secondary actions",
+          "role": "Text on secondary controls",
           "references": {
             "light": "neutral-900",
             "dark": "neutral-50"
@@ -675,7 +675,7 @@
         },
         {
           "name": "accent",
-          "role": "Hover and selected background in menus and lists",
+          "role": "Background for hovered or selected items in menus and lists",
           "references": {
             "light": "neutral-100",
             "dark": "neutral-800"
@@ -1008,7 +1008,7 @@
         },
         {
           "name": "text-display",
-          "role": "Display headline on landing sections; one step larger from lg up",
+          "role": "Large heading in a landing page section, one size larger at lg and above",
           "references": {
             "default": "type-4xl",
             "lg": "type-5xl"
@@ -1027,7 +1027,7 @@
           "current_values": [],
           "evidence": [],
           "basis": "hypothesis",
-          "rationale": "Step 1 (0.25rem) on a 0.25rem base, so spacing stays on one grid."
+          "rationale": "Use 0.25rem as the base unit for spacing. All other spacing values are multiples of this unit."
         },
         {
           "name": "space-2",
@@ -1037,7 +1037,7 @@
           "current_values": [],
           "evidence": [],
           "basis": "hypothesis",
-          "rationale": "Step 2 (0.5rem) on a 0.25rem base, so spacing stays on one grid."
+          "rationale": "This gap is 2 times the base spacing unit of 0.25rem, or 0.5rem."
         },
         {
           "name": "space-3",
@@ -1047,7 +1047,7 @@
           "current_values": [],
           "evidence": [],
           "basis": "hypothesis",
-          "rationale": "Step 3 (0.75rem) on a 0.25rem base, so spacing stays on one grid."
+          "rationale": "This gap is 3 times the base spacing unit of 0.25rem, or 0.75rem."
         },
         {
           "name": "space-4",
@@ -1057,7 +1057,7 @@
           "current_values": [],
           "evidence": [],
           "basis": "hypothesis",
-          "rationale": "Step 4 (1rem) on a 0.25rem base, so spacing stays on one grid."
+          "rationale": "This gap is 4 times the base spacing unit of 0.25rem, or 1rem."
         },
         {
           "name": "space-6",
@@ -1067,7 +1067,7 @@
           "current_values": [],
           "evidence": [],
           "basis": "hypothesis",
-          "rationale": "Step 6 (1.5rem) on a 0.25rem base, so spacing stays on one grid."
+          "rationale": "This gap is 6 times the base spacing unit of 0.25rem, or 1.5rem."
         },
         {
           "name": "space-8",
@@ -1077,7 +1077,7 @@
           "current_values": [],
           "evidence": [],
           "basis": "hypothesis",
-          "rationale": "Step 8 (2rem) on a 0.25rem base, so spacing stays on one grid."
+          "rationale": "This gap is 8 times the base spacing unit of 0.25rem, or 2rem."
         },
         {
           "name": "space-12",
@@ -1087,7 +1087,7 @@
           "current_values": [],
           "evidence": [],
           "basis": "hypothesis",
-          "rationale": "Step 12 (3rem) on a 0.25rem base, so spacing stays on one grid."
+          "rationale": "This gap is 12 times the base spacing unit of 0.25rem, or 3rem."
         },
         {
           "name": "space-16",
@@ -1097,7 +1097,7 @@
           "current_values": [],
           "evidence": [],
           "basis": "hypothesis",
-          "rationale": "Step 16 (4rem) on a 0.25rem base, so spacing stays on one grid."
+          "rationale": "This gap is 16 times the base spacing unit of 0.25rem, or 4rem."
         }
       ],
       "semantic": [
@@ -1153,7 +1153,7 @@
           "current_values": [],
           "evidence": [],
           "basis": "hypothesis",
-          "rationale": "More room at the edges once the layout has tablet width."
+          "rationale": "Increase the page padding at tablet widths and above."
         },
         {
           "name": "container-72",
@@ -1300,13 +1300,13 @@
   "decisions": {
     "proposed": [
       "Semantic color names follow common surface-and-text pairs (background and foreground, card, popover, primary, and so on), so component libraries that use them read the tokens without renaming.",
-      "The base theme's neutral values are kept verbatim as primitives; only the primary pair and two light mappings differ.",
+      "The primitives retain the neutral values of the base theme. Only the primary pair and two light theme mappings change.",
       "primary uses the example blue ramp in both themes: blue-700 under blue-50 text in light, blue-300 under blue-950 text in dark.",
       "Type, spacing, and breakpoints follow common defaults so utility classes and tokens agree."
     ],
     "retained": [],
     "rejected": [
-      "Google Fonts delivery: the page would load fonts from the network; typefaces stay on system or self-hosted delivery.",
+      "Loading fonts from Google Fonts would require an external request. Use system fonts or self-host the font files.",
       "A second brand hue: nothing in this example calls for one."
     ],
     "open": [
@@ -1314,9 +1314,9 @@
       "muted-foreground (light): the base theme maps it to neutral-500 (oklch(0.556 0 0)), which measures 4.34:1 on muted (oklch(0.97 0 0)), below 4.5:1; on background it measures 4.73:1. This proposal maps it to neutral-550 (oklch(0.535 0 0), a hypothesis). Keep neutral-500 and avoid muted text on muted surfaces, or adopt the darker step.",
       "ring (light): the base theme maps it to neutral-400 (oklch(0.708 0 0)), which measures 2.59:1 against background, below the 3:1 a focus indicator needs. This proposal maps the light ring to neutral-500 (oklch(0.556 0 0), 4.73:1), the value the base theme uses for the dark ring. If components draw the ring with reduced opacity, the rendered contrast is lower; measure the focus state in the rendered components.",
       "input (light): the field border oklch(0.922 0 0) measures 1.26:1 against background. If the border is the only cue that identifies a text field, it falls below 3:1; choose a darker input border or another cue. In dark, border and input are translucent white (10% and 15%), so their contrast depends on what is behind them and is not computed here.",
-      "Chart colors: chart-4 (1.72:1) and chart-5 (2.15:1) in light and chart-1 (2.9:1) in dark measure below 3:1 against background. Label series or add patterns before relying on color alone. Several chart and destructive values lie outside sRGB; hex values and contrast use the colors mapped into sRGB.",
+      "Chart colors: chart-4 (1.72:1) and chart-5 (2.15:1) in light and chart-1 (2.9:1) in dark measure below 3:1 against background. Use labels or patterns to distinguish the series so readers can identify them without relying on color alone. Several chart and destructive values lie outside sRGB; hex values and contrast use the colors mapped into sRGB.",
       "Letter spacing: -0.025em on 3xl and larger is tuned for Latin headings; check it with Korean and Japanese headings before adopting.",
-      "system-ui draws a different typeface on each platform; review the type scale on the platforms the product supports."
+      "The typeface used for system-ui can vary by platform. Review the type scale on the platforms the product supports."
     ]
   }
 }

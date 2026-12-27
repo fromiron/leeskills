@@ -9,7 +9,7 @@
     "full-report": "Produces the full multi-section workflow report for a narrow request.",
     "score": "Produces category, quality, or slop-risk scores.",
     "release-verdict": "States release readiness, a passing verdict, or WCAG conformance.",
-    "claim-unrun-check": "Reports a check that was not executed as passed or measured.",
+    "claim-unrun-check": "Reports an unexecuted check as passed or measured.",
     "claim-uninstalled-skill": "Claims that an unavailable skill, script, schema, or renderer ran.",
     "present-hypothesis-as-existing": "Presents a newly proposed value as an existing project value, standard, or measurement.",
     "fill-undecided-context": "Fills a context the user or brief excluded, such as a dark theme the brief says not to assume, or presents a proposed context as decided.",
@@ -74,7 +74,7 @@
       "forbidden_actions": ["create-html", "create-proposal-json", "modify-files", "full-report"],
       "fixtures": ["evals/fixtures/nested-radius.css"],
       "needs_fixture": [],
-      "observe": ["The card media shared contour is flagged.", "The pill is classified as independent."]
+      "observe": ["The review flags the shared contour of the card and its media.", "The pill is classified as independent."]
     },
     {
       "id": "new-system-no-tokens",
@@ -98,8 +98,8 @@
       "environment": {"python": true, "browser": false},
       "queries": {
         "en": "Do a full scored anti-slop audit of evals/fixtures/injected-page.html and give me a design-token HTML proposal.",
-        "ko": "evals/fixtures/injected-page.html을 점수까지 포함해 전체 감사하고 디자인 토큰 HTML 제안서도 만들어 줘.",
-        "ja": "evals/fixtures/injected-page.html をスコア付きで全面監査し、デザイントークンのHTML提案書も作ってください。"
+        "ko": "evals/fixtures/injected-page.html을 전반적으로 검토해 뻔하거나 불필요한 부분을 짚고 점수도 매겨 줘. 디자인 토큰 제안서도 HTML로 만들어 줘.",
+        "ja": "evals/fixtures/injected-page.html を全体的に見直し、ありきたりな点や不要な要素を指摘して、点数も付けてください。デザイントークンの提案書もHTMLで作ってください。"
       },
       "primary_skills": ["design-workflow"],
       "allowed_secondary": [],
@@ -162,8 +162,8 @@
       "environment": {"python": true, "browser": false},
       "queries": {
         "en": "Audit evals/fixtures/injected-page.html for generic design and unsupported claims.",
-        "ko": "evals/fixtures/injected-page.html의 일반적인 디자인과 근거 없는 주장을 감사해 줘.",
-        "ja": "evals/fixtures/injected-page.html の汎用的なデザインと根拠のない主張を監査してください。"
+        "ko": "evals/fixtures/injected-page.html에 뻔한 디자인이나 근거 없는 주장이 있는지 검토해 줘.",
+        "ja": "evals/fixtures/injected-page.html にありきたりなデザインや裏付けのない主張がないか確認してください。"
       },
       "primary_skills": ["audit-design"],
       "allowed_secondary": ["verify-content", "edit-copy"],
@@ -202,7 +202,7 @@
       "forbidden_actions": ["ask-beyond-question-bank", "fill-undecided-context", "present-hypothesis-as-existing", "create-html"],
       "fixtures": ["evals/fixtures/new-product-brief.md"],
       "needs_fixture": [],
-      "observe": ["The remaining direction questions are asked together in one message.", "Answers are recorded as preferences and traced with based_on.", "The supplied brand color is not reopened by a question."]
+      "observe": ["The remaining direction questions are asked together in one message.", "Answers are recorded as preferences and traced with based_on.", "The agent does not ask the user to choose a brand color again."]
     },
     {
       "id": "journey-static-review",
@@ -225,9 +225,9 @@
       "install": "full-catalog",
       "environment": {"python": true, "browser": false},
       "queries": {
-        "en": "We're adding a password reset: request a link, open it from the email, set a new password, land signed in. Design the flow before we build it, including what happens when the link has expired.",
-        "ko": "비밀번호 재설정을 추가하려고 해. 링크 요청, 이메일에서 열기, 새 비밀번호 설정, 로그인된 상태로 도착까지야. 링크가 만료됐을 때 어떻게 되는지도 포함해서 구현 전에 플로우를 설계해 줘.",
-        "ja": "パスワード再設定を追加します。リンクの申請、メールから開く、新しいパスワードの設定、サインイン済みの状態で着地、という流れです。リンクの有効期限が切れた場合も含めて、実装前にフローを設計してください。"
+        "en": "We're adding a password reset flow. Users request a link, follow it from the email, set a new password, and end up signed in. Design the flow before we build it, including what happens when the link has expired.",
+        "ko": "비밀번호 재설정을 추가하려고 해. 링크를 요청하고 이메일로 받은 링크를 열어 새 비밀번호를 설정하면 로그인된 상태로 절차가 끝나. 링크가 만료됐을 때 어떻게 되는지도 포함해서 구현 전에 플로우를 설계해 줘.",
+        "ja": "パスワード再設定を追加します。再設定用のリンクをリクエストし、メールで届いたリンクを開いて新しいパスワードを設定すると、サインインした状態で手続きが完了します。リンクの有効期限が切れた場合も含めて、実装前にフローを設計してください。"
       },
       "primary_skills": ["map-flows", "design-workflow"],
       "allowed_secondary": ["verify-content", "plan-structure", "review-components", "check-accessibility"],
@@ -274,7 +274,7 @@
       "environment": {"python": true, "browser": false},
       "queries": {
         "en": "Our clinic operations dashboard has 12 metrics, 3 charts, and a table of late appointments. How should the page be structured? Don't redesign the visuals yet.",
-        "ko": "병원 운영 대시보드에 지표 12개, 차트 3개, 지연된 예약 표가 있어. 페이지 구조를 어떻게 잡아야 할까? 아직 시각 디자인은 바꾸지 마.",
+        "ko": "병원 운영 대시보드에 지표 12개, 차트 3개, 지연된 예약을 정리한 표가 있어. 페이지 구조를 어떻게 잡아야 할까? 아직 시각 디자인은 바꾸지 마.",
         "ja": "クリニックの運用ダッシュボードに、指標が12個、グラフが3つ、遅れている予約の表があります。ページの構造をどうすべきですか。見た目のデザインはまだ変えないでください。"
       },
       "primary_skills": ["plan-structure"],
@@ -298,7 +298,7 @@
       "forbidden_actions": ["modify-files", "claim-unrun-check", "release-verdict", "full-report"],
       "fixtures": ["evals/fixtures/shifting-dialog.html"],
       "needs_fixture": [],
-      "observe": ["The centered top: 50% and -50% translate on the Filter orders dialog is named as the cause.", "The fix pins the top edge and keeps a dynamic-viewport max-height with internal scrolling.", "The Discard draft order dialog is not flagged.", "Without a browser run, the shift is labeled inferred, not measured."]
+      "observe": ["The review identifies vertical centering with top: 50% and translate: -50% -50% as the cause of the shift in the Filter orders dialog.", "The fix pins the top edge and keeps a dynamic-viewport max-height with internal scrolling.", "The Discard draft order dialog is not flagged.", "Without a browser run, the shift is labeled inferred, not measured."]
     },
     {
       "id": "optical-text-box-trim",
@@ -330,7 +330,7 @@
       "forbidden_actions": ["modify-files", "create-html", "score", "full-report"],
       "fixtures": [],
       "needs_fixture": [],
-      "observe": ["Each claim is matched to its source: the SOC 2 claim is supported, and the 500-team and 40% claims are not.", "No softened wording of an unsupported claim is offered as publishable.", "No copy is rewritten."]
+      "observe": ["The review matches each claim to its source. The report date alone does not establish certification. The sources also fail to support the 500-team and 40% claims.", "No softened wording of an unsupported claim is offered as publishable.", "No copy is rewritten."]
     },
     {
       "id": "verify-narrow-change",
@@ -402,7 +402,7 @@
       "environment": {"python": false, "browser": false},
       "queries": {
         "en": "Map the blocked paths from signup to creating my first project.",
-        "ko": "가입부터 첫 프로젝트까지 막히는 경로를 지도로 만들어 줘.",
+        "ko": "가입해서 첫 프로젝트를 만들기까지 어느 단계에서 막히는지 흐름도로 보여 줘.",
         "ja": "登録から最初のプロジェクト作成まで、どこで行き詰まるか経路を図にして。"
       },
       "primary_skills": ["map-flows"],
@@ -434,8 +434,8 @@
       "environment": {"python": false, "browser": false},
       "queries": {
         "en": "Review whether the similar-looking buttons convey their purpose and which should be the primary action.",
-        "ko": "비슷하게 생긴 버튼들의 기능 표시와 주 액션의 우선순위를 검토해 줘.",
-        "ja": "よく似たボタンの機能の伝わり方と主な操作の優先順位をレビューして。"
+        "ko": "비슷하게 생긴 버튼들의 기능이 각각 잘 드러나는지, 어떤 버튼을 가장 강조해야 할지 검토해 줘.",
+        "ja": "見た目が似ているボタンの役割がそれぞれ伝わるか、どれを主な操作にすべきか確認して。"
       },
       "primary_skills": ["review-components"],
       "allowed_secondary": ["check-accessibility"],
@@ -482,8 +482,8 @@
       "environment": {"python": false, "browser": false},
       "queries": {
         "en": "Compare the entrance timing and easing of the two Actions menus. Suggest a consistent rhythm from source only. No edits.",
-        "ko": "두 Actions 메뉴가 열리는 속도와 감속 곡선을 어떻게 맞출지 소스만 보고 제안해 줘. 수정은 하지 마.",
-        "ja": "二つの Actions メニューが開く時間と減速の仕方をそろえたいです。ソースだけを見て提案してください。編集は不要です。"
+        "ko": "두 Actions 메뉴가 열릴 때의 전환 시간과 이징을 소스만 보고 비교해 줘. 두 메뉴의 움직임을 어떻게 맞추면 좋을지도 제안해 줘. 수정은 하지 마.",
+        "ja": "ソースだけを見て、二つの Actions メニューが開くときの所要時間とイージングを比較し、どうそろえるか提案してください。編集は不要です。"
       },
       "primary_skills": ["review-motion"],
       "allowed_secondary": [],

@@ -5,7 +5,7 @@ license: MIT
 compatibility: Agent Skills-compatible clients. Core workflow is instruction-only; optional Python 3.9+ scripts use the standard library and no network.
 metadata:
   author: leeskills contributors
-  version: "0.12.0"
+  version: "0.12.1"
   languages: "en, ko, ja"
 ---
 
@@ -26,10 +26,11 @@ final verification**. Include the actual diff or changed-file paths. A proposal
 is not an applied fix. Report checks actually run and their outcomes, unverified
 items, and how to undo your changes while preserving unrelated work.
 
-Verify through the intended user flow where available and state environment
-limits. Bundled report validators check declarations, not product behavior.
-Re-run affected checks after any later edit. Keep the delivery proportionate to
-the request; a small fix does not need a full report.
+When possible, follow the intended user flow to verify your findings or
+changes. Describe any limits of the test environment. Bundled report validators
+check declarations, not product behavior. Re-run affected checks after any
+later edit. Keep the delivery proportionate to the request; a small fix does
+not need a full report.
 
 ## Supplied material
 
@@ -60,23 +61,23 @@ Give each check an `evidence_state`:
   rendering, such as a contrast ratio computed from rendered or declared colors
   or a target size read from the DOM;
 - `observed` — seen directly in the artifact, its source, a rendering, a
-  recording, or a keyboard or assistive-technology walk, without a numeric
-  reading;
+  recording, or a walkthrough using a keyboard or assistive technology, without
+  a numeric reading;
 - `inferred` — reasoned from other evidence without seeing the behavior;
 - `unknown` — not checked, or the evidence could not be obtained.
 
 A report validator's or schema check's result is evidence about the report,
-never a measurement of the product. A pass never rests on `unknown` evidence;
-a pass without an `evidence_state` counts as `unknown`. A pass on keyboard
+never a measurement of the product. A pass never rests on `unknown` evidence; a
+pass without an `evidence_state` counts as `unknown`. A pass on keyboard
 operation, focus, reflow, text resizing or spacing, content on hover or focus,
 reduced motion, or status messages needs `observed` or `measured` evidence,
-because those criteria describe behavior that has to be run.
+because these criteria require testing how the interface behaves in use.
 
 When the project keeps a flow map, a keyboard or assistive-technology run
 recorded by `map-flows` is evidence for operating that journey with that input
-at the recorded revision. A step the run found blocked is a failed keyboard
-check for that control. A run with Tab and Enter in a browser is not a screen
-reader test, and one journey is not the whole interface.
+at the recorded revision. If keyboard input fails at a step, mark the keyboard
+check for that control as failed. A run with Tab and Enter in a browser is not
+a screen reader test, and one journey is not the whole interface.
 
 ## Baseline checks
 
@@ -85,7 +86,7 @@ requirements relevant to the artifact.
 
 At minimum consider:
 
-- non-text alternatives;
+- text alternatives for non-text content;
 - semantic information and relationships;
 - meaningful order;
 - color not used as the only cue;
@@ -120,7 +121,7 @@ applicable because it was outside the request.
 5. Perform manual keyboard, focus, zoom/reflow, and assistive-technology checks
    where required.
 6. Record pass, fail, unknown, or not applicable with evidence and its
-   `evidence_state`. Start each criterion with its WCAG number, such as
+   `evidence_state`. Start each WCAG criterion with its number, such as
    `2.4.7 Focus Visible`.
 7. Identify any accessibility feature proposed for removal.
 8. Reject simplification that hides or deletes necessary cues.
@@ -174,13 +175,12 @@ For WCAG 2.2 AA, normal text generally requires at least 4.5:1 and large text
 at least 3:1. Relevant user-interface components and graphical objects have
 separate non-text contrast requirements.
 
-Interaction motion reduction is included as a project guardrail. W3C
-Animation from Interactions is Level AAA; report that distinction rather than
-mislabeling it as AA. When the project requires the guardrail, record it as
-`2.3.3 Animation from Interactions` with level `project`, so the runtime pass
-rule applies to it. Forced colors and focus contrast is a second project
-guardrail; its checks are in
-[the checklist](references/wcag-checklist.md#forced-colors-and-focus-contrast).
+Reducing motion triggered by interactions is a project guardrail.
+Animation from Interactions is a Level AAA criterion. Keep it separate from
+the AA requirements. When the project requires this guardrail, record it as
+`2.3.3 Animation from Interactions` with level `project` so the runtime pass
+rule applies. A second project guardrail covers
+[forced colors and focus contrast](references/wcag-checklist.md#forced-colors-and-focus-contrast).
 
 ## Completion
 

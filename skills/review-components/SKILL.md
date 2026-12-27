@@ -5,7 +5,7 @@ license: MIT
 compatibility: Agent Skills-compatible clients. Core workflow is instruction-only; optional Python 3.9+ scripts use the standard library and no network.
 metadata:
   author: leeskills contributors
-  version: "0.12.0"
+  version: "0.12.1"
   languages: "en, ko, ja"
 ---
 
@@ -24,10 +24,11 @@ final verification**. Include the actual diff or changed-file paths. A proposal
 is not an applied fix. Report checks actually run and their outcomes, unverified
 items, and how to undo your changes while preserving unrelated work.
 
-Verify through the intended user flow where available and state environment
-limits. Bundled report validators check declarations, not product behavior.
-Re-run affected checks after any later edit. Keep the delivery proportionate to
-the request; a small fix does not need a full report.
+When possible, follow the intended user flow to verify your findings or
+changes. Describe any limits of the test environment. Bundled report validators
+check declarations, not product behavior. Re-run affected checks after any
+later edit. Keep the delivery proportionate to the request; a small fix does
+not need a full report.
 
 ## Supplied material
 
@@ -84,8 +85,8 @@ Use exactly:
   the artifact. A report validator's result is evidence about the report, never
   a measurement of the product.
 - `observed` — seen directly in the artifact, its source, a rendering, a
-  recording, or a keyboard or assistive-technology walk, without a numeric
-  reading.
+  recording, or a walkthrough using a keyboard or assistive technology, without
+  a numeric reading.
 - `inferred` — reasoned from other evidence without seeing the behavior, for
   example CSS that predicts a shift.
 - `unknown` — not checked, or the evidence could not be obtained.
@@ -95,9 +96,9 @@ separate.
 
 A `pass` never rests on `unknown` evidence. A pass on runtime behavior—keyboard
 operation and focus, reflow and text resize, reduced motion, assistive
-technology, or status messages—needs `observed` or `measured` evidence, and a
-control anchor stability pass needs `measured`. A screenshot is observed
-evidence only for static visual properties.
+technology, or status messages—needs `observed` or `measured` evidence, and
+passing the control anchor stability check requires `measured` evidence. A
+screenshot is observed evidence only for static visual properties.
 
 ## Contract dimensions
 
@@ -229,7 +230,8 @@ invalidate an existing component-contract report that is outside its scope.
 
 ## Hard gates
 
-Block a mechanical release-ready result when directly supported evidence shows:
+Block an automated release-ready verdict if direct evidence shows any of
+the following:
 
 - an operable component lacks an accessible name, keyboard path, or visible
   focus where required;

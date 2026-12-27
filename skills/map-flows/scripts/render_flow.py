@@ -403,21 +403,27 @@ def results_by_input(item: dict[str, Any], strings: Strings) -> list[tuple[str, 
 
 def transition_status(item: dict[str, Any], strings: Strings) -> dict[str, Any]:
     """Words and classes for one transition's evidence."""
-    latest = item["latest_by_input"]
-    broken = [name for name, result in latest.items() if result in ("blocked", "diverged")]
-    if broken:
-        word = "diverged" if any(latest[name] == "diverged" for name in broken) else "blocked"
-        inputs = strings("list_separator").join(strings(f"input_{name}") for name in broken)
+    # Keep the result next to the inputs it describes. The same input can be
+    # blocked in one locale or viewport and diverge in another.
+    latest = item["latest_by_conditions"]
+    short_groups, long_groups = [], []
+    for result in ("blocked", "diverged"):
+        names = sorted({entry["input"] for entry in latest if entry["result"] == result})
+        if names:
+            inputs = strings("list_separator").join(strings(f"input_{name}") for name in names)
+            short_groups.append(f"{strings('status_' + result)}{strings.separator}{inputs.upper()}")
+            long_groups.append(f"{strings('result_' + result).capitalize()}{strings.separator}{inputs}")
+    if short_groups:
         # Broken under every recorded condition: the wire is drawn as broken, with a stop at its end.
         # Broken under some: the wire keeps its line, a stop marks its start, and the words say which input failed.
-        partial = any(entry["result"] == "reached" for entry in item["latest_by_conditions"])
+        partial = any(entry["result"] == "reached" for entry in latest)
         return {
             "key": "measured" if partial else "drift",
             "wire": "is-measured" if partial else "is-drift",
             "partial": partial,
             "tone": "problem",
-            "short": f"{strings('status_' + word)}{strings.separator}{inputs.upper()}",
-            "long": f"{strings('result_' + word).capitalize()}{strings.separator}{inputs}",
+            "short": strings("list_separator").join(short_groups),
+            "long": strings("or_separator").join(long_groups),
         }
     state = item["evidence_state"]
     short = {"measured": "status_verified", "observed": "status_seen", "inferred": "status_inferred", "unknown": "status_unknown"}[state]
@@ -966,7 +972,7 @@ def legend(strings: Strings, has_route: bool = True) -> str:
         entries = [entry for entry in entries if entry[2] not in ("legend_route", "legend_step")]
     items = []
     # Each term keeps its separator, so a line breaks only after a separator,
-    # never before one: "EXIT ONLY / TRAPPED /" then "NO WAY ON".
+    # never before one: "EXIT ONLY / TRAPPED /" then "DEAD END".
     either_or = strings("or_separator")
     mark, space = either_or.rstrip(), either_or[len(either_or.rstrip()) :]
     for sample, words, key in entries:
@@ -1347,7 +1353,8 @@ def render_page(flow: dict[str, Any], analysis: dict[str, Any], language: str, s
         f'<span class="seg-{name}" style="flex-grow:{evidence[name]}"></span>' for name in EVIDENCE_ORDER if evidence[name]
     )
     key = "".join(
-        f'<li><span class="swatch seg-{name}"></span><span><strong>{evidence[name]}</strong> {escape(strings("ev_" + name))}</span>'
+        f'<li><span class="swatch seg-{name}"></span><span>{escape(strings("ev_" + name))}{escape(strings("label_separator"))}'
+        f'<strong>{escape(strings("ev_count", n=evidence[name]))}</strong></span>'
         f'<span class="small">{escape(strings("ev_" + name + "_note"))}</span></li>'
         for name in EVIDENCE_ORDER
     )
@@ -1485,9 +1492,15 @@ def main() -> int:
     parser.add_argument("map", type=Path, help="Path to the flow map (*.flow.json).")
     add_run_arguments(parser)
     parser.add_argument("--format", choices=("html", "mermaid"), default="html", help="Output format. Defaults to html.")
-    parser.add_argument("--language", choices=LANGUAGES, default="en", help="Language of the page chrome. Defaults to en.")
-    parser.add_argument("--journey", help="Render only this journey id.")
-    parser.add_argument("--revision", help="Product revision being reviewed; other evidence is marked as stale.")
+    parser.add_argument(
+        "--language", choices=LANGUAGES, default="en",
+        help="Language of generated labels and explanations. Map content keeps its original language. Defaults to en.",
+    )
+    parser.add_argument(
+        "--journey",
+        help="Limit the HTML journey sections to this ID. The transitions table and Mermaid output still cover the full map.",
+    )
+    parser.add_argument("--revision", help="Mark evidence with a missing or different revision as stale.")
     parser.add_argument("--output", type=Path, help="Write to this file instead of standard output.")
     args = parser.parse_args()
 

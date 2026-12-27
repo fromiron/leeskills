@@ -287,8 +287,8 @@ def validate(data: dict[str, Any]) -> dict[str, Any]:
             )
         elif test in RUNTIME_PASS_TESTS and status == "pass" and evidence_state == "inferred":
             errors.append(
-                f"{prefix}: a passing {test} check requires observed or measured evidence; "
-                "run the behavior or record the check as unknown"
+                f"{prefix}: a passing {test} check requires observed or measured evidence. "
+                "Test the behavior at runtime or mark the check as unknown"
             )
 
         if status in EXECUTED_STATUSES and evidence_state in EXECUTED_EVIDENCE_STATES:
@@ -354,9 +354,9 @@ def validate(data: dict[str, Any]) -> dict[str, Any]:
             errors.append("targeted verification must include at least one in-scope check")
         elif not executed_checks:
             blockers.append(
-                "targeted verification needs at least one check executed to a pass or a "
-                "fail on observed or measured evidence; every in-scope check is "
-                "not-applicable, unknown, or rests on inferred evidence"
+                "For targeted verification, at least one check must have a pass "
+                "or fail result supported by observed or measured evidence. "
+                "No in-scope check meets this requirement."
             )
     else:
         if missing_baseline:
@@ -365,9 +365,9 @@ def validate(data: dict[str, Any]) -> dict[str, Any]:
             )
         if not executed_baseline:
             blockers.append(
-                "release verification needs at least one baseline check executed to a "
-                "pass or a fail on observed or measured evidence; every baseline test is "
-                "not-applicable, unknown, missing, or rests on inferred evidence"
+                "For release verification, at least one baseline check must have "
+                "a pass or fail result supported by observed or measured evidence. "
+                "No baseline check meets this requirement."
             )
 
     unused_risks = sorted(

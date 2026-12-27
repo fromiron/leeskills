@@ -246,7 +246,7 @@ class HtmlNetworkTests(unittest.TestCase):
             page = html.replace("</body>", snippet + "</body>", 1)
             result = VALIDATOR.validate_html(page)
             self.assertFalse(result["valid"], msg=snippet)
-            self.assertTrue(any("external resources" in error for error in result["errors"]), msg=snippet)
+            self.assertTrue(any("cannot load this external resource" in error for error in result["errors"]), msg=snippet)
         # A link people may follow is not a resource load; a data: icon is local.
         page = html.replace("</body>", '<a href="https://example.com">Docs</a></body>', 1)
         self.assertTrue(VALIDATOR.validate_html(page)["valid"])

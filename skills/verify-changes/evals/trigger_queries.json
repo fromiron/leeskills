@@ -8,7 +8,7 @@
   {
     "id": "en-positive-2",
     "language": "en",
-    "query": "Compare this before and after redesign, then verify task completion, reflow, keyboard focus, motion preferences, growth, and provenance.",
+    "query": "Compare the original design with the redesign. Then check task completion, reflow, keyboard focus, motion preferences, support for more content, and the sources of claims and assets.",
     "should_trigger": true
   },
   {
@@ -38,7 +38,7 @@
   {
     "id": "ko-negative-1",
     "language": "ko",
-    "query": "검증된 제품 사실을 사용해서 이 태그라인 하나만 고쳐줘.",
+    "query": "확인된 제품 정보를 바탕으로 이 태그라인 하나만 고쳐 줘.",
     "should_trigger": false
   },
   {
@@ -152,13 +152,13 @@
   {
     "id": "ko-negative-6",
     "language": "ko",
-    "query": "새 디자인에서 사람들이 결제를 끝까지 할 수 있는지 참가자 다섯 명으로 사용성 테스트를 계획해 줘.",
+    "query": "새 디자인에서 결제를 완료할 수 있는지 확인하려고 해. 진행자가 참가자 다섯 명과 함께하는 사용성 테스트를 계획해 줘.",
     "should_trigger": false
   },
   {
     "id": "ja-negative-6",
     "language": "ja",
-    "query": "新しいデザインで決済を最後まで終えられるか、参加者5人のユーザビリティテストを計画してください。",
+    "query": "新しいデザインで決済を完了できるか確かめるため、進行役を置いて参加者5人で行うユーザビリティテストを計画してください。",
     "should_trigger": false
   },
   {
@@ -176,7 +176,7 @@
   {
     "id": "ja-positive-4",
     "language": "ja",
-    "query": "ドロップダウンの表示時間を変更しました。すぐに開き直したときの動き、フォーカスの復帰、動きを抑える設定での挙動を検証してください。",
+    "query": "ドロップダウンの開閉アニメーションの長さを変更しました。すぐに開き直したときの動き、フォーカスの復帰、動きを抑える設定での挙動を検証してください。",
     "should_trigger": true
   }
 ]

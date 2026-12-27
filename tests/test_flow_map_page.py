@@ -519,9 +519,9 @@ class FlowMapPageTests(unittest.TestCase):
             # The Scenarios table says the same for the same states.
             self.assertIn(f'Save failed <span class="tag tag-problem">{strings["recovery_exit-only"]}</span>', html)
             self.assertIn(f'Reps missing <span class="tag">{strings["recovery_recoverable"]}</span>', html)
-        # A failure no scenario of the journey enters gets no verdict, never "recovers".
+        # A failure no scenario of the journey enters gets no verdict.
         discard = journey_block(self.pages[("before", "en")], "discard-workout").split('class="map-svg"', 1)[1]
-        self.assertNotIn("FAILURE · RECOVERS", discard)
+        self.assertNotIn("FAILURE · RECOVERABLE", discard)
         self.assertRegex(discard, r'<g class="card-failure">(?:(?!</g>).)*><tspan class="is-problem">FAILURE</tspan></text>')
 
     def test_trapped_failure_and_dead_end_are_dashed(self) -> None:
@@ -543,12 +543,12 @@ class FlowMapPageTests(unittest.TestCase):
         block = journey_block(self.render_map(flow), "buy")
         drawing = block.split('class="map-svg"', 1)[1]
         self.assertRegex(drawing, r'<g class="card-stuck">(?:(?!</g>).)*FAILURE · TRAPPED')
-        self.assertRegex(drawing, r'<g class="card-stuck">(?:(?!</g>).)*NO WAY ON(?:(?!</g>).)*Payment help')
+        self.assertRegex(drawing, r'<g class="card-stuck">(?:(?!</g>).)*DEAD END(?:(?!</g>).)*Payment help')
         listed = block.split('<div class="map-list">', 1)[1]
         self.assertIn('<li class="map-card is-stuck"><div class="map-card-head"><h4>Card declined</h4>', listed)
         self.assertIn('<li class="map-card is-stuck"><div class="map-card-head"><h4>Payment help</h4>', listed)
         # Only the problem role takes the problem color; START and GOAL keep the text color.
-        self.assertIn('<span class="map-card-role is-problem">NO WAY ON</span>', listed)
+        self.assertIn('<span class="map-card-role is-problem">DEAD END</span>', listed)
         self.assertIn('<span class="map-card-role">START</span>', listed)
         self.assertIn(".map-card-role.is-problem { color: var(--c-problem); }", STYLE)
         self.assertIn(".card-role .is-problem { fill: var(--c-problem); }", STYLE)
@@ -777,7 +777,7 @@ class FlowMapPageTests(unittest.TestCase):
         self.assertEqual(STRINGS["ja"]["list_separator"], "、")
         self.assertEqual(STRINGS["ja"]["separator"], "・")
         self.assertEqual(STRINGS["ja"]["or_separator"], "／")
-        self.assertEqual(STRINGS["ja"]["effort"], "操作{actions}回・入力{inputs}件・画面{screens}枚")
+        self.assertEqual(STRINGS["ja"]["effort"], "操作{actions}回・記録済みの入力項目{inputs}件・画面数{screens}")
         for language in ("en", "ko"):
             self.assertEqual(STRINGS[language]["separator"], " · ")
         page = self.pages[("before", "ja")]
@@ -791,7 +791,7 @@ class FlowMapPageTests(unittest.TestCase):
         self.assertIn("BLOCKED · KEYBOARD", self.pages[("before", "en")])
 
     def test_legend_words_read_as_natural_korean_and_japanese(self) -> None:
-        self.assertEqual(STRINGS["ko"]["legend_measured"], "실행해서 도달을 확인함")
+        self.assertEqual(STRINGS["ko"]["legend_measured"], "실행 기록으로 도달 확인")
         self.assertEqual(STRINGS["ja"]["legend_measured"], "実行して到達を確認")
         for language in ("ko", "ja"):
             for key in ("legend_drift", "legend_partial"):

@@ -13,7 +13,7 @@ We are the fastest scheduling platform and save every team ten hours a week.
 Better:
 
 - Claim A: the product is a scheduling platform.
-- Claim B: it is the fastest platform.
+- Claim B: it is the fastest scheduling platform.
 - Claim C: every team saves ten hours weekly.
 
 Each claim may have a different status.
@@ -90,8 +90,8 @@ expired price `prohibited`, and remove the entry.
 
 ## Task orientation
 
-Hand task-oriented organization of the content to `plan-structure` when that
-skill is installed; otherwise record it as a follow-up.
+Use `plan-structure` to organize content around user tasks when that skill is
+installed; otherwise record it as a follow-up.
 
 ## Safe writing
 

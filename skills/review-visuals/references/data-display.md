@@ -40,11 +40,11 @@ Name the question first, then the comparison it needs:
 - distribution;
 - relationship between two measures.
 
-A sorted bar chart or a table is the default challenger to any other form. When
-it answers the same question at least as directly, a donut, radial, gauge, or
-3D chart needs a reason. A part-to-whole form suits a few parts whose sum
-means something; with many parts, or parts that do not add up to a whole,
-compare them on a common baseline instead. Two value axes on one chart invite
+Compare other chart types with a sorted bar chart or a table first. If either
+answers the same question at least as directly, a donut, radial, gauge, or 3D
+chart needs a reason. A part-to-whole form suits a few parts whose sum means
+something; with many parts, or parts that do not add up to a whole, compare
+them on a common baseline instead. Two value axes on one chart invite
 comparisons the data does not support; prefer two charts that share the other
 axis.
 
@@ -110,9 +110,9 @@ axis.
 ## Text alternatives
 
 Every chart has a short text summary of what it shows and a table, or another
-accessible form, of the same values. A chart image with neither leaves its
-data to people who can see it. An interactive chart keeps its values reachable
-by keyboard, or its table carries them.
+accessible form, of the same values. Without either alternative, only readers
+who can see the chart image can access its data. An interactive chart keeps its
+values reachable by keyboard, or its table carries them.
 
 ## Charts without a data role
 

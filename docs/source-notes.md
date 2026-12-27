@@ -63,13 +63,14 @@ snapshot, declared sample, evidence-state split, counts with denominators,
 missing-data reporting, and counterexamples before stronger recurring-pattern
 claims are made.
 
-The generic-default pattern catalog in `audit-design` contrasts common
-template and generated-page defaults with choices observed by maintainers in a
-curated sample: text-led structures, typography-carried identity, restrained
-accents, evidence images, native link affordances, and little nonessential
-motion. The corpus side remains an inference until encoded with the protocol.
-The template side is a maintainer heuristic, not a systematically sampled
-comparison corpus. Neither side is authorship evidence.
+The generic-default pattern catalog in `audit-design` compares common
+defaults in templates and generated pages with choices maintainers observed
+in a curated sample. These include text-led structures, identity expressed
+through typography, restrained accents, images that support claims, native
+link affordances, and little nonessential motion. Patterns inferred from the
+sample remain provisional until the sites are coded under the protocol. The
+template defaults are a maintainer heuristic, with no systematic comparison
+sample. Neither source establishes authorship.
 
 ## Codeit Design System
 
@@ -111,10 +112,10 @@ relationship without adopting project-specific pixel values. It adds separate
 handling for shared contours, independent components, pills, and circles, plus
 an optional measured concentric-offset check.
 
-Codeit's typography tokens are defined for selected typefaces and assign letter
-spacing and line height to individual roles. This repository adopts semantic
-role consistency while treating those measurements as typeface-, fallback-,
-script-, language-, size-, weight-, and context-dependent.
+Codeit's typography tokens are defined for selected typefaces and assign
+letter spacing and line height to individual roles. This repository keeps
+type roles consistent while accounting for how the typeface, fallback,
+script, language, size, weight, and context affect those measurements.
 
 Codeit's color guidance uses shared token names rather than raw values, separates
 primitive and semantic roles, includes theme mapping and contrast, and treats
@@ -139,10 +140,10 @@ size, stroke, radius, or theme values.
 
 The component documentation repeatedly separates purpose, anatomy, essential
 and optional parts, states, properties, specification, responsive behavior,
-usage, and interaction expectations. Buttons require meaningful labels and
-document priority and keyboard behavior. Text fields document labels, helper
-and error feedback, state variants, and mobile constraints. Tabs document
-selection state and keyboard movement.
+usage, and interaction expectations. The button guide requires meaningful
+labels and explains priority and keyboard behavior. The text field guide
+covers labels, helper text, error messages, states, and mobile constraints.
+The tabs guide describes selection and keyboard navigation.
 
 `review-components` generalizes this documentation pattern into a
 project-owned contract spanning design, documentation, code, tests, and live
@@ -240,9 +241,10 @@ systems adapt tone to context; their brand voices are examples, not defaults
 for other products. The National Institute of Korean Language and the Agency
 for Cultural Affairs support language-specific decisions about clear Korean
 and Japanese, including natural order, focused sentences, reader context, and
-restraint with literal translation. The joint Immigration Services Agency and
-Agency for Cultural Affairs guide is specifically for easy Japanese in foreign-
-resident support, so the skill uses it only when that audience and task apply.
+restraint with literal translation. The Immigration Services Agency and the
+Agency for Cultural Affairs jointly published a guide to using plain Japanese
+when assisting foreign residents. The skill uses it only for that audience
+and task.
 
 `edit-copy` uses these sources below the product's own style guide,
 approved neighboring copy, audience, and interaction context. It does not

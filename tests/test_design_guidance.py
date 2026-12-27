@@ -310,7 +310,7 @@ class ProximityTests(unittest.TestCase):
             "ink edges",
             "declarations are `inferred`",
             "on purpose",
-            "Do not attach a ratio",
+            "Do not prescribe a fixed spacing ratio between levels",
             "alignment axes",
             "needs a reason",
         ):
@@ -433,7 +433,7 @@ class ForcedColorsTests(unittest.TestCase):
             "`forced-colors: active`",
             "transparent",
             "draw focus with `outline`",
-            "not `box-shadow`",
+            "forced-colors mode preserves outlines and removes `box-shadow`",
             "other than fill color",
             "forced-colors emulation",
             "3:1",
@@ -557,7 +557,7 @@ class DataDisplayTests(unittest.TestCase):
         text = read(DATA)
         expected = {
             "## Chart form follows the comparison": (
-                "default challenger",
+                "Compare other chart types with a sorted bar chart or a table first",
             ),
             "## Axes and baselines": ("starts at zero", "not as zero"),
             "## Series color and contrast": (

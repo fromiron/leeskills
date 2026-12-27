@@ -7,6 +7,7 @@ from __future__ import annotations
 import copy
 import importlib.util
 import json
+import re
 import subprocess
 import sys
 import unittest
@@ -181,6 +182,19 @@ class ShowcaseFileTests(unittest.TestCase):
                 {"radius-sm": "0.375rem", "radius-md": "0.5rem", "radius-lg": "0.625rem", "radius-xl": "0.875rem",
                  "radius-full": "9999px"},
             )
+
+    def test_localized_evidence_lists_all_base_theme_color_roles(self) -> None:
+        # The evidence describes the original theme, before the proposal remaps colors.
+        for language in LANGUAGES:
+            for item in showcase(language)["foundations"]["color"]["primitives"]:
+                if item.get("basis") == "hypothesis":
+                    continue
+                roles = {
+                    name for theme in (BASE_LIGHT, BASE_DARK)
+                    for name, value in theme.items() if value == item["value"]
+                }
+                names = set(re.findall(r"[a-z][a-z0-9-]*", " ".join(item["evidence"])))
+                self.assertFalse(roles - names, msg=(language, item["name"], roles - names))
 
     def test_language_files_share_the_same_tokens(self) -> None:
         documents = {language: showcase(language) for language in LANGUAGES}

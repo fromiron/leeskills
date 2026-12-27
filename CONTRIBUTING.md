@@ -13,7 +13,7 @@ need, or a cited source.
 - Put detailed material in `references/`.
 - Prefer instructions over code.
 - Use scripts only for deterministic checks.
-- Use the Python standard library only; scripts take no third-party packages.
+- Use only the Python standard library in scripts.
 - Add at least two positive and two near-miss negative trigger prompts for
   each of English, Korean, and Japanese, and output evals that include an
   edge case.

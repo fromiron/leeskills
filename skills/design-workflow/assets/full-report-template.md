@@ -18,7 +18,7 @@ results; a review-only request does not authorize edits.
 - Artifact:
 - Request: review only / edits requested
 - Verification scope: targeted (changed surfaces only) / release (only when a release decision was requested)
-- Before version:
+- Version before the change:
 - Inspected version:
 - User:
 - Primary task:

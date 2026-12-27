@@ -1,9 +1,9 @@
 # Client run records
 
-No real client runs have been recorded in this repository yet. The v0.6.0
-baseline (`1100ae3`) and later revisions are **not run** for every trigger,
-routing, and output eval. Do not read the fixtures or assertions as measured
-results.
+No real client runs have been recorded in this repository yet. All
+trigger, routing, and output evaluations for the v0.6.0 baseline (`1100ae3`)
+and later revisions have status **not run**. Do not read the fixtures or
+assertions as measured results.
 
 ## Recording a run
 

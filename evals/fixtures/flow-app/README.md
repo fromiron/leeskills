@@ -1,7 +1,6 @@
 # flow-app fixture
 
-A three-screen workout log, built to be walked. It exists in two variants so
-`map-flows` can be exercised on a real before and after:
+Use `map-flows` to compare two versions of this three-screen workout log.
 
 | | `before/` | `after/` |
 |---|---|---|
@@ -32,8 +31,8 @@ identical.
 ## How the runs were recorded
 
 The run files were produced by `record_runs.js`, which drives Chromium with
-Playwright, performs each action by pointer or by Tab and Enter, reads the
-resulting state from what the page shows, and writes one run file per walk:
+Playwright. It clicks controls or uses Tab and Enter, fills in form fields,
+reads the resulting state from the page, and writes one file per run.
 
 ```bash
 node evals/fixtures/flow-app/record_runs.js

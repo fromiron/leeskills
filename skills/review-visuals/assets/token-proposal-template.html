@@ -1262,11 +1262,11 @@
         <header class="intro">
           <p class="eyebrow" data-i18n="breadcrumb">Foundations / Token proposal</p>
           <dl class="meta">
-            <div><dt data-i18n="meta_basis">Evidence basis</dt><dd>{{EVIDENCE_BASIS}}</dd></div>
+            <div><dt data-i18n="meta_basis">Evidence</dt><dd>{{EVIDENCE_BASIS}}</dd></div>
           </dl>
           <div class="notice">
-            <strong data-i18n="boundary_title">Review boundary</strong>
-            <p data-i18n="boundary_text">These names and values are proposals derived from the inspected project. Values without source or rendered evidence stay unknown. Confirm them with implementation owners before adoption.</p>
+            <strong data-i18n="boundary_title">Scope of review</strong>
+            <p data-i18n="boundary_text">These proposed token names and values are based on the project materials we reviewed. Values we could not verify in the source or rendered output are marked “unknown.” Confirm them with the implementation team before adoption.</p>
           </div>
         </header>
 
@@ -1275,7 +1275,7 @@
           <p data-i18n="model_intro">Primitive tokens hold reusable values. Semantic tokens name a role and reference primitives per breakpoint, language, or theme. Components consume semantic tokens only.</p>
           <figure class="stage">
             <ol class="model">
-              <li><strong data-i18n="model_primitive">Primitive</strong><span data-i18n="model_primitive_desc">A stable value with no component meaning.</span></li>
+              <li><strong data-i18n="model_primitive">Primitive</strong><span data-i18n="model_primitive_desc">A fixed value that is independent of any component.</span></li>
               <li><strong data-i18n="model_semantic">Semantic</strong><span data-i18n="model_semantic_desc">A role that maps to primitives by context.</span></li>
               <li><strong data-i18n="model_component">Component</strong><span data-i18n="model_component_desc">Consumes semantic tokens, never raw values.</span></li>
             </ol>
@@ -1283,7 +1283,7 @@
 
           <div class="sub">
             <h3 data-i18n="naming_title">Token naming</h3>
-            <p data-i18n="naming_intro">Names follow one pattern so designers and developers can predict a token without looking up raw values.</p>
+            <p data-i18n="naming_intro">Consistent naming helps designers and developers work out a token’s name without looking up its raw value.</p>
             <figure class="stage">
               <div class="anatomy" role="group" aria-labelledby="anatomy-primitive-label">
                 <div class="anatomy-part"><span class="anatomy-text">{{NAME_PART_1}}</span><span class="anatomy-label">{{NAME_PART_1_LABEL}}</span></div>
@@ -1308,7 +1308,7 @@
 
         <section id="color" class="doc-section" aria-labelledby="color-title">
           <h2 id="color-title" data-i18n="color">Color</h2>
-          <p data-i18n="color_intro">Inventory status, data, and validation colors separately from accents. Semantic pairs list the contrast ratio against their declared background.</p>
+          <p data-i18n="color_intro">Colors for status, data, and validation are listed separately from accent colors. The table shows the contrast ratio for each specified foreground and background pair when it can be calculated.</p>
           <div class="sub">
             <h3 data-i18n="primitives">Primitive tokens</h3>
             <div class="ramp-group">
@@ -1372,7 +1372,7 @@
 
         <section id="spacing" class="doc-section" aria-labelledby="spacing-title">
           <h2 id="spacing-title" data-i18n="spacing">Spacing</h2>
-          <p data-i18n="spacing_intro">Keep one small primitive scale. Semantic roles such as content gap, section gap, and container padding map to primitives per breakpoint; no universal 4/8 rule is assumed.</p>
+          <p data-i18n="spacing_intro">The spacing scale uses a small set of primitive tokens. Content gaps, section gaps, and container padding can reference different tokens at each breakpoint. Spacing need not be a multiple of 4 or 8.</p>
           <div class="sub">
             <h3 data-i18n="primitives">Primitive tokens</h3>
             <p data-i18n="space_note">Bars are drawn at the proposed size, capped at 160 px.</p>
@@ -1419,7 +1419,7 @@
                 <caption id="layout-semantic-caption" data-i18n="layout_semantic_caption">Layout roles mapped to primitives</caption>
                 <thead><tr><th scope="col" data-i18n="th_name">Name</th><th scope="col">{{CONTEXT_NAME}}</th><th scope="col" data-i18n="th_role">Role</th></tr></thead>
                 <tbody>
-                  <tr><th scope="row"><code class="token">{{LAYOUT_SEMANTIC_NAME}}</code></th><td><span class="ref">{{LAYOUT_PRIMITIVE_REFERENCE}}</span></td><td class="role"><p>{{LAYOUT_ROLE}}</p><p class="muted-small"><span data-i18n="th_owner">Owner</span>: {{LAYOUT_OWNER}}</p><p class="tag">{{LAYOUT_STATUS}}</p></td></tr>
+                  <tr><th scope="row"><code class="token">{{LAYOUT_SEMANTIC_NAME}}</code></th><td><span class="ref">{{LAYOUT_PRIMITIVE_REFERENCE}}</span></td><td class="role"><p>{{LAYOUT_ROLE}}</p><p class="muted-small"><span data-i18n="th_owner">Container</span>: {{LAYOUT_OWNER}}</p><p class="tag">{{LAYOUT_STATUS}}</p></td></tr>
                 </tbody>
               </table>
             </div>
@@ -1428,7 +1428,7 @@
 
         <section id="radius" class="doc-section" aria-labelledby="radius-title">
           <h2 id="radius-title" data-i18n="radius">Radius</h2>
-          <p data-i18n="radius_intro">Map reusable values to shape roles. Shared nested contours step inward; independent controls, pills, and circles are classified rather than forced into one formula.</p>
+          <p data-i18n="radius_intro">For nested elements that share a contour, the inner corner radius is smaller. Independent controls, pills, and circles each follow their own rules.</p>
           <div class="sub">
             <h3 data-i18n="primitives">Primitive tokens</h3>
             <p data-i18n="radius_note">Each corner is drawn with the proposed radius.</p>
@@ -1462,7 +1462,7 @@
           <div class="sub">
             <div class="table-wrap" role="region" aria-labelledby="changes-caption" tabindex="0">
               <table>
-                <caption id="changes-caption" data-i18n="changes_caption">Current to proposed</caption>
+                <caption id="changes-caption" data-i18n="changes_caption">Current values → proposed tokens</caption>
                 <thead><tr><th scope="col" data-i18n="th_current">Current</th><th scope="col" data-i18n="th_proposed">Proposed</th><th scope="col" data-i18n="th_action">Action</th><th scope="col" data-i18n="th_evidence">Evidence</th></tr></thead>
                 <tbody>
                   <tr><td class="value">{{CURRENT_VALUE_OR_ALIAS}}</td><td><code class="token">{{PROPOSED_TOKEN}}</code></td><td>{{CHANGE_ACTION}}</td><td class="evidence">{{CHANGE_EVIDENCE}}</td></tr>
@@ -1483,7 +1483,7 @@
           </div>
         </section>
 
-        <footer class="doc-footer" data-i18n="footer">Review artifact. Values become authoritative only after project owners adopt them and implementation verification passes.</footer>
+        <footer class="doc-footer" data-i18n="footer">For review only. These values become official once the project owners adopt them and the implementation passes verification.</footer>
       </div>
     </main>
   </div>
@@ -1504,25 +1504,25 @@
     "changes": "Changes",
     "decisions": "Decisions",
     "breadcrumb": "Foundations / Token proposal",
-    "meta_basis": "Evidence basis",
+    "meta_basis": "Evidence",
     "meta_prepared": "Prepared",
     "meta_status": "Status",
     "meta_approach": "Approach",
     "approach_auto": "AI proposal",
     "approach_guided": "Guided by your answers",
     "choices_title": "Your choices",
-    "choices_intro": "Answers to the guided questions and the tokens each answer shaped. Values chosen from a direction are marked Newly chosen; answers left to the AI shape no listed token.",
-    "choices_caption": "Guided answers",
+    "choices_intro": "See which tokens reflect your answers. Values we selected based on your preferences are marked “Newly chosen.” A dash (—) appears in the token column for choices you left to the AI.",
+    "choices_caption": "Your answers",
     "th_question": "Question",
     "th_answer": "Answer",
-    "th_shaped": "Tokens shaped",
+    "th_shaped": "Affected tokens",
     "choice_custom": "Written answer",
     "status_value": "Proposed, not adopted",
-    "boundary_title": "Review boundary",
-    "boundary_text": "These names and values are proposals derived from the inspected project. Values without source or rendered evidence stay unknown. Confirm them with implementation owners before adoption.",
+    "boundary_title": "Scope of review",
+    "boundary_text": "These proposed token names and values are based on the project materials we reviewed. Values we could not verify in the source or rendered output are marked “unknown.” Confirm them with the implementation team before adoption.",
     "model_intro": "Primitive tokens hold reusable values. Semantic tokens name a role and reference primitives per breakpoint, language, or theme. Components consume semantic tokens only.",
     "model_primitive": "Primitive",
-    "model_primitive_desc": "A stable value with no component meaning.",
+    "model_primitive_desc": "A fixed value that is independent of any component.",
     "model_semantic": "Semantic",
     "model_semantic_desc": "A role that maps to primitives by context.",
     "model_component": "Component",
@@ -1531,11 +1531,11 @@
     "stats_note": "Observed raw values → proposed primitives.",
     "primitives": "Primitive tokens",
     "semantic": "Semantic tokens",
-    "color_intro": "Inventory status, data, and validation colors separately from accents. Semantic pairs list the contrast ratio against their declared background.",
+    "color_intro": "Colors for status, data, and validation are listed separately from accent colors. The table shows the contrast ratio for each specified foreground and background pair when it can be calculated.",
     "typography_intro": "Each primitive belongs to an actual font, fallback, script, and role. Specimens render the proposed values; tracking and leading are not reused across fonts without evidence.",
-    "spacing_intro": "Keep one small primitive scale. Semantic roles such as content gap, section gap, and container padding map to primitives per breakpoint; no universal 4/8 rule is assumed.",
+    "spacing_intro": "The spacing scale uses a small set of primitive tokens. Content gaps, section gaps, and container padding can reference different tokens at each breakpoint. Spacing need not be a multiple of 4 or 8.",
     "layout_intro": "Assign page padding and width limits to explicit containers at the project's own breakpoints. Inner elements do not need to fill the container.",
-    "radius_intro": "Map reusable values to shape roles. Shared nested contours step inward; independent controls, pills, and circles are classified rather than forced into one formula.",
+    "radius_intro": "For nested elements that share a contour, the inner corner radius is smaller. Independent controls, pills, and circles each follow their own rules.",
     "changes_intro": "Current values and aliases mapped to the proposal, including deletions and retained exceptions.",
     "decisions_intro": "Key decisions, retained exceptions, rejected alternatives, and remaining work stay separate so the page cannot imply an approved standard.",
     "color_primitives_caption": "Color primitives",
@@ -1548,7 +1548,7 @@
     "layout_semantic_caption": "Layout roles mapped to primitives",
     "radius_primitives_caption": "Radius primitives",
     "radius_semantic_caption": "Shape roles mapped to primitives",
-    "changes_caption": "Current to proposed",
+    "changes_caption": "Current values → proposed tokens",
     "breakpoints": "Breakpoints and containers",
     "frame_padding": "Page padding",
     "frame_width": "Content width",
@@ -1565,7 +1565,7 @@
     "th_contrast": "Contrast",
     "th_status": "Status",
     "th_specimen": "Specimen",
-    "th_owner": "Owner",
+    "th_owner": "Container",
     "th_relationship": "Nesting",
     "th_current": "Current",
     "th_proposed": "Proposed",
@@ -1577,7 +1577,7 @@
     "letter_spacing": "Letter spacing",
     "unknown": "unknown",
     "hypothesis": "Newly chosen",
-    "boundary_text_new_system": "This is a new-system proposal. Values marked Newly chosen were picked for this proposal from the stated requirements, content, brand, and platform constraints; they are not existing project values or measurements. Render and check them, and confirm open decisions with project owners before adoption.",
+    "boundary_text_new_system": "This proposal is for a new design system. We based the values marked “Newly chosen” on the stated requirements and the constraints of the content, brand, and platform. They do not represent existing project values or measurements. Check the rendered result and resolve open questions with the project owners before adoption.",
     "none": "None recorded",
     "status_proposed": "Proposed",
     "status_retained": "Retained",
@@ -1590,25 +1590,25 @@
     "relationship_shared-contour": "Shared contour",
     "relationship_independent": "Independent",
     "relationship_pill-or-circle": "Pill or circle",
-    "contrast_fail": "below",
+    "contrast_fail": "Fail",
     "decision_proposed": "Key decisions",
     "legend_title": "Markers",
     "legend_intro": "A semantic token without a marker is proposed in this document.",
     "legend_retained": "An existing project token, kept as it is.",
     "legend_hypothesis": "No project value existed, so this value was newly chosen. Check it after rendering.",
     "legend_unknown": "Not decided yet because there is no evidence.",
-    "legend_srgb": "Shown as the nearest color an sRGB screen can display.",
+    "legend_srgb": "The hex and rgb() values show the color mapped to sRGB. Contrast calculations use this same color.",
     "decision_retained": "Retained exceptions",
     "decision_rejected": "Rejected",
     "decision_open": "Remaining work",
-    "specimen_text": "Grounded type stays readable at 1,280 px and 375 px.",
-    "footer": "Review artifact. Values become authoritative only after project owners adopt them and implementation verification passes.",
-    "placeholder_warning": "Template incomplete: {count} placeholder(s) remain. Replace them or mark the values unknown before sharing.",
+    "specimen_text": "Compare this text at screen widths of 1,280 px and 375 px.",
+    "footer": "For review only. These values become official once the project owners adopt them and the implementation passes verification.",
+    "placeholder_warning": "This template is incomplete. Unresolved placeholders: {count}. Fill in the values or mark them as unknown before sharing.",
     "naming_title": "Token naming",
-    "naming_intro": "Names follow one pattern so designers and developers can predict a token without looking up raw values.",
+    "naming_intro": "Consistent naming helps designers and developers work out a token’s name without looking up its raw value.",
     "anatomy_primitive": "Primitive name",
     "anatomy_semantic": "Semantic name",
-    "contrast_pass": "meets",
+    "contrast_pass": "Pass",
     "model_title": "Token model",
     "summary_title": "Consolidation summary",
     "contexts": "Contexts",
@@ -1617,7 +1617,7 @@
     "radius_note": "Each corner is drawn with the proposed radius.",
     "ramp_label": "Palette",
     "posters_title": "Typeface specimens",
-    "posters_intro": "Each card draws a proposed typeface on the proposal's own surface, text, and radius tokens. The cards preview the proposal; they are not adopted styles.",
+    "posters_intro": "Each card previews a proposed typeface using the proposed background and text colors, plus the corner radius if specified. The styles are still under review.",
     "poster_glyphs": "Glyphs",
     "poster_headline": "Headline",
     "poster_body": "Body",
@@ -1634,25 +1634,25 @@
     "state_inferred": "inferred",
     "poster_hero_cjk": "",
     "poster_cjk_line": "",
-    "poster_network_note": "Cards delivered by Google Fonts load their font from fonts.googleapis.com and fonts.gstatic.com, which sends the viewer's IP address and the font request to Google. The rest of the page makes no network requests.",
+    "poster_network_note": "Cards that use Google Fonts load fonts from fonts.googleapis.com and fonts.gstatic.com. This sends the viewer’s IP address and font request to Google. The rest of the page makes no network requests.",
     "poster_local_note": "Self-hosted and system fonts appear only when they are installed on the device showing this page; otherwise a card falls back to the next font in its stack.",
     "cover_label": "Design token proposal",
     "cover_art_note": "Lines drawn from this proposal's radius and spacing tokens",
     "ladder_title": "Type scale",
     "ladder_base": "(base size)",
     "story_title": "Color roles in use",
-    "story_intro": "Scroll through the roles. The ramps mark the primitives each role uses in every context, and the sample paints its first contrast pair.",
+    "story_intro": "Scroll to explore each color role. The palette highlights its primitive tokens for each context. If a contrast pair is available, the sample shows the first pair with a calculated ratio.",
     "brand": "Brand color",
-    "brand_intro": "The colors the brand is recognized by, written in oklch first and converted to hex and rgb for tools that need them.",
+    "brand_intro": "Brand colors appear first in oklch(), followed by hex and rgb() for tools that use those formats.",
     "brand_mark": "Brand",
-    "story_intro_ui": "Scroll through the roles. The interface is painted only with this proposal's roles, once for each of its themes; the role in view is outlined in every panel, and its contrast is checked in each theme.",
-    "ui_title": "Weekly bookings",
+    "story_intro_ui": "Scroll through the color roles to see where each one is used in the theme previews. Each preview uses the proposed colors. Contrast results are shown for declared pairs with a calculable ratio.",
+    "ui_title": "This week’s appointments",
     "ui_muted": "Updated 5 minutes ago",
     "ui_input": "Search patients",
-    "ui_primary": "Book visit",
+    "ui_primary": "Book an appointment",
     "ui_secondary": "Export",
     "ui_accent": "Filter",
-    "ui_destructive": "2 visits could not be saved",
+    "ui_destructive": "Couldn’t save 2 appointments",
     "type_roles_title": "Text roles",
     "space_roles_title": "Spacing in use",
     "zoom_note": "Drawn at {zoom}× actual size",
@@ -1661,12 +1661,15 @@
     "ui_menu_month": "This month",
     "radius_full": "full",
     "export": "Export",
-    "export_intro": "Paste the proposal straight into code. The CSS sets light values on :root, dark values on .dark, and breakpoint values in media queries; the JSON follows the Design Tokens Format Module 2025.10, with one group per theme that points at the primitives and the evidence basis of each value. Hypotheses are marked; unknown values stay as comments in the CSS and are left out of the JSON, and values the format cannot express stay as CSS in $extensions.",
+    "export_intro": "Copy the CSS or JSON for review in your project. CSS uses :root for default and light values and .dark for dark values. Breakpoints with known widths use media queries. The JSON follows Design Tokens Format Module 2025.10 and groups token references by context, including theme. It records the basis for each primitive. Newly chosen values are marked hypothesis. Unknown values appear as comments in CSS and are omitted from JSON. Values the format cannot represent are stored as CSS in $extensions.",
     "export_css_title": "CSS custom properties",
     "export_json_title": "Design tokens JSON",
     "copy": "Copy",
     "copied": "Copied",
-    "copy_failed": "Selected; press Ctrl+C or Cmd+C to copy."
+    "copy_format": "Copy {format}",
+    "copied_format": "{format} copied",
+    "copied_status": "Copied {title}.",
+    "copy_failed": "Automatic copy failed. The code is selected. Press Ctrl+C or Cmd+C to copy it."
   },
   "ko": {
     "skip": "토큰 제안 본문으로 건너뛰기",
@@ -1687,10 +1690,10 @@
     "meta_status": "상태",
     "meta_approach": "제안 방식",
     "approach_auto": "AI 자동 제안",
-    "approach_guided": "질의 기반 제안",
+    "approach_guided": "답변을 반영한 제안",
     "choices_title": "선택한 방향",
-    "choices_intro": "질의에 답한 내용과 각 답변으로 정한 토큰입니다. 방향에서 고른 값은 '새로 정한 값'으로 표시하며, AI에게 맡긴 항목에는 토큰을 연결하지 않습니다.",
-    "choices_caption": "질의 답변",
+    "choices_intro": "각 답변이 어떤 토큰에 반영됐는지 확인하세요. 선호에 맞춰 새로 선택한 값에는 ‘새로 정한 값’이라고 표시했습니다. AI에 맡긴 항목의 토큰 칸에는 ‘—’를 표시했습니다.",
+    "choices_caption": "질문과 답변",
     "th_question": "질문",
     "th_answer": "답변",
     "th_shaped": "반영한 토큰",
@@ -1700,7 +1703,7 @@
     "boundary_text": "이 문서의 이름과 값은 확인한 프로젝트 자료에서 도출한 제안입니다. 소스나 렌더링 근거가 없는 값은 '알 수 없음'으로 남겨 두었습니다. 도입 전에 구현 담당자와 함께 확인해 주세요.",
     "model_intro": "프리미티브 토큰은 재사용할 값을 담고, 시맨틱 토큰은 역할에 이름을 붙여 브레이크포인트·언어·테마별로 프리미티브를 참조합니다. 컴포넌트는 시맨틱 토큰만 사용합니다.",
     "model_primitive": "프리미티브",
-    "model_primitive_desc": "컴포넌트 의미가 없는 고정 값",
+    "model_primitive_desc": "특정 컴포넌트에 종속되지 않는 고정값",
     "model_semantic": "시맨틱",
     "model_semantic_desc": "맥락에 따라 프리미티브를 참조하는 역할",
     "model_component": "컴포넌트",
@@ -1709,11 +1712,11 @@
     "stats_note": "현재 사용 중인 원시 값 수 → 제안 프리미티브 수",
     "primitives": "프리미티브 토큰",
     "semantic": "시맨틱 토큰",
-    "color_intro": "상태·데이터·검증 색상은 강조 색상과 따로 정리합니다. 시맨틱 조합에는 지정한 배경색과의 대비를 함께 표시합니다.",
+    "color_intro": "상태 표시, 데이터 시각화, 입력 검증에 쓰는 색상은 강조색과 구분합니다. 지정한 전경색과 배경색의 명암비도 함께 표시합니다.",
     "typography_intro": "프리미티브는 실제 글꼴, 대체 글꼴, 문자 체계, 역할마다 따로 정의합니다. 견본은 제안 값으로 렌더링하며, 근거 없이 다른 글꼴의 자간과 행간을 가져다 쓰지 않습니다.",
-    "spacing_intro": "프리미티브 스케일은 작게 유지합니다. 콘텐츠 간격, 섹션 간격, 컨테이너 여백 같은 시맨틱 역할은 브레이크포인트별로 프리미티브를 참조하며, 4/8 배수 규칙을 전제로 하지 않습니다.",
-    "layout_intro": "페이지 여백과 최대 너비는 프로젝트의 브레이크포인트에서 명시된 컨테이너가 담당합니다. 내부 요소가 컨테이너를 가득 채울 필요는 없습니다.",
-    "radius_intro": "재사용할 값을 형태 역할에 연결합니다. 윤곽을 공유하는 중첩 요소는 안쪽으로 갈수록 반경을 줄이고, 독립 컨트롤·알약형·원형은 하나의 공식에 끼워 맞추지 않고 따로 분류합니다.",
+    "spacing_intro": "간격에 쓰는 프리미티브 토큰은 몇 가지로 제한합니다. 콘텐츠 사이 간격, 섹션 사이 간격, 컨테이너 안쪽 여백에는 브레이크포인트별로 다른 토큰을 연결할 수 있습니다. 간격을 4나 8의 배수로 정할 필요는 없습니다.",
+    "layout_intro": "프로젝트의 브레이크포인트별로 페이지 여백과 최대 너비를 정할 컨테이너를 지정합니다. 내부 요소가 컨테이너를 가득 채울 필요는 없습니다.",
+    "radius_intro": "요소의 모양에 따라 모서리 반경을 지정합니다. 중첩된 요소가 윤곽을 공유하면 안쪽으로 갈수록 반경을 줄입니다. 독립된 컨트롤과 알약형·원형 요소는 따로 분류합니다.",
     "changes_intro": "현재 값과 별칭이 제안 토큰에 어떻게 대응하는지 정리했습니다. 삭제 항목과 유지하는 예외도 포함합니다.",
     "decisions_intro": "주요 결정, 유지하는 예외, 채택하지 않은 대안, 남은 과제를 구분해 승인된 표준처럼 읽히지 않도록 합니다.",
     "color_primitives_caption": "컬러 프리미티브",
@@ -1735,7 +1738,7 @@
     "th_value": "값",
     "th_formats": "색 표기",
     "srgb_mapped": "sRGB로 변환",
-    "color_formats_note": "hex, rgb(), oklch() 표기는 제안 값을 변환해 반올림한 값입니다. sRGB 범위를 벗어난 oklch() 색은 hex와 rgb()에 sRGB로 변환한 색을 보여 주며, 대비도 그 색으로 계산합니다.",
+    "color_formats_note": "hex, rgb(), oklch() 표기는 제안한 값을 변환한 뒤 반올림한 결과입니다. oklch() 색상이 sRGB 범위를 벗어나면 sRGB로 변환한 색상을 hex와 rgb()로 표시하고, 이 색상으로 명암비를 계산합니다.",
     "th_consolidates": "통합 대상",
     "th_evidence": "근거",
     "th_role": "역할",
@@ -1751,11 +1754,11 @@
     "font_family": "글꼴",
     "font_size": "크기",
     "font_weight": "굵기",
-    "line_height": "행간",
+    "line_height": "줄 높이",
     "letter_spacing": "자간",
     "unknown": "알 수 없음",
     "hypothesis": "새로 정한 값",
-    "boundary_text_new_system": "신규 시스템 제안입니다. '새로 정한 값'으로 표시한 값은 제시된 요구사항·콘텐츠·브랜드·플랫폼 제약에서 이번에 새로 고른 값이며, 기존 프로젝트 값이나 측정 결과가 아닙니다. 렌더링해서 검사하고, 미확정 결정은 도입 전에 프로젝트 담당자와 확인해 주세요.",
+    "boundary_text_new_system": "새 디자인 시스템을 위한 제안입니다. ‘새로 정한 값’은 요구 사항과 콘텐츠·브랜드·플랫폼의 제약을 고려해 선택했습니다. 기존 프로젝트에서 가져오거나 측정한 값은 아닙니다. 적용한 화면을 확인하고 도입 전에 미정인 사항을 프로젝트 담당자와 논의해 주세요.",
     "none": "기록 없음",
     "status_proposed": "제안",
     "status_retained": "유지",
@@ -1775,15 +1778,15 @@
     "legend_retained": "현재 프로젝트 토큰을 그대로 둡니다.",
     "legend_hypothesis": "프로젝트에 값이 없어 이번에 새로 고른 값입니다. 렌더링해서 확인해야 합니다.",
     "legend_unknown": "근거가 없어 아직 정하지 않았습니다.",
-    "legend_srgb": "sRGB 화면에서 표시할 수 있는 가장 가까운 색으로 바꿔 보여 줍니다.",
+    "legend_srgb": "sRGB 범위로 변환한 색상을 hex와 rgb()로 표시하고, 이 색상으로 명암비를 계산합니다.",
     "decision_retained": "유지하는 예외",
     "decision_rejected": "채택하지 않은 대안",
     "decision_open": "남은 과제",
-    "specimen_text": "근거 있는 글자는 1,280px에서도 375px에서도 잘 읽힙니다.",
-    "footer": "검토용 문서입니다. 프로젝트 담당자가 도입하고 구현 검증을 통과한 뒤에만 기준 값이 됩니다.",
+    "specimen_text": "화면 너비가 1,280px일 때와 375px일 때 이 문장을 비교해 보세요.",
+    "footer": "검토용 문서입니다. 프로젝트 담당자가 제안을 채택하고 구현 결과가 검증을 통과해야 해당 값을 기준으로 사용할 수 있습니다.",
     "placeholder_warning": "템플릿 미완성: 자리표시자 {count}개가 남아 있습니다. 공유하기 전에 값을 채우거나 '알 수 없음'으로 표시해 주세요.",
     "naming_title": "토큰 이름 규칙",
-    "naming_intro": "디자이너와 개발자가 원시 값을 찾아보지 않고도 토큰을 예측할 수 있도록 하나의 규칙으로 이름을 짓습니다.",
+    "naming_intro": "디자이너와 개발자가 원시 값을 찾아보지 않고도 토큰 이름을 짐작할 수 있도록 일관된 규칙을 사용합니다.",
     "anatomy_primitive": "프리미티브 이름",
     "anatomy_semantic": "시맨틱 이름",
     "contrast_pass": "충족",
@@ -1795,7 +1798,7 @@
     "radius_note": "각 모서리는 제안한 반경으로 그렸습니다.",
     "ramp_label": "팔레트",
     "posters_title": "서체 견본",
-    "posters_intro": "각 카드는 제안한 서체를 이 제안서의 표면·글자·모서리 토큰 위에 그립니다. 카드는 제안을 미리 보여 줄 뿐, 채택된 스타일이 아닙니다.",
+    "posters_intro": "각 카드에서 제안한 글꼴을 배경색과 글자색에 맞춰 미리 볼 수 있습니다. 모서리 반경을 지정했다면 카드에도 적용됩니다. 아직 확정된 스타일은 아닙니다.",
     "poster_glyphs": "글리프",
     "poster_headline": "제목",
     "poster_body": "본문",
@@ -1815,15 +1818,15 @@
     "poster_network_note": "제공 방식이 Google Fonts인 카드는 fonts.googleapis.com과 fonts.gstatic.com에서 글꼴을 불러오며, 이때 보는 사람의 IP 주소와 글꼴 요청이 Google로 전송됩니다. 페이지의 나머지 부분은 네트워크 요청을 하지 않습니다.",
     "poster_local_note": "자체 호스팅 글꼴과 시스템 글꼴은 이 페이지를 보는 기기에 설치된 경우에만 보입니다. 없으면 카드는 글꼴 목록의 다음 글꼴로 표시됩니다.",
     "cover_label": "디자인 토큰 제안",
-    "cover_art_note": "이 제안의 radius와 간격 토큰으로 그린 선",
+    "cover_art_note": "제안한 모서리 반경과 간격 토큰으로 그린 선",
     "ladder_title": "타입 스케일",
     "ladder_base": "(기준 크기)",
     "story_title": "색 역할 살펴보기",
-    "story_intro": "스크롤하면 역할이 하나씩 바뀝니다. 램프에는 그 역할이 맥락마다 쓰는 원시 토큰이 표시되고, 견본에는 첫 번째 대비 쌍이 칠해집니다.",
+    "story_intro": "스크롤하면서 색상의 역할을 하나씩 살펴보세요. 팔레트에서 각 조건에 쓰이는 프리미티브 토큰을 강조합니다. 명암비를 계산할 수 있는 조합이 있으면 첫 번째 조합을 견본에 표시합니다.",
     "brand": "브랜드 컬러",
-    "brand_intro": "브랜드를 알아보게 하는 색입니다. oklch를 먼저 쓰고, 필요한 도구를 위해 hex와 rgb로 변환해 둡니다.",
+    "brand_intro": "브랜드 색상은 oklch()로 먼저 표시하고, 다른 도구에서도 쓸 수 있도록 hex와 rgb() 값도 함께 제공합니다.",
     "brand_mark": "브랜드",
-    "story_intro_ui": "스크롤하면 역할이 하나씩 바뀝니다. 화면은 이 제안의 역할만으로 제안한 테마마다 한 번씩 칠했고, 지금 보는 역할이 모든 화면에 표시되며 대비도 테마마다 검사합니다.",
+    "story_intro_ui": "스크롤하면 테마별 예시 화면에서 각 색상의 쓰임을 확인할 수 있습니다. 예시에는 제안한 색상을 사용했습니다. 지정한 색상 조합 중 명암비를 계산할 수 있는 경우에만 결과를 표시합니다.",
     "ui_title": "이번 주 예약",
     "ui_muted": "5분 전에 업데이트됨",
     "ui_input": "환자 검색",
@@ -1833,18 +1836,21 @@
     "ui_destructive": "예약 2건을 저장하지 못했습니다",
     "type_roles_title": "텍스트 역할",
     "space_roles_title": "간격 적용",
-    "zoom_note": "실제 크기의 {zoom}배로 그림",
+    "zoom_note": "실제 크기의 {zoom}배로 표시",
     "ui_chip": "대기 3건",
     "ui_menu_week": "이번 주",
     "ui_menu_month": "이번 달",
-    "radius_full": "완전 원형",
+    "radius_full": "최대한 둥글게",
     "export": "내보내기",
-    "export_intro": "제안을 코드에 바로 붙여 넣을 수 있습니다. CSS는 라이트 값을 :root에, 다크 값을 .dark에, 브레이크포인트 값을 미디어 쿼리에 넣고, JSON은 Design Tokens Format Module 2025.10을 따라 테마마다 그룹을 두고 원시 토큰을 가리키며, 값마다 근거 상태를 함께 적습니다. 가설은 표시되고, 알 수 없는 값은 CSS에는 주석으로 남고 JSON에서는 빠지며, 형식으로 나타낼 수 없는 값은 $extensions에 CSS로 남습니다.",
+    "export_intro": "CSS 또는 JSON을 복사해 프로젝트에서 검토하세요. CSS에서 기본값과 라이트 테마 값은 :root에, 다크 테마 값은 .dark에 둡니다. 너비를 알 수 있는 브레이크포인트에는 미디어 쿼리를 사용합니다. JSON은 Design Tokens Format Module 2025.10에 따라 테마 등 적용 조건별로 토큰 참조를 묶고 프리미티브별로 근거를 기록합니다. ‘새로 정한 값’에는 hypothesis 표시가 붙습니다. ‘알 수 없음’은 CSS에 주석으로 남기고 JSON에서는 제외합니다. 형식상 표현할 수 없는 값은 $extensions에 CSS로 저장합니다.",
     "export_css_title": "CSS 사용자 정의 속성",
     "export_json_title": "디자인 토큰 JSON",
     "copy": "복사",
     "copied": "복사했습니다",
-    "copy_failed": "선택했습니다. Ctrl+C 또는 Cmd+C로 복사하세요."
+    "copy_format": "{format} 복사",
+    "copied_format": "{format} 복사 완료",
+    "copied_status": "{title}을 복사했습니다.",
+    "copy_failed": "자동 복사에 실패해 코드를 선택했습니다. Ctrl+C 또는 Cmd+C를 눌러 복사하세요."
   },
   "ja": {
     "skip": "トークン提案の本文へ移動",
@@ -1865,9 +1871,9 @@
     "meta_status": "ステータス",
     "meta_approach": "提案の方法",
     "approach_auto": "AI自動提案",
-    "approach_guided": "質問による提案",
+    "approach_guided": "回答に基づく提案",
     "choices_title": "選んだ方向",
-    "choices_intro": "質問への回答と、各回答から決めたトークンです。方向から選んだ値は「新たに決めた値」と示し、AIに任せた項目にはトークンを結び付けません。",
+    "choices_intro": "回答をどのトークンに反映したかを示します。ご希望に合わせて選んだ値には「新たに決めた値」と表示します。AIに任せた項目のトークン欄には「—」と表示します。",
     "choices_caption": "質問への回答",
     "th_question": "質問",
     "th_answer": "回答",
@@ -1878,7 +1884,7 @@
     "boundary_text": "このページの名前と値は、確認したプロジェクト資料から導いた提案です。ソースやレンダリング結果の根拠がない値は「不明」のままにしています。導入前に実装担当者と確認してください。",
     "model_intro": "プリミティブトークンは再利用する値を持ち、セマンティックトークンは役割に名前を付けて、ブレークポイント・言語・テーマごとにプリミティブを参照します。コンポーネントはセマンティックトークンだけを使います。",
     "model_primitive": "プリミティブ",
-    "model_primitive_desc": "コンポーネントの意味を持たない固定値",
+    "model_primitive_desc": "特定のコンポーネントに依存しない固定値",
     "model_semantic": "セマンティック",
     "model_semantic_desc": "文脈に応じてプリミティブを参照する役割",
     "model_component": "コンポーネント",
@@ -1887,10 +1893,10 @@
     "stats_note": "現在使われている生の値の数 → 提案するプリミティブの数",
     "primitives": "プリミティブトークン",
     "semantic": "セマンティックトークン",
-    "color_intro": "状態・データ・検証の色は、アクセントカラーとは分けて整理します。セマンティックの組み合わせには、指定した背景色とのコントラストを示します。",
+    "color_intro": "状態表示、データの可視化、入力内容の検証に使う色は、アクセントカラーと区別します。指定した前景色と背景色のコントラスト比も示します。",
     "typography_intro": "プリミティブは、実際のフォント、代替フォント、文字体系、役割ごとに定義します。見本は提案値で表示し、根拠なく別のフォントの字間や行間を流用しません。",
-    "spacing_intro": "プリミティブのスケールは小さく保ちます。コンテンツ間隔、セクション間隔、コンテナ余白などのセマンティックな役割は、ブレークポイントごとにプリミティブを参照します。4/8の倍数ルールは前提にしません。",
-    "layout_intro": "ページ余白と最大幅は、プロジェクトのブレークポイントで明示したコンテナが担います。内側の要素がコンテナいっぱいに広がる必要はありません。",
+    "spacing_intro": "間隔を表すプリミティブトークンは少数に絞ります。コンテンツ間の距離、セクション間の距離、コンテナの内側の余白には、ブレークポイントごとに異なるトークンを指定できます。間隔を4や8の倍数にそろえる必要はありません。",
+    "layout_intro": "プロジェクトのブレークポイントごとに、ページの余白と最大幅を設定するコンテナを指定します。内部の要素が幅いっぱいに広がる必要はありません。",
     "radius_intro": "再利用する値を形の役割に対応付けます。輪郭を共有する入れ子の要素は内側ほど角丸を小さくし、独立したコントロールやピル型・円形は一つの式に当てはめず分類します。",
     "changes_intro": "現在の値やエイリアスと提案トークンの対応です。削除するものと、維持する例外も含みます。",
     "decisions_intro": "主な決定、維持する例外、採用しなかった案、残りの課題を分けて記載し、承認済みの標準と誤解されないようにします。",
@@ -1913,7 +1919,7 @@
     "th_value": "値",
     "th_formats": "色の表記",
     "srgb_mapped": "sRGBに変換",
-    "color_formats_note": "hex、rgb()、oklch() の表記は提案値を変換して丸めた値です。sRGB の範囲外の oklch() の色は、hex と rgb() に sRGB へ変換した色を示し、コントラストもその色で計算します。",
+    "color_formats_note": "hex、rgb()、oklch() の値は、提案値を変換してから丸めています。oklch() の色が sRGB の色域外にある場合は、sRGB に変換した色を hex と rgb() で示し、その色でコントラスト比を計算します。",
     "th_consolidates": "統合対象",
     "th_evidence": "根拠",
     "th_role": "役割",
@@ -1929,11 +1935,11 @@
     "font_family": "フォント",
     "font_size": "サイズ",
     "font_weight": "ウェイト",
-    "line_height": "行間",
+    "line_height": "行の高さ",
     "letter_spacing": "字間",
     "unknown": "不明",
     "hypothesis": "新たに決めた値",
-    "boundary_text_new_system": "新規システムの提案です。「新たに決めた値」と示した値は、示された要件・コンテンツ・ブランド・プラットフォームの制約から今回新しく選んだもので、既存のプロジェクトの値や測定結果ではありません。レンダリングして確認し、未確定の判断は導入前にプロジェクト担当者と確認してください。",
+    "boundary_text_new_system": "新しいデザインシステムの提案です。「新たに決めた値」は、要件とコンテンツ・ブランド・プラットフォームの制約を踏まえて選びました。既存のプロジェクトで使っていた値や実測値ではありません。表示結果を確認し、未決事項は導入前にプロジェクト担当者と相談してください。",
     "none": "記録なし",
     "status_proposed": "提案",
     "status_retained": "維持",
@@ -1953,15 +1959,15 @@
     "legend_retained": "現在のプロジェクトのトークンをそのまま残します。",
     "legend_hypothesis": "プロジェクトに値がなかったため、今回新たに選んだ値です。レンダリングして確認する必要があります。",
     "legend_unknown": "根拠がないため、まだ決めていません。",
-    "legend_srgb": "sRGBの画面で表示できる最も近い色に変換して示します。",
+    "legend_srgb": "hex と rgb() の表記とコントラスト比の計算には、sRGB の色域に収めた色を使います。",
     "decision_retained": "維持する例外",
     "decision_rejected": "採用しなかった案",
     "decision_open": "残りの課題",
-    "specimen_text": "根拠のある文字組みは、1,280pxでも375pxでも読みやすく保たれます。",
-    "footer": "レビュー用の資料です。プロジェクト担当者が導入し、実装の検証を通過した後に初めて正式な値になります。",
+    "specimen_text": "画面幅が1,280pxのときと375pxのときで、この文の読みやすさを比べてください。",
+    "footer": "レビュー用の資料です。提案した値は、プロジェクト担当者の承認と実装の検証を経て正式な値となります。",
     "placeholder_warning": "テンプレート未完成：プレースホルダーが{count}個残っています。共有する前に値を入れるか「不明」と明記してください。",
     "naming_title": "トークンの命名規則",
-    "naming_intro": "デザイナーと開発者が生の値を調べなくてもトークンを推測できるよう、一つの規則で命名します。",
+    "naming_intro": "デザイナーや開発者が元の値を調べなくてもトークン名を推測できるよう、命名規則を統一しています。",
     "anatomy_primitive": "プリミティブ名",
     "anatomy_semantic": "セマンティック名",
     "contrast_pass": "基準を満たす",
@@ -1973,7 +1979,7 @@
     "radius_note": "各角は提案した角丸で描画しています。",
     "ramp_label": "パレット",
     "posters_title": "書体見本",
-    "posters_intro": "各カードは、提案した書体をこの提案の面・文字・角丸トークンで描きます。カードは提案のプレビューであり、採用済みのスタイルではありません。",
+    "posters_intro": "各カードでは、提案した背景色と文字色で書体をプレビューできます。角丸の指定があれば、それも反映します。スタイルはまだ検討中です。",
     "poster_glyphs": "グリフ",
     "poster_headline": "見出し",
     "poster_body": "本文",
@@ -1991,17 +1997,17 @@
     "poster_hero_cjk": "あ",
     "poster_cjk_line": "あいうえお アイウエオ 漢字",
     "poster_network_note": "配信方法が Google Fonts のカードは fonts.googleapis.com と fonts.gstatic.com からフォントを読み込み、閲覧者の IP アドレスとフォントのリクエストが Google に送られます。ページのその他の部分はネットワーク通信を行いません。",
-    "poster_local_note": "セルフホストのフォントとシステムフォントは、このページを表示している端末にインストールされている場合にのみ表示されます。ない場合は、フォント指定の次のフォントで表示されます。",
+    "poster_local_note": "このページでは、セルフホストのフォントとシステムフォントは端末にインストールされている場合にのみ使えます。未インストールの場合は、指定順に次の候補を使います。",
     "cover_label": "デザイントークン提案",
     "cover_art_note": "この提案の角丸と余白のトークンから描いた線",
     "ladder_title": "タイプスケール",
     "ladder_base": "（基準サイズ）",
     "story_title": "色の役割を見る",
-    "story_intro": "スクロールすると役割が一つずつ切り替わります。ランプにはその役割が各コンテキストで使うプリミティブが示され、見本には最初のコントラストの組み合わせが塗られます。",
+    "story_intro": "スクロールすると、表示中の役割が参照するプリミティブトークンを条件ごとにパレット上で強調します。コントラスト比を計算できた最初の組み合わせを見本に表示します。",
     "brand": "ブランドカラー",
-    "brand_intro": "ブランドを見分ける色です。oklch を先に記し、必要なツールのために hex と rgb に変換しています。",
+    "brand_intro": "ブランドカラーは oklch() で示し、ほかのツールでも使えるように hex と rgb() の値を併記します。",
     "brand_mark": "ブランド",
-    "story_intro_ui": "スクロールすると役割が一つずつ切り替わります。画面はこの提案の役割だけで、提案したテーマごとに塗っており、表示中の役割がすべての画面に示され、コントラストもテーマごとに確認します。",
+    "story_intro_ui": "スクロールすると、提案色を使ったテーマ別の画面例で各色の使い道を確認できます。指定した色の組み合わせのうち、コントラスト比を計算できたものだけに結果を表示します。",
     "ui_title": "今週の予約",
     "ui_muted": "5分前に更新",
     "ui_input": "患者を検索",
@@ -2015,14 +2021,17 @@
     "ui_chip": "保留 3件",
     "ui_menu_week": "今週",
     "ui_menu_month": "今月",
-    "radius_full": "完全な丸",
+    "radius_full": "最大の丸み",
     "export": "書き出し",
-    "export_intro": "提案をそのままコードに貼り付けられます。CSS はライトの値を :root に、ダークの値を .dark に、ブレークポイントの値をメディアクエリに入れ、JSON は Design Tokens Format Module 2025.10 に沿って、テーマごとのグループからプリミティブを参照し、値ごとに根拠の状態を記します。仮説には印が付き、未確定の値は CSS ではコメントとして残り JSON からは外れ、形式で表せない値は $extensions に CSS として残ります。",
+    "export_intro": "CSS または JSON をコピーしてプロジェクトで確認できます。CSS では、既定値とライトテーマの値を :root に、ダークテーマの値を .dark に指定します。幅が分かるブレークポイントにはメディアクエリを使います。JSON は Design Tokens Format Module 2025.10 に従い、テーマなどの適用条件ごとにトークンの参照をまとめ、プリミティブごとに根拠を記録します。「新たに決めた値」には hypothesis と記します。「不明」の値は CSS のコメントに残し、JSON からは除きます。形式上表現できない値は $extensions に CSS として保存します。",
     "export_css_title": "CSS カスタムプロパティ",
     "export_json_title": "デザイントークン JSON",
     "copy": "コピー",
     "copied": "コピーしました",
-    "copy_failed": "選択しました。Ctrl+C または Cmd+C でコピーしてください。"
+    "copy_format": "{format}をコピー",
+    "copied_format": "{format}をコピーしました",
+    "copied_status": "{title}をコピーしました。",
+    "copy_failed": "自動コピーに失敗したため、コードを選択しました。Ctrl+C または Cmd+C でコピーしてください。"
   }
 }
   </script>
@@ -2051,7 +2060,7 @@
         const warning = document.createElement("p");
         warning.className = "placeholder-warning";
         warning.setAttribute("role", "status");
-        const template = strings.placeholder_warning || "{count} placeholder(s) remain.";
+        const template = strings.placeholder_warning || "Unresolved placeholders: {count}.";
         warning.textContent = template.replace("{count}", String(found.size));
         const intro = document.querySelector(".intro");
         if (intro) intro.prepend(warning);
@@ -2109,16 +2118,19 @@
       // Clipboard API they select the code so it can be copied by hand.
       const status = document.querySelector(".copy-status");
       for (const button of document.querySelectorAll(".copy-button[data-copy]")) {
+        const label = button.textContent;
+        const copied = (strings.copied_format || strings.copied || "Copied").replace("{format}", button.dataset.format);
         button.addEventListener("click", async () => {
           const code = document.getElementById(button.dataset.copy);
           if (!code) return;
-          const label = strings.copy || "Copy";
           const title = document.getElementById(button.dataset.copy + "-title");
           try {
             await navigator.clipboard.writeText(code.textContent);
             button.dataset.state = "done";
-            button.textContent = strings.copied || "Copied";
-            if (status) status.textContent = (strings.copied || "Copied") + (title ? ": " + title.textContent : "");
+            button.textContent = copied;
+            if (status) status.textContent = title && strings.copied_status
+              ? strings.copied_status.replace("{title}", title.textContent)
+              : copied;
             window.clearTimeout(Number(button.dataset.timer));
             button.dataset.timer = String(window.setTimeout(() => {
               button.textContent = label;
@@ -2135,7 +2147,7 @@
             const selection = window.getSelection();
             selection.removeAllRanges();
             selection.addRange(range);
-            if (status) status.textContent = strings.copy_failed || "Selected; press Ctrl+C or Cmd+C to copy.";
+            if (status) status.textContent = strings.copy_failed || "Automatic copy failed. The code is selected. Press Ctrl+C or Cmd+C to copy it.";
           }
         });
       }

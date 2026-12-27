@@ -6,7 +6,7 @@ follow that `SKILL.md` and its bundled files instead; the contracts below are
 summaries. When it is not readable, these contracts are the **limited** level:
 they keep handoffs consistent, but they do not include the focused skill's
 scoring rules, schemas, validators, or renderers. Report every limited step as
-limited, and do not claim a check or script that is not available ran.
+limited, and never report that you ran an unavailable check or script.
 
 ## Delivery order
 
@@ -255,13 +255,14 @@ recommended proposal in prose, not inside this object.
 
 For shared nested contours, record either the inward semantic token step or a
 measured concentric offset. Classify independent components and pills instead
-of forcing them into the shared-contour rule. Produce unresolved overages and
-radius mismatches. Do not treat default limits or another system's pixel values
-as universal laws. When spacing, containers, or typography are in scope, also
-record semantic spacing roles, responsive mappings, container ownership, and
-the actual font, fallback, script, language, size, weight, letter spacing, line
-height, line length, project token, and rendered evidence. Do not use an
-external typography table as a pass/fail threshold.
+of forcing them into the shared-contour rule. Report any unresolved budget
+overruns and corner radius mismatches. Do not treat default limits or another
+system's pixel values as universal laws. When spacing, containers, or
+typography are in scope, also record semantic spacing roles, responsive
+mappings, container ownership, and the actual font, fallback, script, language,
+size, weight, letter spacing, line height, line length, project token, and
+rendered evidence. Do not use an external typography table as a pass/fail
+threshold.
 
 Separate four paths: auditing or normalizing an existing system, proposing a
 new system, verifying a rendered proposal, and building proposal files. When
@@ -273,14 +274,13 @@ procedure: write the JSON, validate it, render it with the bundled renderer
 where Python is available, inspect it at wide and narrow viewports, and report
 both paths without implying adoption.
 
-When normalizing, trace numeric proposals to inspected project or rendered
-evidence; if that evidence is unavailable, leave values `unknown` instead of
-inventing a complete scale. When the user asks for a new system and no project
-tokens exist, label each new value as a design hypothesis with its rationale,
-keep supplied project values as observed, propose a dark theme beside light as
-hypotheses checked for contrast unless the user or brief excludes it, and leave
-its adoption as an open decision. Report contrast or reflow as measured only
-after checking the rendered proposal.
+When normalizing, trace numeric proposals to project or rendered evidence.
+Leave unsupported values `unknown`. When the user asks for a new system and no
+project tokens exist, label each new value as a design hypothesis with its
+rationale. Keep supplied project values as observed. Propose both light and
+dark themes unless the user or brief excludes dark mode, and check contrast
+in each proposed theme. Leave adoption of dark mode open. Report contrast or
+reflow as measured only after checking the rendered proposal.
 
 Trim short display text with `text-box: trim-both cap alphabetic` by default:
 headings, control and badge labels, text beside icons, and decorative text such
@@ -295,15 +295,15 @@ Korean, Japanese, and fallback fonts have their own metrics, so judge them only
 in a rendering; without one, the result stays unknown.
 
 Before proposing token values, ask once whether to make an AI proposal or a
-guided one, unless the request already says. A guided proposal asks the
-user's direction questions together in one message and records each answer;
-at the limited level the question bank is unavailable, so ask in plain words
-about color family, screen theme, type style, and corner style, and record the
-answers in the report. When no answer is possible, such as in a non-interactive
-run, make the AI proposal. Colors may be written as hex, `rgb()`, `rgba()`, or
-`oklch()`. Name each proposed typeface with its fallback, the scripts it must
-cover, and its license, or `unknown`; do not claim that a font service serves a
-family you have not confirmed.
+guided one, unless the request already says. For a guided proposal, ask all
+remaining questions about design preferences in one message and record each
+answer in the report. At the limited level the question bank is unavailable,
+so ask in plain words about color family, screen theme, type style, and corner
+style. When no answer is possible, such as in a
+non-interactive run, make the AI proposal. Colors may be written as hex,
+`rgb()`, `rgba()`, or `oklch()`. Name each proposed typeface with its fallback,
+the scripts it must cover, and its license, or `unknown`; do not claim that a
+font service serves a family you have not confirmed.
 
 The proposal schema, validator, renderer, and HTML template belong to the
 `review-visuals` package. At the limited level they are unavailable: present
@@ -357,13 +357,13 @@ For a full review, record for each pattern:
   other content, and has a way to pause, stop, or hide it;
 - the evidence state of the reduced-motion behavior.
 
-Replace or remove scroll hijacking. A native scroll effect must leave
-content available without motion. Nonessential interaction motion needs
-a reduction or disable path. Moving content that starts automatically,
-lasts more than five seconds beside other content and cannot be paused,
-stopped or hidden fails unless the movement is essential to the activity.
-Brand expression alone cannot establish essentiality. Flashing needs an
-analysis of the rendered content. Record unchecked behavior in `unknowns`.
+Replace or remove scroll hijacking. A native scroll effect must leave content
+available without motion. Users must be able to reduce or disable nonessential
+motion triggered by interactions. Moving content that starts automatically,
+lasts more than five seconds beside other content and cannot be paused, stopped
+or hidden fails unless the movement is essential to the activity. Brand
+expression alone cannot establish essentiality. Flashing needs an analysis of
+the rendered content. Record unchecked behavior in `unknowns`.
 
 ### Check accessibility (`check-accessibility`)
 
@@ -379,17 +379,17 @@ For each check, record:
 - fix;
 - verification method.
 
-A report with no failed check and no required unknown check has no reported
-blockers. That is neither release readiness nor WCAG conformance; list the
-criteria that were not checked.
+Report no blockers only if no check failed, every required check has a known
+result, and every pass has an evidence state. That is neither release readiness
+nor WCAG conformance; list the criteria that were not checked.
 
 ### Verify changes (`verify-changes`)
 
 When the user asked for deletion or consolidation, keep those decisions and a
-reversible change plan in scope; a request to verify a change makes no new
-deletions. Apply authorized changes before final checks; leave proposals
-unapplied for review-only requests. Repeat affected checks if verification
-prompts an additional edit.
+reversible change plan in scope; a request to verify a change does not
+authorize further deletions. Apply authorized changes before final checks;
+leave proposals unapplied for review-only requests. Repeat affected checks if
+verification prompts an additional edit.
 
 Declare the operation (`review` or `edit`) and the verification scope. Use
 targeted verification for a narrow change: check the changed content,
@@ -401,33 +401,40 @@ no release claim. Observed hard failures are reported in either scope.
 
 In release verification, run the ten baseline tests: deletion, substitution,
 semantic structure, glance hierarchy, primary task, growth, reflow, keyboard
-and focus, reduced motion, and provenance. A release verification needs at
-least one baseline check executed to a pass or a fail on observed or measured
-evidence; a report whose baselines are all not applicable, unknown, or
-inferred is not a pass.
-In either scope, when nested rounded surfaces
-exist or changed, also run nested-radius coherence verification. When reusable
+and focus, reduced motion, and provenance. For release verification, at least
+one baseline check must have a pass or fail result supported by observed or
+measured evidence. A report cannot pass if every baseline is not applicable,
+unknown, or inferred.
+
+In either scope, when nested rounded surfaces exist or
+changed, also run nested-radius coherence verification. When reusable
 components changed, verify required anatomy, states, content, responsive
 behavior, accessibility, and design-code parity. When affordances, action
 hierarchy, disclosure, grouping, or a design-system migration changed, run the
 matching conditional checks. When normal motion changed, require both
 `motion-playback` and `reduced-motion`. Exercise first feedback, interruptions,
-final state and focus in each mode. Record each result separately. A mode
-that could not be exercised remains required and unknown.
-When a mapped journey changed, repeat the affected runs and record
-the result as `journey-paths`. It stays unknown when no
-required run pairs with an earlier run under the same journey, scenario, input
-method, viewport, and locale. When a container that resizes during interaction
-changed, read the operated control's position at runtime before the change,
-on each animation frame during it when the change is animated, and after it
-settles, with normal and reduced-motion preferences, and record
-`control-anchor-stability`; it passes only on measured coordinates that never
-move more than `1px`. When spacing, containers, typography, `text-box`
+final state and focus in each mode. Record each result separately. A mode that
+could not be exercised remains required and unknown.
+
+When a mapped journey changed, repeat the affected runs and record the result
+as `journey-paths`. It
+stays unknown when no required run pairs with an earlier run under the same
+journey, scenario, input method, viewport, and locale.
+
+When a change affects a container that resizes during interaction or a
+button's appearance between states, record `control-anchor-stability`.
+Measure the same control's position before the interaction, on each animation
+frame if animated, and after the layout settles. For buttons, also measure
+their width, height, and their neighbors' positions. Test with normal and
+reduced-motion preferences. A pass requires measurements that vary by no more
+than `1px`.
+
+When spacing, containers, typography, `text-box`
 trimming, or a token proposal changed, run the matching checks and record them
 as `custom`. A pass on `primary-task`, `keyboard-focus`, `reflow`,
 `motion-playback`, `reduced-motion`, `assistive-technology` or `journey-paths`
-needs observed or measured runtime evidence. Screenshots and inferences
-cannot pass these checks. Record untested behavior as unknown.
+needs observed or measured runtime evidence. Screenshots and inferences cannot
+pass these checks. Record untested behavior as unknown.
 
 ## Dependency rules
 

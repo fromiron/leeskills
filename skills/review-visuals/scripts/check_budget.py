@@ -112,9 +112,9 @@ def check_radius_relationships(data: dict[str, Any]) -> dict[str, Any]:
     if not isinstance(relationships_value, list):
         die("radius_relationships must be an array")
     if scope == "evaluated" and not relationships_value:
-        die("radius_scope evaluated requires at least one radius relationship")
+        die('When radius_scope is "evaluated", specify at least one radius relationship.')
     if scope in {"none", "unknown"} and relationships_value:
-        die(f"radius_scope {scope} requires an empty radius_relationships array")
+        die(f'When radius_scope is "{scope}", leave the radius_relationships array empty.')
 
     results: list[dict[str, Any]] = []
     relationship_ids: set[str] = set()
@@ -378,14 +378,14 @@ def check(data: dict[str, Any]) -> dict[str, Any]:
 
     missing_core_limits = sorted(set(DEFAULT_LIMITS) - set(limits))
     if missing_core_limits:
-        die("limits missing core metrics: " + ", ".join(missing_core_limits))
+        die("Required metrics missing from limits: " + ", ".join(missing_core_limits))
 
     missing_observed = sorted(set(limits) - set(observed))
     extra_observed = sorted(set(observed) - set(limits))
     if missing_observed:
-        die("observed missing metrics: " + ", ".join(missing_observed))
+        die("Metrics missing from observed: " + ", ".join(missing_observed))
     if extra_observed:
-        die("observed metrics missing limits: " + ", ".join(extra_observed))
+        die("Metrics in observed with no matching limit: " + ", ".join(extra_observed))
 
     exceptions_value = data.get("exceptions", [])
     if not isinstance(exceptions_value, list):
@@ -441,8 +441,8 @@ def check(data: dict[str, Any]) -> dict[str, Any]:
         elif overage and evidence_state == "unknown":
             # The record already names a source; what is missing is a confirmed count.
             warnings.append(
-                f"{metric} is over its limit and its count evidence is unknown; "
-                "confirm the count from the artifact"
+                f"{metric} exceeds its limit. The count is unverified. "
+                "Check the count against the artifact."
             )
         results[metric] = {
             "observed": count,
@@ -491,7 +491,7 @@ def check(data: dict[str, Any]) -> dict[str, Any]:
         "note": (
             "Documented exceptions, counts without observed or measured evidence, "
             "unverified nested-radius scope, and unverified text-box roles still "
-            "require human review. A missing text-box trim is only a suggestion."
+            "require human review. If text-box trimming is missing, the report recommends adding it."
         ),
     }
 

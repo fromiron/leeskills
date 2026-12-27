@@ -51,7 +51,7 @@
         "accessibility",
         "motion_interaction"
       ],
-      "description": "Scored audit only. Each category's evidence_state is its weakest required item; a category whose state is unknown or whose unknown_items is not empty may score at most half its max.",
+      "description": "Scored audit only. Use the weakest evidence_state among a category's required items. If all checked items are observed or measured, you may list unchecked items separately in unknown_items. A category can receive at most half its maximum score if its evidence_state is unknown or its unknown_items list is nonempty.",
       "properties": {
         "content_grounding": {
           "allOf": [

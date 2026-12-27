@@ -593,7 +593,7 @@ class CommandTests(unittest.TestCase):
 
         no_detail = self.guided_proposal()
         del no_detail["preferences"][0]["detail"]
-        cases.append((no_detail, "needs its text in detail"))
+        cases.append((no_detail, 'put the written answer in the "detail" field'))
 
         bad_color = self.guided_proposal()
         bad_color["preferences"][0]["detail"] = "hsl(220 60% 50%)"
@@ -665,9 +665,9 @@ class CommandTests(unittest.TestCase):
     def test_guided_proposal_page_shows_choices_and_approach(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             for language, title, approach in (
-                ("ko", "선택한 방향", "질의 기반 제안"),
+                ("ko", "선택한 방향", "답변을 반영한 제안"),
                 ("en", "Your choices", "Guided by your answers"),
-                ("ja", "選んだ方向", "質問による提案"),
+                ("ja", "選んだ方向", "回答に基づく提案"),
             ):
                 document = self.guided_proposal()
                 document["language"] = language
@@ -876,7 +876,7 @@ class CommandTests(unittest.TestCase):
                 str(path),
                 expected=2,
             )
-        self.assertIn("limits missing core metrics", completed.stderr)
+        self.assertIn("Required metrics missing from limits", completed.stderr)
 
     def test_visual_budget_exception_requires_human_review(self) -> None:
         limits = self.visual_limits()

@@ -244,8 +244,8 @@ class BudgetEvidenceTests(unittest.TestCase):
         self.assertEqual(
             result["warnings"],
             [
-                "shadow_levels is over its limit and its count evidence is unknown; "
-                "confirm the count from the artifact"
+                "shadow_levels exceeds its limit. The count is unverified. "
+                "Check the count against the artifact."
             ],
         )
         self.assertNotIn("record where the count came from", result["warnings"][0])
@@ -456,6 +456,24 @@ class RoutingAndCopyTests(unittest.TestCase):
         self.assertIn("Prefer one primary action when a default next step exists", rules)
         self.assertNotIn("Codeit", read(REFERENCES / "token-proposal.md"))
         self.assertNotIn("Codeit", read(SKILL / "evals" / "evals.json"))
+
+    def test_core_questions_only_offer_supported_answer_formats(self) -> None:
+        script = str(SCRIPTS / "token_questions.py")
+        for language, custom in (("en", "Or write your own"), ("ko", "직접 입력"), ("ja", "自由入力")):
+            with self.subTest(language=language):
+                single = run(script, "--language", language, "--only", "theme")
+                self.assertEqual(single.returncode, 0, single.stderr)
+                self.assertIn("1A", single.stdout)
+                self.assertNotIn(custom, single.stdout)
+                mixed = run(script, "--language", language, "--only", "theme,corner-style", "--format", "json")
+                self.assertEqual(mixed.returncode, 0, mixed.stderr)
+                document = json.loads(mixed.stdout)
+                self.assertIn(custom, document["hint"])
+                self.assertIsNone(document["questions"][0]["custom"])
+                self.assertTrue(document["questions"][1]["custom"])
+                if language == "en":
+                    self.assertRegex(single.stdout.splitlines()[0], r"\b1 short question\b")
+                    self.assertRegex(document["intro"], r"\b2 short questions\b")
 
     def test_follow_up_header_matches_the_question_count(self) -> None:
         script = str(SCRIPTS / "token_questions.py")

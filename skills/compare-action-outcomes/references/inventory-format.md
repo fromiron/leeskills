@@ -17,7 +17,7 @@ the listed fields. Strings must be nonempty with no surrounding whitespace.
 | `call_site_id` | Source location of the call. Reuse its ID when the same call appears on several screens. |
 | `screen_id` | One screen hosting the call. Record a row for each screen. |
 | `action` | One operation under comparison, such as `save` or `cancel`. |
-| `exercised_scenario_ids` | Array of scenario IDs actually exercised here. Use the same ID for the same conditions across screens. Use `[]` for known untested, and `null` or omit the field for unknown. Keep planned cases out. |
+| `exercised_scenario_ids` | Array of scenario IDs actually exercised here. Use the same ID for the same conditions across screens. Use `[]` when you know no scenarios were tested. If you do not know whether any were tested, use `null` or omit the field. Keep planned cases out. |
 | `unresolved_reason` | Explain any unresolved link, such as a dynamic slot. Required if any of the first four fields is missing or `null`. Omit for resolved calls. |
 
 ## Group and count

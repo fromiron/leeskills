@@ -5,7 +5,7 @@ license: MIT
 compatibility: Agent Skills-compatible clients. Core workflow is instruction-only; optional Python 3.9+ scripts use the standard library and no network. Recording a run uses whatever browser or test tool the client already provides.
 metadata:
   author: leeskills contributors
-  version: "0.12.0"
+  version: "0.12.1"
   languages: "en, ko, ja"
 ---
 
@@ -24,10 +24,11 @@ final verification**. Include the actual diff or changed-file paths. A proposal
 is not an applied fix. Report checks actually run and their outcomes, unverified
 items, and how to undo your changes while preserving unrelated work.
 
-Verify through the intended user flow where available and state environment
-limits. Bundled report validators check declarations, not product behavior.
-Re-run affected checks after any later edit. Keep the delivery proportionate to
-the request; a small fix does not need a full report.
+When possible, follow the intended user flow to verify your findings or
+changes. Describe any limits of the test environment. Bundled report validators
+check declarations, not product behavior. Re-run affected checks after any
+later edit. Keep the delivery proportionate to the request; a small fix does
+not need a full report.
 
 ## Supplied material
 
@@ -81,12 +82,12 @@ Every transition carries two separate statements.
 - `measured` — a recorded run performed the action and landed on the declared
   state.
 
-`measured` cannot be written into a map. It exists only when a run file
-records the step, so a transition is verified by executing it or not at all.
-In the evidence states the other skills share, a recorded run that reads the
-landed state from the product is `measured`, and a walk noted without a
-recorded run is `observed`. Never record a run you did not execute, and never
-describe a designed path as product behavior.
+`measured` cannot be written into a map. It exists only when a run file records
+the step, so a transition is verified by executing it or not at all. In the
+evidence states the other skills share, a recorded run that checks which state
+the product actually reached is `measured`, and a walk noted without a recorded
+run is `observed`. Never record a run you did not execute, and never describe a
+designed path as product behavior.
 
 The analysis keeps the layers apart as well: **intended** uses approved and
 proposed transitions and answers "does the design work"; **as-built** uses only
@@ -157,19 +158,20 @@ editing a map or a run.
 1. Confirm both sides describe the same journey under the same conditions:
    input method, viewport, locale, and starting facts. A revision identifier
    names what was compared; it does not show that anything was verified.
-2. Compare the earlier and later map and their runs with the script below.
-   It compares a run only with a run of the same journey and scenario
-   recorded under the same input method, viewport, and locale. Runs without
-   such a counterpart never hide a regression: a regression they would
-   contradict is still reported and names them. Any other as-built result is
-   reported only when they do not change it.
-3. Report regressions first, with any uncomparable run that contradicts one.
+2. Use the script below to compare the two versions of the map and their
+   recorded runs. It compares a run only with a run of the same journey and
+   scenario recorded under the same input method, viewport, and locale. The
+   script always reports regressions found from paired runs and the maps'
+   evidence. It lists any unmatched runs that contradict those findings. It
+   reports other as-built results only if including unmatched runs leaves those
+   results unchanged.
+3. Report regressions first, including any unmatched runs that contradict them.
    Report changes in effort and route as changes for a person to judge, never
    as wins or losses by count.
-4. State what could not be compared, including runs listed as uncomparable
-   and the results withheld with them or in `withheld_unattributed`, and hand
-   the result to `verify-changes`. When no run was paired, say that no
-   recorded run was compared.
+4. State what could not be compared, including unmatched runs listed under
+   `uncomparable` and the results withheld with them or in
+   `withheld_unattributed`, and hand the result to `verify-changes`. When no
+   run was paired, say that no recorded run was compared.
 
 ## Keeping the map in the project
 
@@ -215,9 +217,9 @@ python scripts/render_flow.py path/to/name.flow.json --output flow-map.html
   whether each failure state can recover.
 - `compare_flows.py` exits non-zero when it finds a regression. A run with no
   counterpart recorded under the same journey, scenario, input method,
-  viewport, and locale is listed as uncomparable, never as an improvement or a
-  regression. To compare with an earlier commit, write that revision's map to
-  a temporary file outside the project first; a review-only request allows
+  viewport, and locale is listed under `uncomparable`, never as an improvement
+  or a regression. To compare with an earlier commit, write that revision's map
+  to a temporary file outside the project first; a review-only request allows
   this, because no project file changes.
 - `render_flow.py` writes a self-contained page in English, Korean, or
   Japanese (`--language`), or a Mermaid flowchart (`--format mermaid`) for a
@@ -242,8 +244,8 @@ python scripts/validate_flow.py assets/flow-map-example.json --run assets/flow-r
 ```
 
 The scripts read declarations and recorded runs. They do not open the product,
-and a valid map is not evidence that a journey works. Without Python, write
-the map by the model reference, state that the deterministic checks did not
+and a valid map is not evidence that a journey works. Without Python, write the
+map using the flow model reference, state that the deterministic checks did not
 run, and report routes and dead ends as inferred.
 
 ## Hard gates

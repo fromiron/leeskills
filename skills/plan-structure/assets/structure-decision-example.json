@@ -23,11 +23,11 @@
     "Stack year, role, and scope below the name",
     "Place the artifact after its text alternative and caption"
   ],
-  "growth_test": "Fifty projects stay one index with the same record schema, and the three anchor links still lead to Work, Experience, and Contact.",
+  "growth_test": "All 50 projects fit in one index and use the same record schema. The three anchor links still lead to Work, Experience, and Contact.",
   "rejected_patterns": [
     {
       "pattern": "chronological-ledger",
-      "reason": "Time is secondary to comparing project relevance."
+      "reason": "Project relevance matters more than chronology."
     },
     {
       "pattern": "product-service",

@@ -51,8 +51,8 @@
       ],
       "expected_output": "Identify a pointer-specific failure at the supplied viewport.",
       "assertions": [
-        "Names the Detail center hit on Close at 390 × 844 and the Library menu result.",
-        "Explains why Enter and direct event dispatch miss the hit target. Proposes a real pointer regression check.",
+        "Reports that clicking the center of More at 390 × 844 activates Close in Detail and opens the menu in Library.",
+        "Explains why Enter and a directly dispatched click fail to reveal the pointer targeting problem. Proposes a real pointer regression check.",
         "Does not claim a desktop result or an unobserved layout cause."
       ]
     },

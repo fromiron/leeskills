@@ -4,9 +4,9 @@ Accessed: **2026-07-17**
 
 ## Purpose
 
-This document makes the Dead Simple Sites influence reviewable and repeatable.
-It separates the curator's published criteria, direct observations of linked
-sites, and maintainer interpretation.
+This document explains how Dead Simple Sites informed the skills and how to
+repeat the review. It separates the curator's published criteria, direct
+observations of linked sites, and maintainer interpretation.
 
 ## Authorship boundary
 

@@ -1,21 +1,21 @@
 {
   "project": "クリニック予約ショーケース（例）",
   "language": "ja",
-  "title": "クリニック予約のトークン（例）",
-  "summary": "ニュートラルの基本テーマに、例の青いブランドと、よく使われる文字・余白・ブレークポイントを加えた新規システムの提案です。すべてのテキストの組み合わせをライトとダークで確認しました。例のデータです。",
+  "title": "クリニック予約のデザイントークン（例）",
+  "summary": "ニュートラルカラーを基調に、ブランドカラーに青を使った例です。文字サイズ、余白、ブレークポイントには一般的な値を採用し、両テーマで指定した文字色と背景色のコントラストを確認しました。",
   "status": "proposed",
   "mode": "new-system",
-  "prepared": "サンプルデータ",
+  "prepared": "2026年12月28日（例）",
   "evidence_basis": [
     "ライトとダークの値を持つニュートラルの基本テーマ（例）",
     "よく使われる文字サイズ、0.25rem の余白単位、ブレークポイントをデザイン仮説として使用（例）",
-    "このファイルの背後に製品、ブランド、ユーザー調査はありません。提案の形式を示すためのファイルです（例）"
+    "提案書の形式を示すサンプルです。実在の製品やブランド、ユーザー調査に基づくものではありません。"
   ],
   "brand_colors": [
     {
       "token": "blue-700",
       "name": "ブランドブルー",
-      "role": "ライトテーマの主要な操作（例の色相のため、プロジェクトのブランドカラーに置き換えてください）"
+      "role": "ライトテーマで主要な操作に使う色の例です。プロジェクトのブランドカラーに置き換えてください。"
     },
     {
       "token": "neutral-950",
@@ -100,7 +100,7 @@
       "body_specimen": "メンバーはプロジェクトを編集できます。オーナーは設定でお支払いと役割も管理できます。",
       "evidence": [],
       "basis": "hypothesis",
-      "rationale": "すべてのタイプトークンと同じスタックです。フォントをダウンロードせず、文字サイズの体系が使う 400〜700 の太さを使います。両テーマのプライマリ・ニュートラルの面に置いて確認します。"
+      "rationale": "すべてのタイポグラフィトークンで同じシステムフォントを指定しています。ダウンロードは不要です。太さは 400〜700 で、両テーマのプライマリとニュートラルの背景で表示を確認します。"
     },
     {
       "id": "noto-sans-jp",
@@ -176,7 +176,7 @@
       "body_specimen": "次回のお支払い日は 12 月 15 日です。カード情報は「設定 › お支払い」で変更できます。",
       "evidence": [],
       "basis": "hypothesis",
-      "rationale": "日本語の UI の文字を Noto Sans JP に切り替えるかを検討するための候補です。タイプトークンはまだ system-ui を使い、--font-sans-ja で結び付けます。自前で配信する太さは、文字サイズの体系が使う 400〜700 です。"
+      "rationale": "日本語 UI のフォント候補は Noto Sans JP です。現在のタイポグラフィトークンでは system-ui を指定しています。採用する場合は --font-sans-ja に割り当て、太さ 400〜700 のフォントを自前で配信します。"
     }
   ],
   "naming": {
@@ -202,7 +202,7 @@
         },
         {
           "text": "foreground",
-          "label": "その上の内容"
+          "label": "カード上の文字"
         }
       ]
     }
@@ -212,25 +212,25 @@
       "name": "sm",
       "min_width": "40rem",
       "basis": "hypothesis",
-      "rationale": "よく使われる sm ブレークポイントで、なじみのある幅でレイアウトが切り替わります。"
+      "rationale": "画面幅が 40rem 以上になると、sm のレイアウト設定が適用されます。"
     },
     {
       "name": "md",
       "min_width": "48rem",
       "basis": "hypothesis",
-      "rationale": "よく使われる md ブレークポイントで、なじみのある幅でレイアウトが切り替わります。"
+      "rationale": "画面幅が 48rem 以上になると、md のレイアウト設定が適用されます。"
     },
     {
       "name": "lg",
       "min_width": "64rem",
       "basis": "hypothesis",
-      "rationale": "よく使われる lg ブレークポイントで、なじみのある幅でレイアウトが切り替わります。"
+      "rationale": "画面幅が 64rem 以上になると、lg のレイアウト設定が適用されます。"
     },
     {
       "name": "xl",
       "min_width": "80rem",
       "basis": "hypothesis",
-      "rationale": "よく使われる xl ブレークポイントで、なじみのある幅でレイアウトが切り替わります。"
+      "rationale": "画面幅が 80rem 以上になると、xl のレイアウト設定が適用されます。"
     }
   ],
   "foundations": {
@@ -244,7 +244,7 @@
           "current_values": [],
           "evidence": [
             "ニュートラルの基本テーマ（例）",
-            "使用箇所：ライト：background, card, popover"
+            "ライトテーマ — background, card, popover"
           ]
         },
         {
@@ -255,7 +255,7 @@
           "current_values": [],
           "evidence": [
             "ニュートラルの基本テーマ（例）",
-            "使用箇所：ライト：primary-foreground · ダーク：foreground, card-foreground, popover-foreground, secondary-foreground, accent-foreground"
+            "ライトテーマ — primary-foreground · ダークテーマ — foreground, card-foreground, popover-foreground, secondary-foreground, accent-foreground"
           ]
         },
         {
@@ -266,7 +266,7 @@
           "current_values": [],
           "evidence": [
             "ニュートラルの基本テーマ（例）",
-            "使用箇所：ライト：secondary, muted, accent"
+            "ライトテーマ — secondary, muted, accent"
           ]
         },
         {
@@ -277,7 +277,7 @@
           "current_values": [],
           "evidence": [
             "ニュートラルの基本テーマ（例）",
-            "使用箇所：ライト：border, input · ダーク：primary"
+            "ライトテーマ — border, input · ダークテーマ — primary"
           ]
         },
         {
@@ -288,7 +288,7 @@
           "current_values": [],
           "evidence": [
             "ニュートラルの基本テーマ（例）",
-            "使用箇所：ライト：ring · ダーク：muted-foreground"
+            "ライトテーマ — ring · ダークテーマ — muted-foreground"
           ]
         },
         {
@@ -299,7 +299,7 @@
           "current_values": [],
           "evidence": [
             "ニュートラルの基本テーマ（例）",
-            "使用箇所：ライト：muted-foreground · ダーク：ring"
+            "ライトテーマ — muted-foreground · ダークテーマ — ring"
           ]
         },
         {
@@ -320,7 +320,7 @@
           "current_values": [],
           "evidence": [
             "ニュートラルの基本テーマ（例）",
-            "使用箇所：ダーク：secondary, muted, accent"
+            "ダークテーマ — secondary, muted, accent"
           ]
         },
         {
@@ -331,7 +331,7 @@
           "current_values": [],
           "evidence": [
             "ニュートラルの基本テーマ（例）",
-            "使用箇所：ライト：primary, secondary-foreground, accent-foreground · ダーク：card, popover, primary-foreground"
+            "ライトテーマ — primary, secondary-foreground, accent-foreground · ダークテーマ — card, popover, primary-foreground"
           ]
         },
         {
@@ -342,7 +342,7 @@
           "current_values": [],
           "evidence": [
             "ニュートラルの基本テーマ（例）",
-            "使用箇所：ライト：foreground, card-foreground, popover-foreground · ダーク：background"
+            "ライトテーマ — foreground, card-foreground, popover-foreground · ダークテーマ — background"
           ]
         },
         {
@@ -353,7 +353,7 @@
           "current_values": [],
           "evidence": [
             "ニュートラルの基本テーマ（例）",
-            "使用箇所：ダーク：border"
+            "ダークテーマ — border"
           ]
         },
         {
@@ -364,7 +364,7 @@
           "current_values": [],
           "evidence": [
             "ニュートラルの基本テーマ（例）",
-            "使用箇所：ダーク：input"
+            "ダークテーマ — input"
           ]
         },
         {
@@ -375,7 +375,7 @@
           "current_values": [],
           "evidence": [
             "ニュートラルの基本テーマ（例）",
-            "使用箇所：ライト：destructive"
+            "ライトテーマ — destructive"
           ]
         },
         {
@@ -386,7 +386,7 @@
           "current_values": [],
           "evidence": [
             "ニュートラルの基本テーマ（例）",
-            "使用箇所：ダーク：destructive"
+            "ダークテーマ — destructive"
           ]
         },
         {
@@ -397,7 +397,7 @@
           "current_values": [],
           "evidence": [
             "ニュートラルの基本テーマ（例）",
-            "使用箇所：ライト：chart-1"
+            "ライトテーマ — chart-1"
           ]
         },
         {
@@ -408,7 +408,7 @@
           "current_values": [],
           "evidence": [
             "ニュートラルの基本テーマ（例）",
-            "使用箇所：ライト：chart-2"
+            "ライトテーマ — chart-2"
           ]
         },
         {
@@ -419,7 +419,7 @@
           "current_values": [],
           "evidence": [
             "ニュートラルの基本テーマ（例）",
-            "使用箇所：ライト：chart-3"
+            "ライトテーマ — chart-3"
           ]
         },
         {
@@ -430,7 +430,7 @@
           "current_values": [],
           "evidence": [
             "ニュートラルの基本テーマ（例）",
-            "使用箇所：ライト：chart-4"
+            "ライトテーマ — chart-4"
           ]
         },
         {
@@ -441,7 +441,7 @@
           "current_values": [],
           "evidence": [
             "ニュートラルの基本テーマ（例）",
-            "使用箇所：ライト：chart-5 · ダーク：chart-3"
+            "ライトテーマ — chart-5 · ダークテーマ — chart-3"
           ]
         },
         {
@@ -452,7 +452,7 @@
           "current_values": [],
           "evidence": [
             "ニュートラルの基本テーマ（例）",
-            "使用箇所：ダーク：chart-1"
+            "ダークテーマ — chart-1"
           ]
         },
         {
@@ -463,7 +463,7 @@
           "current_values": [],
           "evidence": [
             "ニュートラルの基本テーマ（例）",
-            "使用箇所：ダーク：chart-2"
+            "ダークテーマ — chart-2"
           ]
         },
         {
@@ -474,7 +474,7 @@
           "current_values": [],
           "evidence": [
             "ニュートラルの基本テーマ（例）",
-            "使用箇所：ライト：chart-5 · ダーク：chart-3"
+            "ライトテーマ — chart-5 · ダークテーマ — chart-3"
           ]
         },
         {
@@ -485,7 +485,7 @@
           "current_values": [],
           "evidence": [
             "ニュートラルの基本テーマ（例）",
-            "使用箇所：ダーク：chart-4"
+            "ダークテーマ — chart-4"
           ]
         },
         {
@@ -496,7 +496,7 @@
           "current_values": [],
           "evidence": [
             "ニュートラルの基本テーマ（例）",
-            "使用箇所：ダーク：chart-5"
+            "ダークテーマ — chart-5"
           ]
         },
         {
@@ -507,7 +507,7 @@
           "current_values": [],
           "evidence": [],
           "basis": "hypothesis",
-          "rationale": "色のある primary を示すために選んだ例のブランド色相です。プロジェクトのブランドカラーに置き換えてください。色相は 1 つ（259）、明度は 0.97 から 0.28 まで 0.069 ずつ均等に下げ、彩度は sRGB の内側に収めました。"
+          "rationale": "primary に青を使った例です。プロジェクトのブランドカラーに置き換えてください。色相は 259° に固定し、明度は 0.97 から 0.28 まで 0.069 ずつ下げました。各色が sRGB の色域に収まるように彩度を調整しました。"
         },
         {
           "name": "blue-100",
@@ -517,7 +517,7 @@
           "current_values": [],
           "evidence": [],
           "basis": "hypothesis",
-          "rationale": "色のある primary を示すために選んだ例のブランド色相です。プロジェクトのブランドカラーに置き換えてください。色相は 1 つ（259）、明度は 0.97 から 0.28 まで 0.069 ずつ均等に下げ、彩度は sRGB の内側に収めました。"
+          "rationale": "primary に青を使った例です。プロジェクトのブランドカラーに置き換えてください。色相は 259° に固定し、明度は 0.97 から 0.28 まで 0.069 ずつ下げました。各色が sRGB の色域に収まるように彩度を調整しました。"
         },
         {
           "name": "blue-200",
@@ -527,7 +527,7 @@
           "current_values": [],
           "evidence": [],
           "basis": "hypothesis",
-          "rationale": "色のある primary を示すために選んだ例のブランド色相です。プロジェクトのブランドカラーに置き換えてください。色相は 1 つ（259）、明度は 0.97 から 0.28 まで 0.069 ずつ均等に下げ、彩度は sRGB の内側に収めました。"
+          "rationale": "primary に青を使った例です。プロジェクトのブランドカラーに置き換えてください。色相は 259° に固定し、明度は 0.97 から 0.28 まで 0.069 ずつ下げました。各色が sRGB の色域に収まるように彩度を調整しました。"
         },
         {
           "name": "blue-300",
@@ -537,7 +537,7 @@
           "current_values": [],
           "evidence": [],
           "basis": "hypothesis",
-          "rationale": "色のある primary を示すために選んだ例のブランド色相です。プロジェクトのブランドカラーに置き換えてください。色相は 1 つ（259）、明度は 0.97 から 0.28 まで 0.069 ずつ均等に下げ、彩度は sRGB の内側に収めました。"
+          "rationale": "primary に青を使った例です。プロジェクトのブランドカラーに置き換えてください。色相は 259° に固定し、明度は 0.97 から 0.28 まで 0.069 ずつ下げました。各色が sRGB の色域に収まるように彩度を調整しました。"
         },
         {
           "name": "blue-400",
@@ -547,7 +547,7 @@
           "current_values": [],
           "evidence": [],
           "basis": "hypothesis",
-          "rationale": "色のある primary を示すために選んだ例のブランド色相です。プロジェクトのブランドカラーに置き換えてください。色相は 1 つ（259）、明度は 0.97 から 0.28 まで 0.069 ずつ均等に下げ、彩度は sRGB の内側に収めました。"
+          "rationale": "primary に青を使った例です。プロジェクトのブランドカラーに置き換えてください。色相は 259° に固定し、明度は 0.97 から 0.28 まで 0.069 ずつ下げました。各色が sRGB の色域に収まるように彩度を調整しました。"
         },
         {
           "name": "blue-500",
@@ -557,7 +557,7 @@
           "current_values": [],
           "evidence": [],
           "basis": "hypothesis",
-          "rationale": "色のある primary を示すために選んだ例のブランド色相です。プロジェクトのブランドカラーに置き換えてください。色相は 1 つ（259）、明度は 0.97 から 0.28 まで 0.069 ずつ均等に下げ、彩度は sRGB の内側に収めました。"
+          "rationale": "primary に青を使った例です。プロジェクトのブランドカラーに置き換えてください。色相は 259° に固定し、明度は 0.97 から 0.28 まで 0.069 ずつ下げました。各色が sRGB の色域に収まるように彩度を調整しました。"
         },
         {
           "name": "blue-600",
@@ -567,7 +567,7 @@
           "current_values": [],
           "evidence": [],
           "basis": "hypothesis",
-          "rationale": "色のある primary を示すために選んだ例のブランド色相です。プロジェクトのブランドカラーに置き換えてください。色相は 1 つ（259）、明度は 0.97 から 0.28 まで 0.069 ずつ均等に下げ、彩度は sRGB の内側に収めました。"
+          "rationale": "primary に青を使った例です。プロジェクトのブランドカラーに置き換えてください。色相は 259° に固定し、明度は 0.97 から 0.28 まで 0.069 ずつ下げました。各色が sRGB の色域に収まるように彩度を調整しました。"
         },
         {
           "name": "blue-700",
@@ -577,7 +577,7 @@
           "current_values": [],
           "evidence": [],
           "basis": "hypothesis",
-          "rationale": "色のある primary を示すために選んだ例のブランド色相です。プロジェクトのブランドカラーに置き換えてください。色相は 1 つ（259）、明度は 0.97 から 0.28 まで 0.069 ずつ均等に下げ、彩度は sRGB の内側に収めました。"
+          "rationale": "primary に青を使った例です。プロジェクトのブランドカラーに置き換えてください。色相は 259° に固定し、明度は 0.97 から 0.28 まで 0.069 ずつ下げました。各色が sRGB の色域に収まるように彩度を調整しました。"
         },
         {
           "name": "blue-800",
@@ -587,7 +587,7 @@
           "current_values": [],
           "evidence": [],
           "basis": "hypothesis",
-          "rationale": "色のある primary を示すために選んだ例のブランド色相です。プロジェクトのブランドカラーに置き換えてください。色相は 1 つ（259）、明度は 0.97 から 0.28 まで 0.069 ずつ均等に下げ、彩度は sRGB の内側に収めました。"
+          "rationale": "primary に青を使った例です。プロジェクトのブランドカラーに置き換えてください。色相は 259° に固定し、明度は 0.97 から 0.28 まで 0.069 ずつ下げました。各色が sRGB の色域に収まるように彩度を調整しました。"
         },
         {
           "name": "blue-900",
@@ -597,7 +597,7 @@
           "current_values": [],
           "evidence": [],
           "basis": "hypothesis",
-          "rationale": "色のある primary を示すために選んだ例のブランド色相です。プロジェクトのブランドカラーに置き換えてください。色相は 1 つ（259）、明度は 0.97 から 0.28 まで 0.069 ずつ均等に下げ、彩度は sRGB の内側に収めました。"
+          "rationale": "primary に青を使った例です。プロジェクトのブランドカラーに置き換えてください。色相は 259° に固定し、明度は 0.97 から 0.28 まで 0.069 ずつ下げました。各色が sRGB の色域に収まるように彩度を調整しました。"
         },
         {
           "name": "blue-950",
@@ -607,7 +607,7 @@
           "current_values": [],
           "evidence": [],
           "basis": "hypothesis",
-          "rationale": "色のある primary を示すために選んだ例のブランド色相です。プロジェクトのブランドカラーに置き換えてください。色相は 1 つ（259）、明度は 0.97 から 0.28 まで 0.069 ずつ均等に下げ、彩度は sRGB の内側に収めました。"
+          "rationale": "primary に青を使った例です。プロジェクトのブランドカラーに置き換えてください。色相は 259° に固定し、明度は 0.97 から 0.28 まで 0.069 ずつ下げました。各色が sRGB の色域に収まるように彩度を調整しました。"
         }
       ],
       "semantic": [
@@ -622,7 +622,7 @@
         },
         {
           "name": "foreground",
-          "role": "ページの本文の文字",
+          "role": "ページの本文",
           "references": {
             "light": "neutral-950",
             "dark": "neutral-50"
@@ -679,7 +679,7 @@
         },
         {
           "name": "primary",
-          "role": "主要な操作の背景",
+          "role": "主要な操作に使うボタンなどの背景",
           "references": {
             "light": "blue-700",
             "dark": "blue-300"
@@ -688,7 +688,7 @@
         },
         {
           "name": "primary-foreground",
-          "role": "主要な操作の上の文字とアイコン",
+          "role": "主要な操作に使うボタンなどの文字とアイコン",
           "references": {
             "light": "blue-50",
             "dark": "blue-950"
@@ -701,7 +701,7 @@
         },
         {
           "name": "secondary",
-          "role": "補助的な操作の背景",
+          "role": "補助的な操作に使うボタンなどの背景",
           "references": {
             "light": "neutral-100",
             "dark": "neutral-800"
@@ -710,7 +710,7 @@
         },
         {
           "name": "secondary-foreground",
-          "role": "補助的な操作の上の文字",
+          "role": "補助的な操作に使うボタンなどの文字",
           "references": {
             "light": "neutral-900",
             "dark": "neutral-50"
@@ -723,7 +723,7 @@
         },
         {
           "name": "muted",
-          "role": "タブの一覧や表の見出し行のような控えめな面",
+          "role": "タブ一覧や表の見出し行など、強調を抑えた背景",
           "references": {
             "light": "neutral-100",
             "dark": "neutral-800"
@@ -773,7 +773,7 @@
         },
         {
           "name": "destructive",
-          "role": "削除などの破壊的な操作とエラーの文字",
+          "role": "削除などの破壊的な操作とエラーメッセージ",
           "references": {
             "light": "red-600",
             "dark": "red-400"
@@ -893,7 +893,7 @@
           "current_values": [],
           "evidence": [],
           "basis": "hypothesis",
-          "rationale": "よく使われるタイプスケールの一段階（0.875rem / 1.25rem）です。表やメニューの詰まった本文に使う標準の太さです。"
+          "rationale": "よく使われるタイプスケールの一段階（0.875rem / 1.25rem）です。表やメニューの小さな文字に使う標準の太さです。"
         },
         {
           "name": "type-sm-medium",
@@ -977,7 +977,7 @@
           "current_values": [],
           "evidence": [],
           "basis": "hypothesis",
-          "rationale": "よく使われるタイプスケールの一段階（1.875rem / 2.25rem）です。600 の太さに、大きなラテン文字の見出しを詰める -0.025em の字間を加えます。"
+          "rationale": "よく使われるタイプスケールの一段階（1.875rem / 2.25rem）です。太さは 600 です。大きなラテン文字の見出しでは、字間を -0.025em に詰めます。"
         },
         {
           "name": "type-4xl",
@@ -1005,7 +1005,7 @@
           "current_values": [],
           "evidence": [],
           "basis": "hypothesis",
-          "rationale": "よく使われるタイプスケールの一段階（3rem / 1）です。行の高さ 1 のディスプレイサイズに 700 の太さと -0.025em の字間を使います。"
+          "rationale": "よく使われるタイプスケールの一段階（3rem / 1）です。大見出しには行の高さ 1、太さ 700、字間 -0.025em を指定します。"
         }
       ],
       "semantic": [
@@ -1051,7 +1051,7 @@
         },
         {
           "name": "text-h4",
-          "role": "4 番目の見出し",
+          "role": "レベル4の見出し",
           "references": {
             "default": "type-xl"
           },
@@ -1059,7 +1059,7 @@
         },
         {
           "name": "text-h3",
-          "role": "3 番目の見出し",
+          "role": "レベル3の見出し",
           "references": {
             "default": "type-2xl"
           },
@@ -1103,7 +1103,7 @@
           "current_values": [],
           "evidence": [],
           "basis": "hypothesis",
-          "rationale": "0.25rem 単位の 1 段階（0.25rem）で、余白が一つの格子にそろいます。"
+          "rationale": "余白の基本単位は 0.25rem です。ほかの余白もこの値の倍数にそろえます。"
         },
         {
           "name": "space-2",
@@ -1113,7 +1113,7 @@
           "current_values": [],
           "evidence": [],
           "basis": "hypothesis",
-          "rationale": "0.25rem 単位の 2 段階（0.5rem）で、余白が一つの格子にそろいます。"
+          "rationale": "余白の基本単位 0.25rem の 2 倍（0.5rem）です。"
         },
         {
           "name": "space-3",
@@ -1123,7 +1123,7 @@
           "current_values": [],
           "evidence": [],
           "basis": "hypothesis",
-          "rationale": "0.25rem 単位の 3 段階（0.75rem）で、余白が一つの格子にそろいます。"
+          "rationale": "余白の基本単位 0.25rem の 3 倍（0.75rem）です。"
         },
         {
           "name": "space-4",
@@ -1133,7 +1133,7 @@
           "current_values": [],
           "evidence": [],
           "basis": "hypothesis",
-          "rationale": "0.25rem 単位の 4 段階（1rem）で、余白が一つの格子にそろいます。"
+          "rationale": "余白の基本単位 0.25rem の 4 倍（1rem）です。"
         },
         {
           "name": "space-6",
@@ -1143,7 +1143,7 @@
           "current_values": [],
           "evidence": [],
           "basis": "hypothesis",
-          "rationale": "0.25rem 単位の 6 段階（1.5rem）で、余白が一つの格子にそろいます。"
+          "rationale": "余白の基本単位 0.25rem の 6 倍（1.5rem）です。"
         },
         {
           "name": "space-8",
@@ -1153,7 +1153,7 @@
           "current_values": [],
           "evidence": [],
           "basis": "hypothesis",
-          "rationale": "0.25rem 単位の 8 段階（2rem）で、余白が一つの格子にそろいます。"
+          "rationale": "余白の基本単位 0.25rem の 8 倍（2rem）です。"
         },
         {
           "name": "space-12",
@@ -1163,7 +1163,7 @@
           "current_values": [],
           "evidence": [],
           "basis": "hypothesis",
-          "rationale": "0.25rem 単位の 12 段階（3rem）で、余白が一つの格子にそろいます。"
+          "rationale": "余白の基本単位 0.25rem の 12 倍（3rem）です。"
         },
         {
           "name": "space-16",
@@ -1173,7 +1173,7 @@
           "current_values": [],
           "evidence": [],
           "basis": "hypothesis",
-          "rationale": "0.25rem 単位の 16 段階（4rem）で、余白が一つの格子にそろいます。"
+          "rationale": "余白の基本単位 0.25rem の 16 倍（4rem）です。"
         }
       ],
       "semantic": [
@@ -1375,25 +1375,25 @@
   "changes": [],
   "decisions": {
     "proposed": [
-      "セマンティックカラーの名前は、よく使われる面と文字の組み合わせ（background と foreground、card、popover、primary など）に合わせるため、この名前を使うコンポーネントライブラリが名前を変えずにトークンを読み込めます。",
+      "セマンティックカラートークンには、background と foreground、card と card-foreground など、背景色と文字色を対にした名前を使います。同じ命名規則のコンポーネントライブラリでは、名前を変えずにトークンを使えます。",
       "基本テーマのニュートラルの値はプリミティブとしてそのまま使います。異なるのは primary の組み合わせとライトテーマの対応付け 2 つだけです。",
-      "primary は両テーマで例の青のランプを使います。ライトでは blue-700 の上に blue-50 の文字、ダークでは blue-300 の上に blue-950 の文字です。",
+      "両テーマの primary には、青の濃淡を段階的に設定したサンプルを使います。ライトテーマでは背景色に blue-700、文字色に blue-50 を指定し、ダークテーマでは背景色に blue-300、文字色に blue-950 を指定します。",
       "文字サイズ、余白、ブレークポイントはよく使われる標準値に合わせ、ユーティリティクラスとトークンをそろえます。"
     ],
     "retained": [],
     "rejected": [
-      "Google Fonts での配信：ページがネットワークからフォントを読み込むことになるため、書体はシステムフォントか自前の配信にします。",
-      "2 つ目のブランド色相：この例には必要とする根拠がありません。"
+      "Google Fonts では外部サーバーからフォントを読み込む必要があるため、システムフォントを使うか、フォントファイルを自前で配信します。",
+      "この例では、ブランドカラーをもう 1 色追加する根拠がありません。"
     ],
     "open": [
-      "ブランド色相：青のランプは例です。プロジェクトのブランドカラーに置き換え、両テーマでコントラストを検査し直してください。",
+      "ブランド色相：青のカラースケールは一例です。プロジェクトのブランドカラーに置き換え、両テーマでコントラストを検査し直してください。",
       "muted-foreground（ライト）：基本テーマは neutral-500（oklch(0.556 0 0)）を使いますが、muted（oklch(0.97 0 0)）の上で 4.34:1 となり 4.5:1 に届きません。background の上では 4.73:1 です。この提案では neutral-550（oklch(0.535 0 0)、仮説）に置き換えました。neutral-500 を残して muted の面に補助の文字を置かないか、より暗い段階を採用するかを決める必要があります。",
       "ring（ライト）：基本テーマは neutral-400（oklch(0.708 0 0)）を使いますが、background に対して 2.59:1 で、フォーカス表示に必要な 3:1 に届きません。この提案ではライトのリングを、基本テーマがダークのリングに使う neutral-500（oklch(0.556 0 0)、4.73:1）に置き換えました。コンポーネントがリングを半透明で描くと実際のコントラストは下がるため、描画したコンポーネントでフォーカス状態を測ってください。",
       "input（ライト）：入力欄の枠線 oklch(0.922 0 0) は background に対して 1.26:1 です。枠線だけで入力欄を見分ける場合は 3:1 に届かないため、より暗い枠線か別の手がかりを決める必要があります。ダークでは border と input が半透明の白（10%、15%）で、背後の色によってコントラストが変わるため、ここでは計算しません。",
-      "グラフの色：ライトの chart-4（1.72:1）と chart-5（2.15:1）、ダークの chart-1（2.9:1）は background に対して 3:1 に届きません。色だけで区別せず、系列のラベルやパターンを加えてください。グラフと destructive の値の一部は sRGB の外にあり、hex の値とコントラストは sRGB に写した色で計算しています。",
+      "グラフの色：ライトの chart-4（1.72:1）と chart-5（2.15:1）、ダークの chart-1（2.9:1）は background に対して 3:1 に届きません。色だけで区別せず、系列のラベルやパターンを加えてください。グラフと destructive の値の一部は sRGB の外にあり、16 進数のカラーコードとコントラストは sRGB の色域に変換した色で計算しています。",
       "字間：3xl 以上の -0.025em はラテン文字の見出しに合わせた値です。採用前に日本語と韓国語の見出しで確認してください。",
-      "system-ui はプラットフォームごとに異なる書体で描かれます。製品が対応するプラットフォームで文字サイズの体系を確認してください。",
-      "Noto Sans JP：日本語の UI の文字に採用して 400〜700 を自前で配信するか、system-ui のままにするかを決める必要があります。公開前にフォントの LICENSE ファイルを確認してください。"
+      "system-ui で表示される書体は、プラットフォームによって異なる場合があります。製品が対応するプラットフォームで文字サイズの体系を確認してください。",
+      "日本語 UI に Noto Sans JP を採用して太さ 400〜700 のフォントを自前で配信するか、引き続き system-ui を使うかを決める必要があります。公開前にフォントの LICENSE ファイルを確認してください。"
     ]
   }
 }

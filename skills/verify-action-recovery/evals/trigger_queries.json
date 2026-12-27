@@ -38,7 +38,7 @@
   {
     "id": "ko-negative-1",
     "language": "ko",
-    "query": "가입부터 첫 프로젝트까지 막히는 경로를 지도로 만들어 줘.",
+    "query": "가입해서 첫 프로젝트를 만들기까지 어느 단계에서 막히는지 흐름도로 보여 줘.",
     "should_trigger": false
   },
   {

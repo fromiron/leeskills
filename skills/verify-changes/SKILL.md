@@ -5,15 +5,16 @@ license: MIT
 compatibility: Agent Skills-compatible clients. Core workflow is instruction-only; optional Python 3.9+ scripts use the standard library and no network.
 metadata:
   author: leeskills contributors
-  version: "0.12.0"
+  version: "0.12.1"
   languages: "en, ko, ja"
 ---
 
 # Verify Changes
 
-Verify that a change already made keeps the artifact's support for its user,
-content, identity, and access needs. Propose or apply further deletions and
-consolidations only when the user asked for deletion or consolidation.
+After a change, verify that users can still complete their tasks, the content
+and identity remain intact, and accessibility needs are met. Propose or apply
+further deletions and consolidations only when the user asked for deletion or
+consolidation.
 
 ## Delivery
 
@@ -25,10 +26,11 @@ final verification**. Include the actual diff or changed-file paths. A proposal
 is not an applied fix. Report checks actually run and their outcomes, unverified
 items, and how to undo your changes while preserving unrelated work.
 
-Verify through the intended user flow where available and state environment
-limits. Bundled report validators check declarations, not product behavior.
-Re-run affected checks after any later edit. Keep the delivery proportionate to
-the request; a small fix does not need a full report.
+When possible, follow the intended user flow to verify your findings or
+changes. Describe any limits of the test environment. Bundled report validators
+check declarations, not product behavior. Re-run affected checks after any
+later edit. Keep the delivery proportionate to the request; a small fix does
+not need a full report.
 
 ## Supplied material
 
@@ -86,8 +88,8 @@ For findings and test evidence, use:
   computed from rendered or declared colors, or a count a script produced from
   the artifact;
 - `observed` — seen directly in the artifact, its source, a rendering, a
-  recording, or a keyboard or assistive-technology walk, without a numeric
-  reading;
+  recording, or a walkthrough using a keyboard or assistive technology, without
+  a numeric reading;
 - `inferred` — reasoned from other evidence without seeing the behavior, such
   as CSS that predicts a shift;
 - `unknown` — not checked, or the evidence could not be obtained.
@@ -125,16 +127,17 @@ artifact files.
 Use **targeted** verification by default. For a narrow change — one label, one
 string set, one CSS relationship, one component state — check the changed
 content, contract, and behavior strictly, plus any check whose earlier evidence
-the change invalidated. For example, a button label change checks meaning,
-locale keys and placeholders, accessible name, and wrapping; a radius change
-repeats nested-radius coherence and the affected surface's reflow. Record the
-remaining checks as `out-of-scope`.
+the change invalidated. After changing a button label, check its meaning,
+locale keys, placeholders, accessible name, and wrapping. After changing a
+corner radius, recheck nested radii and reflow on the affected surface. Record
+the remaining checks as `out-of-scope`.
 
 Use **release** verification only when the user asks for a release decision:
 whether the artifact can ship, release QA, or a release-readiness verdict.
-Release verification classifies every check in the required set below, allows
-no `out-of-scope` check, and needs at least one baseline check executed to a
-pass or a fail on observed or measured evidence.
+Release verification classifies every check in the required set below and
+allows no `out-of-scope` checks. For release verification, at least one
+baseline check must have a pass or fail result supported by observed or
+measured evidence.
 
 A broad change without a release request — a redesign, restructure, or shared
 token, component, or migration change — gets a targeted report whose changed
@@ -293,12 +296,13 @@ python scripts/validate_verification.py path/to/verification.json
 A report without `scope` is validated as release verification; declare the
 scope explicitly. With `"verification": "targeted"`, the script lists unchecked
 baseline tests under `not_checked`, reports `targeted_pass`, and always reports
-`release_ready: false`. A targeted report is blocked when no check, and a
-release report when no baseline check, was executed to a pass or a fail on
-observed or measured evidence. A release report also gets a warning
-when `primary-task`, `semantic-structure`, `keyboard-focus`, or `reflow` is
-marked not applicable. The script rejects a pass on a runtime test that rests
-on `inferred` or `unknown` evidence.
+`release_ready: false`. For targeted verification, at least one check must have
+a pass or fail result supported by observed or measured evidence. For release
+verification, at least one baseline check must have a pass or fail result
+supported by observed or measured evidence. Otherwise, the report is blocked. A
+release report also gets a warning when `primary-task`, `semantic-structure`,
+`keyboard-focus`, or `reflow` is marked not applicable. The script rejects a
+pass on a runtime test that rests on `inferred` or `unknown` evidence.
 
 In either scope, an active `motion-playback` row (pass, fail or unknown)
 blocks a passing verdict if it is optional or lacks an active required
@@ -321,7 +325,8 @@ state its gate check as a follow-up; do not invent its criteria.
 Prefer, in order:
 
 1. remove unsupported claims or fabricated proof;
-2. restore misleading or missing interaction and accessibility cues;
+2. correct misleading interaction and accessibility cues and restore missing
+   ones;
 3. expose or provide an adequate path to required primary, frequent, or
    recovery actions;
 4. remove duplicate sections and actions;

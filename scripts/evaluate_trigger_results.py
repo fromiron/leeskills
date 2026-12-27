@@ -249,7 +249,8 @@ def main() -> int:
         default=3,
         help=(
             "Attempts required per query before a result can pass (default: 3). "
-            "Fewer attempts report status 'insufficient', not a pass."
+            "With fewer attempts, the result is 'insufficient' unless a failure "
+            "takes precedence."
         ),
     )
     args = parser.parse_args()

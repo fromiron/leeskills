@@ -54,11 +54,12 @@ Use only in compare mode.
 
 - Compared: [earlier revision] → [later revision]
 - Runs paired under: [journey and scenario · input · viewport · locale]
-- Paired and uncomparable: [n sets of conditions paired · n uncomparable; with none paired, no recorded run was compared]
-- Regressions: [each with any uncomparable run that contradicts it; it still holds on the paired runs and the maps' evidence]
+- Matched and unmatched conditions: [n matched · n unmatched · if no conditions matched, no recorded runs were compared]
+- Regressions: [each regression found from paired runs and the maps' evidence, with any unmatched runs that contradict it]
 - Improvements:
-- Changes for a person to judge:
-- Uncomparable runs: [run ids · before or after · the condition that differs, or no counterpart for the journey and scenario · results withheld; results withheld without a run]
+- Changes requiring human review:
+- Unmatched runs (`uncomparable`): [run IDs · before or after · differing condition or missing journey/scenario · withheld results]
+- Withheld results with no single run to explain them (`withheld_unattributed`):
 - Layers not compared, and why:
 
 ## Map changes

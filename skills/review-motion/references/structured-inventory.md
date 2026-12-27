@@ -12,11 +12,11 @@ keyboard scrolling; the validator fails it unless the decision is `replace` or
 
 Only this field decides the gate, because words cannot tell "scroll hijacking"
 from "without scroll hijacking". When a retained pattern's trigger or purpose
-names it, for example "scroll hijacking", "scroll-jacking",
-"스크롤 하이재킹", or "スクロールジャック", an inventory without the field is
-invalid. A retained pattern that only mentions scroll, wheel, or swipe input
-gets a warning and holds `motion_gates_ready`. The word search is best effort
-and does not replace the field.
+names it, for example "scroll hijacking", "scroll-jacking", "스크롤 하이재킹", or
+"スクロールジャック", an inventory without the field is invalid. If a retained pattern
+mentions only scroll, wheel, or swipe input and omits `hijacks_scroll`, the
+validator warns and sets `motion_gates_ready` to `false`. The word search is
+best effort and does not replace the field.
 
 ## Pause, stop, or hide
 
@@ -40,8 +40,9 @@ each retained pattern whose reduced-motion behavior lacks `observed` or
 what the inventory declares: it checks pause, stop, or hide only through those
 four fields and does not check flashing, as the result's `note` says. An empty
 inventory is valid, but the validator warns and does not report readiness,
-because it cannot tell a static artifact from an unreviewed one; say in the
-report that the artifact is static.
+because it cannot tell a static artifact from an unreviewed one; report that
+the artifact is static only if you have verified that it is. Otherwise, state
+what remains unreviewed.
 
 The validator exits 0 when the inventory has no error and no hard failure, 1
 when a hard failure remains, and 2 when the inventory is invalid or cannot be

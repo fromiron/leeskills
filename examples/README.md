@@ -9,10 +9,10 @@ or usability evidence.
 - `visual-budget.json` — complexity-budget contract with deliberate overages.
 - `manual-agent-integration.md` — minimal integration for clients without native
   Agent Skills discovery.
-- `token-proposal-guided.en.json`, `token-proposal-guided.ja.json` — English and
-  Japanese copies of the Korean guided token proposal in
-  `skills/review-visuals/assets/token-proposal-guided-example.json`, showing how
-  each answer is traced to the tokens it shaped.
+- `token-proposal-guided.en.json`, `token-proposal-guided.ja.json` — English
+  and Japanese versions of the Korean guided token proposal in
+  `skills/review-visuals/assets/token-proposal-guided-example.json`, showing
+  how each answer is traced to the tokens it shaped.
 - `token-proposal-showcase.en.json`, `token-proposal-showcase.ko.json`,
   `token-proposal-showcase.ja.json` — one new-system proposal on a neutral base
   theme, with the same tokens and text written in each language. Its color
@@ -27,10 +27,10 @@ or usability evidence.
   (`.github/assets/showcase/token-proposal-*.png`) are rendered from these three
   files with `render_token_proposal.py`.
 
-A complete flow map store, with runs recorded by a real browser and a before
-and after to compare, lives in
-[`evals/fixtures/flow-app/`](../evals/fixtures/flow-app/README.md). The flow
-map screenshots in the READMEs are rendered from its `before/` store with
+You can compare the before and after versions of the flow map and their
+browser-recorded runs in
+[`evals/fixtures/flow-app/`](../evals/fixtures/flow-app/README.md). The
+README screenshots show the flow map rendered from the `before/` store with
 `render_flow.py`.
 
 Canonical schemas and richer examples remain inside each skill's `assets/`

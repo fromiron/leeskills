@@ -3,15 +3,15 @@
 ## Goals
 
 The repository is organized around small, composable skills rather than one
-large style guide. Each focused skill owns one decision boundary and produces a
-structured handoff that another skill can consume.
+large style guide. Each focused skill answers one kind of question and passes
+structured results to the next skill when needed.
 
-Users can enter through `design-workflow` for any scope or call one of
-the twelve focused skills directly. The workflow selects the smallest
-useful set as evidence arrives. It can invoke an installed skill, read
-its package or use a limited summary if neither is available. Installed
-alone it cannot provide the other packages' full procedures, scoring,
-validators or renderers. It reports which steps ran at each level.
+Users can enter through `design-workflow` for any scope or call one of the
+twelve focused skills directly. The workflow selects the smallest useful set
+as evidence arrives. It can invoke an installed skill, read its package or
+use a limited summary if neither is available. When installed on its own,
+`design-workflow` cannot provide the other packages’ full procedures,
+scoring, validators or renderers. It reports which steps ran at each level.
 
 ## Composition
 
@@ -51,11 +51,11 @@ remain self-contained:
 | Edits requested | Those findings plus the actual diff or changed-file paths |
 | Changes applied | Checks actually run and outcomes, unverified items, and rollback |
 
-The order is diagnosis, change plan, authorized patch, then final verification.
-No additional implementation skill or browser/model orchestration CLI is
-required. Use the client's existing editing and execution capabilities within
-the requested scope. Keep unsupported product behavior unknown even when its
-report validates.
+The order is diagnosis, change plan, authorized patch, then final
+verification. No additional implementation skill or browser/model
+orchestration CLI is required. Use the client's existing editing and
+execution capabilities within the requested scope. Mark product behavior as
+`unknown` when evidence is missing, even if the report passes validation.
 
 ## Data contracts
 
@@ -108,12 +108,13 @@ Every `SKILL.md` contains only the core workflow and tells the agent when to
 load a reference or template. This reduces context use and avoids forcing
 irrelevant details into every run.
 
-Optional procedures live in conditional references that `SKILL.md` links
-directly with their loading condition, for example the token proposal build in
-`review-visuals` and the interaction-governance and design-system lifecycle
-procedures in `review-components`. Safety rules, hard gates, and the delivery
-contract stay in each `SKILL.md` so a standalone install keeps them. Measure the
-resources a client actually loads before claiming a context saving.
+For each optional procedure, `SKILL.md` links to a reference and states when
+to read it. Examples include building a token proposal in `review-visuals`
+and reviewing interaction governance and the design system lifecycle in
+`review-components`. Each `SKILL.md` retains the safety rules, hard gates and
+delivery contract so they apply even in a standalone installation. Measure
+the resources a client actually loads before claiming any reduction in
+context use.
 
 ## Portability boundary
 
@@ -151,4 +152,4 @@ detect every possible network access, and does not sandbox execution. The
 standard-library and no-network requirements remain authoring rules; the
 static check detects only some violations. Unit tests also exercise actual
 helper behavior, including scoring, invalid-input rejection, and installation
-conflicts. Neither kind of check establishes agent design judgment quality.
+conflicts. Neither check measures how well an agent makes design decisions.

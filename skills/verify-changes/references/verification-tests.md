@@ -3,11 +3,11 @@
 Use these tests as structured questions rather than aesthetic absolutes. Mark
 untested conditions as `unknown`.
 
-Read only the tests that apply to the declared scope. In targeted
-verification, run the tests the change affects and record the others as
-`out-of-scope`; in release verification, classify every baseline test and
-execute at least one baseline check to a pass or a fail on observed or
-measured evidence.
+Read only the tests that apply to the declared scope. In targeted verification,
+run the tests the change affects and record the others as `out-of-scope`.
+For release verification, classify every baseline test. In that scope,
+at least one baseline check must have a pass or fail result supported by
+observed or measured evidence.
 
 Tests 5, 7, 8, 9, 11, 22 and 24 check behavior that has to be run. A pass on any
 of them needs `observed` or `measured` evidence; a prediction from source or
@@ -78,10 +78,10 @@ map without a recorded run leaves this test `unknown`.
 
 ## 6. Growth test
 
-Model a realistic larger state, such as ten times more posts, projects,
-products, filters, error cases, or navigation items. Confirm the existing
-schema and dominant layout grammar still work, or document a deliberate
-boundary.
+Model a realistic increase in content, such as ten times as many posts,
+projects, products, filters, error cases, or navigation items. Confirm the
+existing schema and dominant layout grammar still work, or document a
+deliberate boundary.
 
 ## 7. Reflow test
 
@@ -185,11 +185,11 @@ wording-only change needs only the wrapping and clipping check of the new text.
 
 1. compare the rendered spacing and alignment at the affected text edges before
    and after the change;
-2. render specimens in each supported script—`en`, `ko`, and `ja` where the
-   product supports them—with descenders (`g`, `j`, `p`, `q`, `y`), accented
-   capitals (`Á`, `Ö`), Hangul syllables with final consonants (`값`, `읽`,
-   `뷁`), kana including small kana and the long-vowel mark (`ゃ`, `っ`, `ー`),
-   ideographs (`永`, `鬱`), fallback fonts, and wrapped lines;
+2. render specimens for each supported writing system and language, including
+   `en`, `ko`, and `ja` where supported. Include descenders (`g`, `j`, `p`, `q`,
+   `y`), accented capitals (`Á`, `Ö`), Hangul syllables with final consonants
+   (`값`, `읽`, `뷁`), kana including small kana and the long-vowel mark (`ゃ`,
+   `っ`, `ー`), ideographs (`永`, `鬱`), fallback fonts, and wrapped lines;
 3. confirm that no glyph is clipped, especially on elements with
    `overflow: hidden`, `overflow: clip`, or ellipsis truncation;
 4. confirm that a browser without `text-box` support still renders the layout
@@ -341,7 +341,7 @@ on a mapped route:
    required;
 2. repeat the affected runs under the earlier conditions: the same scenario,
    input method, viewport, and locale;
-3. compare the earlier and later map and runs with `map-flows`;
+3. use `map-flows` to compare both versions of the map and their recorded runs;
 4. fail the check when the comparison reports a regression on a required
    journey: an expected end that became unreachable, a new dead end, a failure
    that lost its recovery, or a step a run no longer reaches. A regression

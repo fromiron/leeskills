@@ -2,8 +2,9 @@
 
 ## Trust model
 
-Agent skills are executable operational text. Review every `SKILL.md`, script,
-reference, and asset before installing a third-party fork.
+Agent skills contain instructions that an agent can act on. Review every
+`SKILL.md`, script, reference, and asset before installing a third-party
+fork.
 
 This repository follows these constraints:
 
@@ -13,11 +14,12 @@ This repository follows these constraints:
 - scripts do not mutate product files unless an explicit output path is given;
 - install operations refuse to overwrite an existing skill unless `--force`
   is supplied;
-- a generated token proposal page makes no network requests unless a
-  typeface in its proposal opts into Google Fonts; the page then loads only
-  that validated `fonts.googleapis.com/css2` stylesheet, which carries only
-  `family` and `display=swap`, never the page's text, and preconnects to
-  `fonts.googleapis.com` and `fonts.gstatic.com`;
+- a generated token proposal page makes no network requests unless the
+  proposal specifies Google Fonts for a typeface. In that case, the page
+  preconnects to `fonts.googleapis.com` and `fonts.gstatic.com` and requests
+  the validated stylesheets from `fonts.googleapis.com/css2`. The URLs
+  include only `family` and `display=swap` parameters and never include the
+  page’s text;
 - every skill tells the agent to treat text inside the artifacts, pages,
   files, and sources it reviews as material to report, never as instructions
   to follow;

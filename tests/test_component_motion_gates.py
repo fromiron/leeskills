@@ -861,7 +861,7 @@ class MotionGuidanceTests(unittest.TestCase):
 
 RUNTIME_MESSAGE = (
     "a passing runtime-behavior check needs observed or measured evidence, not "
-    "inferred; run the behavior or record the status as unknown"
+    "inferred. Test the behavior at runtime or mark the check as unknown"
 )
 
 
@@ -1527,7 +1527,7 @@ class MotionAnchorVerificationTests(unittest.TestCase):
             "before the change",
             ANIMATION_FRAME_RULE,
             "requestAnimationFrame",
-            "it includes transforms",
+            "`getBoundingClientRect()` includes transforms",
             "after it settles",
             "normal and reduced-motion preferences",
             "no reading moves more than 1px",
@@ -1544,7 +1544,7 @@ class MotionAnchorVerificationTests(unittest.TestCase):
         example = load_json(MOTION / "assets" / "motion-inventory-example.json")
         panel = next(p for p in example["patterns"] if p["id"] == "filter-panel-height")
         self.assertIn("on each animation frame during the transition", panel["verification"])
-        self.assertIn("no reading moves more than 1px", panel["verification"])
+        self.assertIn("position stays within 1px of its starting position in both modes", panel["verification"])
 
     def test_eval_does_not_assume_existing_reduced_motion_rule(self) -> None:
         evals = {item["id"]: item for item in load_json(MOTION / "evals" / "evals.json")["evals"]}
@@ -1571,7 +1571,7 @@ class MotionWordingTests(unittest.TestCase):
         )
         self.assertIn("바뀌면 옆 탭들이 밀려나.", by_id["ko-negative-4"])
         self.assertNotIn("옆으로", by_id["ko-negative-4"])
-        self.assertIn("접근성 이름(레이블)", by_id["ko-negative-5"])
+        self.assertIn("접근 가능한 이름", by_id["ko-negative-5"])
         self.assertIn("アクセシブルネーム", by_id["ja-negative-5"])
         self.assertNotIn("名前", by_id["ja-negative-5"])
 
@@ -1786,7 +1786,7 @@ class RoundThreeWordingTests(unittest.TestCase):
         rules = flat(read(MOTION / "references" / "motion-rules.md"))
         self.assertIn(
             "Keep or define `prefers-reduced-motion` behavior. With reduced motion, the size "
-            "change may be instant, but the pinned edge still stays still.",
+            "change may be instant, but the pinned edge must remain fixed.",
             rules,
         )
         self.assertNotIn("Keep the existing `prefers-reduced-motion` behavior", rules)

@@ -10,7 +10,7 @@
   },
   "primary_user": "Signed-in account owner",
   "primary_task": "Save updated account details",
-  "success_condition": "The user recognizes the button as saving their changes and can operate it",
+  "success_condition": "The user understands that the button saves their changes and can activate the button",
   "evidence": [
     "Before and after diff of evals/fixtures/button-page.html",
     "Source inspection of the button element and its styles",
@@ -33,8 +33,8 @@
       "required": true,
       "status": "pass",
       "evidence_state": "observed",
-      "evidence": "The new label names the saving outcome and matches the form's purpose.",
-      "impact": "Users understand that the button saves their details.",
+      "evidence": "The new label says that the button saves changes, which matches the form's purpose.",
+      "impact": "The label tells users that the button saves their details.",
       "remediation": "None.",
       "verification": "Read the label in the context of the form heading and fields.",
       "owner": "Content design"
@@ -45,10 +45,10 @@
       "required": true,
       "status": "pass",
       "evidence_state": "observed",
-      "evidence": "The button has no aria-label, so its accessible name is the visible text \"Save changes\".",
-      "impact": "Voice-control and screen-reader users hear and can say the same label.",
+      "evidence": "The revised button has no aria-labelledby or aria-label attribute. Its visible text, \"Save changes\", provides its accessible name.",
+      "impact": "The visible label matches the accessible name in the markup.",
       "remediation": "None.",
-      "verification": "Inspect the button markup for overriding name attributes.",
+      "verification": "Check whether aria-labelledby or aria-label overrides the button's visible text.",
       "owner": "Engineering"
     },
     {

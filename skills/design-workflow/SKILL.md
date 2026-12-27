@@ -5,7 +5,7 @@ license: MIT
 compatibility: Agent Skills-compatible clients. Core workflow is instruction-only; optional Python 3.9+ scripts use the standard library and no network.
 metadata:
   author: leeskills contributors
-  version: "0.12.0"
+  version: "0.12.1"
   languages: "en, ko, ja"
 ---
 
@@ -24,10 +24,11 @@ final verification**. Include the actual diff or changed-file paths. A proposal
 is not an applied fix. Report checks actually run and their outcomes, unverified
 items, and how to undo your changes while preserving unrelated work.
 
-Verify through the intended user flow where available and state environment
-limits. Bundled report validators check declarations, not product behavior.
-Re-run affected checks after any later edit. Keep the delivery proportionate to
-the request; a small fix does not need a full report.
+When possible, follow the intended user flow to verify your findings or
+changes. Describe any limits of the test environment. Bundled report validators
+check declarations, not product behavior. Re-run affected checks after any
+later edit. Keep the delivery proportionate to the request; a small fix does
+not need a full report.
 
 ## Supplied material
 
@@ -82,19 +83,20 @@ body. No plan file or second entry point is required.
 1. Identify the user's goal, artifact and revision, requested output, and
    permission to review, edit or assess release. Start with the smallest
    question that changes the answer. For a broad existing-artifact audit,
-   diagnose first. For an explicit narrow request, go straight to its owner.
-   If similar-looking controls have no established common purpose, review
-   their affordances. For ambiguous requests, use the supplied evidence
-   to identify the action and locations, asking only if the distinction
-   would change the work.
+   diagnose first. For a narrow request, use the relevant skill directly. If
+   similar-looking controls have no established common purpose, review their
+   affordances. For ambiguous requests, use the supplied evidence to identify
+   the action and locations, asking only if the distinction would change the
+   work.
 2. Select from the table below. Use the availability rules for that step
    only. Load references as their conditions arise. Cover each requested
    area, including access needs and mandatory checks in scope.
-3. After each finding, ask what is still unanswered. Add a step only for
-   a concrete in-scope question that its evidence or procedure can settle.
-   A justified difference ends that branch. If evidence is unreachable,
-   report the gap and the next discriminating check. Do not cycle between
-   skills on an unchanged question or broaden an edit without permission.
+3. After each finding, ask what is still unanswered. Add a step only for a
+   concrete in-scope question that its evidence or procedure can settle. A
+   justified difference ends that branch. If evidence is unreachable, report
+   the gap and the next check that would distinguish the possible causes. Do
+   not cycle between skills on an unchanged question or broaden an edit without
+   permission.
 4. Combine findings by user impact. A review ends with evidence, smallest
    fixes and verification methods. For requested edits, combine the change
    plan, apply the patch and verify the affected behavior after the last
@@ -200,7 +202,7 @@ Suggest installing the missing skills; do not install or download them.
 Label every material statement:
 
 - **Observed** — directly present in supplied material, or seen in a
-  rendering, recording, or keyboard or assistive-technology walk.
+  rendering, recording, or walkthrough using a keyboard or assistive technology.
 - **Measured** — a value read by running a check on the artifact or its
   rendering, such as a runtime position, a computed contrast ratio, or a count
   a script took from the artifact. A report validator's result describes the
@@ -221,7 +223,8 @@ Do not issue a passing result while any of these project hard failures remain:
 - scroll hijacking without an equivalent user-controlled mode;
 - essential information available only through motion, color, hover, or
   pointer-only interaction;
-- nonessential interaction motion without a reduction or disable path;
+- nonessential motion that interactions trigger and users cannot disable or
+  reduce;
 - content that cannot reflow without loss at the target accessibility baseline;
 - required component behavior documented in design or guidance but absent from
   the implementation or required live usage;
@@ -233,9 +236,9 @@ Do not issue a passing result while any of these project hard failures remain:
   equal-priority or no-primary reason;
 - a required primary, frequent, or recovery action disclosed or unavailable
   without a supported reason and adequate path;
-- a critical journey in the release scope whose goal no recorded run reaches,
-  whose required step a run found blocked, or whose failure state has no route
-  back to the goal;
+- a critical journey in the release scope if no recorded run reaches its goal,
+  a run shows a required step is blocked, or a failure state leaves the user
+  with no route back to the goal;
 - a required design-system lifecycle that remains failed or unknown when
   migration or adoption is part of the release scope;
 - unsupported claims presented with certainty.

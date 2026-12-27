@@ -171,12 +171,12 @@
               "google-fonts"
             ],
             "default": "local",
-            "description": "google-fonts is the only delivery that lets the page load anything from the network."
+            "description": "The page can load external resources only when the delivery method is set to `google-fonts`."
           },
           "google_fonts_url": {
             "type": "string",
             "pattern": "^https://fonts\\.googleapis\\.com/css2\\?[A-Za-z0-9+:;,.@=&]+$",
-            "description": "Only with delivery google-fonts. Query parameters: family (repeatable) and display=swap; text= is refused."
+            "description": "Use this URL only when `delivery` is `google-fonts`. Include one or more `family` parameters. The only optional parameter is `display=swap`. Omit `text`."
           },
           "cjk_fallback": {
             "type": "array",
@@ -384,7 +384,7 @@
                 "properties": {
                   "from": {
                     "type": "string",
-                    "description": "A typography primitive whose specimen text to reuse."
+                    "description": "The name of the typography primitive that supplies the sample text."
                   }
                 }
               }
@@ -406,7 +406,7 @@
                 "properties": {
                   "from": {
                     "type": "string",
-                    "description": "A typography primitive whose specimen text to reuse."
+                    "description": "The name of the typography primitive that supplies the sample text."
                   }
                 }
               }
@@ -699,7 +699,7 @@
                     ]
                   },
                   "contrast": {
-                    "description": "One pair, or a list of pairs. Each pair is checked in every context the token maps, such as light and dark.",
+                    "description": "One pair, or a list of pairs. Each pair is checked in every context defined for either token, including light and dark themes when present.",
                     "oneOf": [
                       {
                         "type": "object",
@@ -710,7 +710,7 @@
                           "against": {
                             "type": "string",
                             "minLength": 1,
-                            "description": "The color token this token is read on or against."
+                            "description": "The color token used as the background or adjacent color for the contrast check."
                           },
                           "minimum": {
                             "type": "number",
@@ -723,7 +723,7 @@
                               "non-text"
                             ],
                             "default": "text",
-                            "description": "text: the token is read as text. non-text: a focus ring or control boundary that must be perceived."
+                            "description": "Use `text` for text colors and `non-text` for visual cues such as focus rings and control boundaries."
                           }
                         }
                       },
@@ -739,7 +739,7 @@
                             "against": {
                               "type": "string",
                               "minLength": 1,
-                              "description": "The color token this token is read on or against."
+                              "description": "The color token used as the background or adjacent color for the contrast check."
                             },
                             "minimum": {
                               "type": "number",
@@ -752,7 +752,7 @@
                                 "non-text"
                               ],
                               "default": "text",
-                              "description": "text: the token is read as text. non-text: a focus ring or control boundary that must be perceived."
+                              "description": "Use `text` for text colors and `non-text` for visual cues such as focus rings and control boundaries."
                             }
                           }
                         }

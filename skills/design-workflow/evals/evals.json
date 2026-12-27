@@ -194,7 +194,7 @@
       "expected_output": "Use limited motion guidance. Compare duration and easing without claiming review-motion ran.",
       "assertions": [
         "Distinguishes the Recent override from the shared menu default and the intentional preview token.",
-        "Discloses unavailable playback in both modes and makes no readiness claim or install."
+        "States that neither playback mode could be tested, makes no readiness claim, and installs nothing."
       ]
     }
   ]

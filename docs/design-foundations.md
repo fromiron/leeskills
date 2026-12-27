@@ -9,7 +9,7 @@ In this repository, a slop signal is an observable symptom of output that is:
 - structurally redundant;
 - visually unnecessary for the user task;
 - behaviorally inconsistent across design, documentation, and code;
-- inaccessible because simplicity removed needed cues;
+- inaccessible because simplification removed essential cues;
 - animated in a way that delays a task or repeats without a clear purpose;
 - presented with false certainty.
 
@@ -96,9 +96,10 @@ unrelated company name.
 
 Give related actions consistent timing and easing. Make feedback immediate
 and let movement reflect distance, scale and user input. A signature gesture
-can express product identity when it leaves reading and control intact.
-Compare its first appearance with repeated use. Preserve status, focus and
-control with reduced motion. A static design can already meet these goals.
+can express product identity when users can still read the content and
+control the interface. Compare its first appearance with repeated use.
+Preserve status, focus and control with reduced motion. A static design can
+already meet these goals.
 
 ### 11. Accessibility is not decoration
 
@@ -176,7 +177,7 @@ Record the current inventory, authoritative surfaces, governance, contribution
 process, legacy-to-target mappings, coexistence rules, adoption status,
 versioning, changelog, roadmap, owners, and deprecation gates.
 
-No organization model or migration strategy passes by name alone. The system
-must make responsibility, consumer impact, and convergence reviewable while
-continuing to audit the current behavior and accessibility of the target
+Whatever organizational model or migration strategy you use, document who is
+responsible, how changes affect consumers, and how teams will move to the
+shared system. Keep auditing the behavior and accessibility of the target
 components.

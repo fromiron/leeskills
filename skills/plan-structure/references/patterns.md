@@ -2,7 +2,8 @@
 
 ## identity-profile
 
-Use when the main questions are who, what, and how to contact or continue.
+Use when readers want to know who someone is, what they do, and how to get in
+touch or take the next step.
 
 Typical sequence:
 
