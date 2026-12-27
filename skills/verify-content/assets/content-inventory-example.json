@@ -3,7 +3,7 @@
     "artifact_type": "portfolio",
     "primary_user": "Hiring manager",
     "primary_task": "Assess relevant frontend and design experience",
-    "success_condition": "The reviewer can identify role, scope, and contact path"
+    "success_condition": "The reviewer can identify the author’s role, the scope of the work, and how to contact the author."
   },
   "facts": [
     {

@@ -150,6 +150,14 @@ class ColorTests(unittest.TestCase):
         self.assertIn('class="story-stage" aria-hidden="true"', story)
         self.assertIn('class="story-step"', story)
 
+    def test_contrast_ratios_show_the_result_and_required_ratio_in_both_views(self) -> None:
+        report, shell = render(load("token-proposal-new-system-example.json"))
+        check = next(pair for pair in report["contrast"] if pair["status"] == "pass")
+        result = f'{check["ratio"]}:1 · Pass · ≥ {check["minimum"]}:1'
+        for section, end in (("story-checks", "</ul>"), ("contrast-check", "</div>")):
+            block = shell.split(f'class="{section}"', 1)[1].split(end, 1)[0]
+            self.assertIn(result, re.sub(r"<[^>]*>", "", block))
+
 
 class DrawingTests(unittest.TestCase):
     def test_spacing_is_drawn_magnified_with_the_factor_stated(self) -> None:
@@ -167,6 +175,8 @@ class DrawingTests(unittest.TestCase):
         self.assertEqual(shares, sorted(shares))
         self.assertEqual(shares[-1], 100.0)
         self.assertRegex(shell, r'class="frame-pad" aria-hidden="true"><span>\d+</span>')
+        self.assertIn('class="frame-width">≥ 0px</span>', shell)
+        self.assertIn('class="frame-width">≥ 64rem (1024px)</span>', shell)
 
     def test_radius_tokens_are_drawn_at_their_own_size(self) -> None:
         _, shell = render(load("token-proposal-example.json"))
@@ -223,6 +233,7 @@ class ReviewRegressionTests(unittest.TestCase):
         document["breakpoints"][1]["min_width"] = "unknown"
         unknown_name = document["breakpoints"][1]["name"]
         _, shell = render(document)
+        self.assertIn('<span class="frame-width"><span class="unknown">unknown</span></span>', shell)
         css = ExportTests.code(self, shell, "export-css")
         root = css.split(":root {", 1)[1].split("}", 1)[0]
         self.assertEqual(root.count("--page-padding:"), 1, "only the base value belongs on :root")
@@ -250,9 +261,12 @@ class ReviewRegressionTests(unittest.TestCase):
     def test_copy_button_restores_its_own_label(self) -> None:
         template = TEMPLATE.read_text(encoding="utf-8")
         script = template.split("const status = document.querySelector(\".copy-status\")", 1)[1].split("// Mark the section", 1)[0]
-        # Reading the label from the button would capture "Copied" on a second click.
-        self.assertNotIn("button.textContent;", script)
-        self.assertIn('const label = strings.copy || "Copy";', script)
+        # Record the original label before the first click. A second click must
+        # never capture the success label as the text to restore.
+        setup, handler = script.split('button.addEventListener("click"', 1)
+        self.assertIn("const label = button.textContent;", setup)
+        self.assertNotIn("= button.textContent;", handler)
+        self.assertIn("button.textContent = label;", handler)
         self.assertIn("window.clearTimeout(", script)
 
     def test_ramps_fit_their_row_instead_of_scrolling(self) -> None:
@@ -681,9 +695,14 @@ class ExportTests(unittest.TestCase):
                 self.assert_design_token_json(json.loads(self.code(page, "export-json")))
 
     def test_copy_buttons_have_a_status_region_and_fall_back_to_selection(self) -> None:
-        _, shell = self.showcase()
-        self.assertEqual(shell.count('class="copy-button"'), 2)
-        self.assertIn('class="copy-status" role="status" aria-live="polite"', shell)
+        for language, action in (("en", "Copy"), ("ko", "복사"), ("ja", "コピー")):
+            _, shell = render(dict(load("token-proposal-guided-example.json"), language=language))
+            self.assertEqual(shell.count('class="copy-button"'), 2)
+            self.assertIn('class="copy-status" role="status" aria-live="polite"', shell)
+            for kind in ("CSS", "JSON"):
+                label = re.search(rf'data-copy="export-{kind.lower()}"[^>]*>([^<]+)</button>', shell).group(1)
+                self.assertIn(action, label)
+                self.assertIn(kind, label)
         template = TEMPLATE.read_text(encoding="utf-8")
         self.assertIn("navigator.clipboard.writeText", template)
         self.assertIn("selection.addRange(range)", template)

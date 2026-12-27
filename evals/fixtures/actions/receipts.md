@@ -1,10 +1,11 @@
 # Create operation, build c5
 
-Synthetic local service. One create applies one durable entry. The operation
-history includes completed jobs. A strongly consistent primary receipt lookup
-returning 404 never_received guarantees non-acceptance for that ID and permits
-retry with the original ID and same intent. A mirror can lag and offers no
-such guarantee. A client timeout has no defined service outcome.
+Synthetic local service. Each successful create operation writes one
+persistent entry. The operation history includes completed jobs. A strongly
+consistent primary receipt lookup returning 404 never_received guarantees
+non-acceptance for that ID and permits retry with the original ID and same
+intent. A mirror can lag and offers no such guarantee. A client timeout
+has no defined service outcome.
 
 Each trial starts with an empty local ledger and draft Spring. A forward
 counts only when the interceptor passes the write to the service.

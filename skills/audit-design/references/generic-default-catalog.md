@@ -19,8 +19,9 @@ treat the catalog as reviewable guidance rather than a research-backed finding.
   correspondence with the real product—separately as `measured`, `inferred`, or
   `unknown` according to the supplied evidence. Do not promote a composite
   pattern to `observed` as a whole.
-- Judgments such as "no record schema", "no identity", "substitution-proof",
-  "does not match the product", "synthetic person", "wrong priority", or
+- Judgments such as "no record schema", "no identity",
+  "interchangeable headline", "does not match the product",
+  "synthetic person", "wrong priority", or
   "unjustifiably hidden" are interpretations. They require supplied evidence or
   an explicit inference statement; without either, record them as `unknown`.
 - A match is a review prompt. The artifact's own task, content, and brand can
@@ -129,12 +130,12 @@ actual behavior, accessible representation, and evidence-backed exception.
 
 Route remediation to `edit-copy` with a grounded inventory.
 
-- **Substitution-proof benefit headline.** The headline remains equally
-  plausible for an unrelated competitor.
+- **Interchangeable benefit headline.** The headline remains equally plausible
+  for an unrelated competitor.
 - **"It's not just X, it's Y."** Contrast framing that adds no verifiable
   content.
-- **Rule-of-three adjective triads.** "Fast, simple, and powerful" patterns
-  where no adjective is tied to a mechanism or measurement.
+- **Strings of three adjectives.** "Fast, simple, and powerful" patterns where
+  no adjective is tied to a mechanism or measurement.
 - **"Whether you're A, B, or C."** Audience enumeration that commits to no
   audience.
 - **Watchlist phrases.** See the `edit-copy` phrase watchlist for

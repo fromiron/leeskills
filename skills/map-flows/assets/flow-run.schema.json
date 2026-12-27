@@ -36,7 +36,7 @@
     "scenario": {
       "type": "string",
       "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
-      "description": "Defaults to default."
+      "description": "If omitted, the scenario ID is `default`."
     },
     "recorded_at": {
       "type": "string",
@@ -85,7 +85,7 @@
         "locale": {
           "type": "string",
           "minLength": 1,
-          "description": "Language the product ran in, such as en or ko-KR. Comparison pairs runs only under the same locale; a run without one matches only another run without one."
+          "description": "The locale used for the run, such as en or ko-KR. Runs are paired only if their locales match or both omit the locale."
         }
       }
     },
@@ -117,7 +117,7 @@
           "landed": {
             "type": "string",
             "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
-            "description": "State the product was in afterwards."
+            "description": "The state the product reached after the action."
           },
           "from": {
             "type": "string",

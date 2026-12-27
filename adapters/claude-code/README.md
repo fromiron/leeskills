@@ -52,10 +52,10 @@ python scripts/install.py --client claude-code --scope user --mode symlink
 
 ## Optional Claude extensions
 
-Claude Code supports additional fields such as invocation controls and
-subagent execution. They are intentionally absent from the core packages.
-Maintain any Claude-specific overlays in your own adapter branch so upstream
-skills remain portable.
+Claude Code supports additional fields that control how skills are invoked
+and whether they run in a subagent. The core packages omit these fields.
+Maintain any Claude-specific overlays in your own adapter
+branch so upstream skills remain portable.
 
 ## Invocation
 

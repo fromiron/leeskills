@@ -547,7 +547,13 @@ class FlowComparisonConditionTests(FlowStoreTestCase):
         after = self.copy_store(AFTER, keep={"after-pointer-reps-left-empty"})
         result = self.compare(before, after)
         self.assertEqual(result["runs"], {"before": 1, "after": 1, "paired": 0, "uncomparable": 2})
-        self.assertTrue(any("no paired run" in line for line in result["limits"]), msg=result["limits"])
+        self.assertTrue(
+            any(
+                "runs.paired is zero" in line and "only to the maps and their static evidence" in line
+                for line in result["limits"]
+            ),
+            msg=result["limits"],
+        )
 
         maps_only = self.compare(BEFORE, AFTER, "--no-runs")
         self.assertEqual(maps_only["runs"], {"before": 0, "after": 0, "paired": 0, "uncomparable": 0})
@@ -703,7 +709,7 @@ class FlowAnalysisConditionTests(FlowStoreTestCase):
             signal for signal in before["signals"] if signal["signal"] == "run-drift" and signal["broken"] == ["keyboard"]
         )
         self.assertEqual(keyboard["working"], ["pointer"])
-        self.assertEqual(keyboard["summary"], "Reached with pointer input but not with keyboard.")
+        self.assertEqual(keyboard["summary"], "The expected state was reached with pointer input but not with keyboard input.")
 
 
 if __name__ == "__main__":

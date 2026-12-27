@@ -133,7 +133,7 @@ def check_literals(
         if fact not in facts:
             errors.append(f"{label}: {literal!r} names an undeclared fact")
         elif fact in seen and seen[fact] != positive:
-            errors.append(f"{label}: {fact!r} is both required true and false")
+            errors.append(f"{label} assigns conflicting values to {fact!r} (true and false)")
         seen[fact] = positive
     return list(value)
 
@@ -404,7 +404,7 @@ def validate_map(data: dict[str, Any]) -> dict[str, Any]:
 
     unknowns = data.get("unknowns")
     if not isinstance(unknowns, list) or any(not nonempty_string(item) for item in unknowns):
-        errors.append("unknowns must be an array of non-empty strings; use [] when nothing is open")
+        errors.append("unknowns must be an array of non-empty strings. Use [] if there are no unresolved questions.")
 
     for state_id in states:
         if state_id not in touched and state_id not in entries:
@@ -471,7 +471,7 @@ def walk_run(run: dict[str, Any], flow: dict[str, Any]) -> dict[str, Any]:
             errors.append(f"{label}.result must be one of {list(STEP_RESULTS)}")
             continue
         if not nonempty_string(step.get("evidence")):
-            errors.append(f"{label}.evidence must say what was seen that supports the result")
+            errors.append(f"{label}.evidence must describe the observation that supports the result")
         landed = step.get("landed")
         if landed is not None and landed not in states:
             errors.append(f"{label}.landed {landed!r} is not a declared state")
@@ -649,7 +649,7 @@ def add_run_arguments(parser: argparse.ArgumentParser) -> None:
         action="append",
         default=[],
         metavar="FILE",
-        help="A run file to load in addition to the runs directory. Repeat for several.",
+        help="Load a run file in addition to any files in the runs directory. Repeat --run to load more files.",
     )
 
 

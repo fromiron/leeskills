@@ -139,8 +139,8 @@ def validate(data: dict[str, Any]) -> dict[str, Any]:
         ):
             error(
                 f"{prefix}: a passing runtime-behavior check needs observed or measured "
-                f"evidence, not {evidence_state}; run the behavior or record the status "
-                "as unknown"
+                f"evidence, not {evidence_state}. Test the behavior at runtime or mark "
+                "the check as unknown"
             )
         if item.get("status") == "not-applicable" and not present(item.get("evidence")):
             warnings.append(f"{prefix}: explain in evidence why the check is not-applicable")
@@ -230,13 +230,16 @@ def validate(data: dict[str, Any]) -> dict[str, Any]:
         hidden = member(item.get("visibility"), {"disclosed", "unavailable"})
         if item.get("status") == "pass" and important and hidden:
             if not present(item.get("disclosure_reason")):
-                error(f"{prefix} passes an important action without a disclosure_reason")
+                error(
+                    f"{prefix}.disclosure_reason is required to mark this hidden "
+                    "or unavailable action as passing"
+                )
             if not (
                 present(item.get("available_space_evidence"))
                 or present(item.get("alternative_path"))
             ):
                 error(
-                    f"{prefix} passes an important action without space evidence or "
+                    f"{prefix} cannot pass without evidence of available space or "
                     "an alternative path"
                 )
         gate(item, prefix, f"visibility:{item.get('action') or index}")

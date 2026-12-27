@@ -5,7 +5,7 @@ license: MIT
 compatibility: Agent Skills-compatible clients. Core workflow is instruction-only; optional Python 3.9+ scripts use the standard library and no network.
 metadata:
   author: leeskills contributors
-  version: "0.12.0"
+  version: "0.12.1"
   languages: "en, ko, ja"
 ---
 
@@ -25,10 +25,11 @@ final verification**. Include the actual diff or changed-file paths. A proposal
 is not an applied fix. Report checks actually run and their outcomes, unverified
 items, and how to undo your changes while preserving unrelated work.
 
-Verify through the intended user flow where available and state environment
-limits. Bundled report validators check declarations, not product behavior.
-Re-run affected checks after any later edit. Keep the delivery proportionate to
-the request; a small fix does not need a full report.
+When possible, follow the intended user flow to verify your findings or
+changes. Describe any limits of the test environment. Bundled report validators
+check declarations, not product behavior. Re-run affected checks after any
+later edit. Keep the delivery proportionate to the request; a small fix does
+not need a full report.
 
 ## Supplied material
 
@@ -76,14 +77,14 @@ cover the same facts. Separate pending proposals from applied changes.
 
 ### Decide what to retain
 
-Include feedback, state change, cause and effect, navigation, progress,
-errors, success and motion that is itself the content. For expressive
-motion, identify the requested effect, product motif or intended emphasis
-and where it appears. Compare with the static version. Check first use,
-repeated visits, reverse scrolling and rapid input for reading or control
-delays. A one-time signature on publication can work where repeating it
-on every autosave would interrupt work. A preference for polish alone
-cannot establish a benefit.
+Include feedback, state change, cause and effect, navigation, progress, errors,
+success and motion that is itself the content. For expressive motion, identify
+the requested effect, product motif or intended emphasis and where it appears.
+Compare with the static version. Check first use, repeated visits, reverse
+scrolling and rapid input for reading or control delays. A distinctive
+animation may suit a one-time event such as publishing a document. Replaying it
+on every autosave could interrupt the user's work. A preference for polish
+alone cannot establish a benefit.
 
 Distinguish the effect's purpose from whether it is essential. Brand motion
 can stay nonessential. Preserve a static equivalent for information and
@@ -109,8 +110,8 @@ Use exactly:
   produced from the artifact. A report validator's result is evidence about the
   report, never a measurement of the product.
 - `observed` — seen directly in the artifact, its source, a rendering, a
-  recording, or a keyboard or assistive-technology walk, without a numeric
-  reading.
+  recording, or a walkthrough using a keyboard or assistive technology, without
+  a numeric reading.
 - `inferred` — reasoned from other evidence without seeing the behavior, for
   example CSS that predicts what reduced motion does.
 - `unknown` — not checked, or the evidence could not be obtained.
@@ -135,7 +136,7 @@ Use:
 A timing-only request needs no inventory. In a full inventory choose one
 `keep`, `reduce`, `replace` or `remove` decision per pattern. Link any timing
 row by pattern ID. A safe menu can be `keep` with a pending easing proposal.
-Preserve a `reduce` decision for reduced-mode-only changes. Decision counts
+Use `reduce` when a change applies only in reduced-motion mode. Decision counts
 do not track pending edits. Keep the timing table outside the JSON.
 
 List unverified behavior in `unknowns`. Give the intended alternative in
@@ -187,8 +188,8 @@ Do not pass when:
   essential—the motion itself is the information, as in an animation-authoring
   preview or a trajectory the task requires—and the inventory states why in
   `essential_reason`;
-- a retained nonessential interaction animation has no reduction or disable
-  path;
+- users cannot reduce or disable a retained nonessential animation triggered by
+  an interaction;
 - a removed animation also removes status or feedback;
 - motion preference is overridden or ignored without an essential reason;
 - moving, blinking, or scrolling content that starts automatically, lasts more

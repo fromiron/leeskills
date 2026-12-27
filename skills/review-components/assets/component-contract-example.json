@@ -87,7 +87,7 @@
       "status": "pass",
       "visual": "Uses the project primary-action tokens.",
       "behavior": "Activates the supplied action once.",
-      "accessibility": "Native button role and accessible name come from the label.",
+      "accessibility": "The button element provides the role. Its text label provides the accessible name.",
       "evidence_state": "measured"
     },
     {
@@ -212,7 +212,7 @@
       "problem": "Keyboard focus is not visibly indicated.",
       "impact": "Keyboard users can lose their position and action context.",
       "smallest_change": "Map the project focus token to :focus-visible without removing native fallback behavior.",
-      "verification": "Keyboard through representative button groups at normal and high zoom.",
+      "verification": "Use the keyboard to move through representative button groups at normal and high zoom levels.",
       "owner": "Design Systems team",
       "evidence_state": "measured",
       "confidence": "high"

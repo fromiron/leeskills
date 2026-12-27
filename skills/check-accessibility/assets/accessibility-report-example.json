@@ -30,7 +30,7 @@
       "required": true,
       "status": "pass",
       "evidence_state": "observed",
-      "evidence": "At 320 CSS px equivalent, fields stack without horizontal scrolling.",
+      "evidence": "At a viewport width equivalent to 320 CSS px, fields stack without horizontal scrolling.",
       "impact": "No loss observed.",
       "fix": "None.",
       "verification": "Repeat after component changes."

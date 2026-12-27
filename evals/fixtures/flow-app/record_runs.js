@@ -58,18 +58,22 @@ const RUNS = [
     steps: ["workout.more", "more.discard-confirm", "discard-confirm.discard"] },
 ];
 
+function loggedSets(count) {
+  return `${count} logged ${count === 1 ? "set" : "sets"}`;
+}
+
 // Read the state from what the page shows, never from the script's intent.
 async function detect(page) {
   const file = path.basename(new URL(page.url()).pathname);
   const visible = async (selector) => (await page.locator(selector).count()) > 0 && page.locator(selector).first().isVisible();
   if (file === "today.html") {
     return (await visible("#discarded-notice"))
-      ? { state: "discarded", seen: "today.html shows the notice “Workout discarded.”" }
+      ? { state: "discarded", seen: "today.html displays “Workout discarded.”" }
       : { state: "today", seen: "today.html shows the heading “Today” and “Start workout”" };
   }
   if (file === "summary.html") {
     const sets = await page.locator("#sets li").allTextContents();
-    return { state: "summary", seen: `summary.html shows the heading “Workout saved” and ${sets.length} logged set(s): ${sets.join("; ") || "none"}` };
+    return { state: "summary", seen: `summary.html shows the heading “Workout saved” and ${loggedSets(sets.length)} (${sets.join(", ") || "none"})` };
   }
   if (await visible("dialog#discard-confirm[open]")) return { state: "discard-confirm", seen: "workout.html shows the dialog “Discard this workout?”" };
   if (await visible("dialog#set-form[open]")) {
@@ -79,14 +83,18 @@ async function detect(page) {
   }
   if (await visible("#failed-view")) {
     const controls = await page.locator("#failed-view button").allTextContents();
-    return { state: "save-failed", seen: `workout.html shows “${(await page.locator("#failed-view [role=alert]").textContent()).trim()}” with the controls: ${controls.join(", ")}` };
+    return { state: "save-failed", seen: `workout.html shows “${(await page.locator("#failed-view [role=alert]").textContent()).trim()}” with these controls: ${controls.join(", ")}` };
   }
   if (await visible("#more-menu")) {
     const items = await page.locator("#more-menu button").allTextContents();
-    return { state: "more-menu", seen: `the More menu is open with: ${items.join(", ")}` };
+    return { state: "more-menu", seen: `the More menu lists ${items.join(", ")}` };
   }
   const sets = await page.locator("#sets li").count();
-  return { state: "workout", seen: `workout.html shows “Active workout” with ${sets} logged set(s)` };
+  return { state: "workout", seen: `workout.html shows “Active workout” with ${loggedSets(sets)}` };
+}
+
+function observation(seen) {
+  return seen.endsWith(".”") ? seen : `${seen}.`;
 }
 
 async function focusByTab(page, selector) {
@@ -133,11 +141,11 @@ function describe(actions, input) {
   return actions
     .map(([kind, target, value]) => {
       if (kind === "connection") return `switched the fixture's connection control to ${value ?? target}`;
-      const how = input === "keyboard" ? "by Tab and keyboard" : "by pointer";
+      const how = input === "keyboard" ? "using the keyboard" : "using the pointer";
       if (kind === "activate") return `activated ${target} ${how}`;
-      return `${kind === "choose" ? "chose" : "typed"} “${value}” in ${target} ${how}`;
+      return `${kind === "choose" ? "selected" : "entered"} “${value}” in ${target}`;
     })
-    .join(", ");
+    .join(", then ");
 }
 
 async function record(browser, spec, versions) {
@@ -169,13 +177,13 @@ async function record(browser, spec, versions) {
     await page.waitForLoadState("load");
     const after = await detect(page);
     if (reason) {
-      steps.push({ transition: id, result: "blocked", landed: after.state, evidence: `Could not perform the action: ${reason}. Afterwards ${after.seen}.` });
+      steps.push({ transition: id, result: "blocked", landed: after.state, evidence: `Could not perform the action: ${reason}. Afterwards, ${observation(after.seen)}` });
       current = after.state;
       if (typeof item === "string" || !item.probe) break;
       continue;
     }
     const result = after.state === transition.to ? "reached" : "diverged";
-    steps.push({ transition: id, result, landed: after.state, evidence: `${describe(ACTIONS[id], spec.input)}; afterwards ${after.seen}.` });
+    steps.push({ transition: id, result, landed: after.state, evidence: `The test ${describe(ACTIONS[id], spec.input)}. Afterwards, ${observation(after.seen)}` });
     current = after.state;
     if (result === "diverged") break;
   }
@@ -206,7 +214,7 @@ async function record(browser, spec, versions) {
     },
     steps,
     outcome,
-    ...(outcome === "success" ? { success_evidence: `The run ended where ${final.seen}.` } : {}),
+    ...(outcome === "success" ? { success_evidence: `At the end of the run, ${observation(final.seen)}` } : {}),
     limitations: [
       "A static fixture opened from a file URL; no server, account, or real network is involved.",
       ...(offline ? ["The lost connection is simulated with the fixture's connection control."] : []),

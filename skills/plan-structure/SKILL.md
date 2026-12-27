@@ -1,11 +1,11 @@
 ---
 name: plan-structure
-description: Chooses the dominant information structure for a website, interface, portfolio, archive, product page, profile, institution, or task flow after the user and content are grounded. Use when deciding between a profile, list, timeline, index, catalog, data overview, product explanation, or workflow, or when a page needs restructuring. Not for visual styling, copy edits, mapping how a journey moves between screens, or choosing a layout from trends or a default card grid.
+description: Chooses the dominant information structure for a website, interface, portfolio, archive, product page, profile, institution, or task flow once the intended audience and available content are established. Use when deciding between a profile, list, timeline, index, catalog, data overview, product explanation, or workflow, or when a page needs restructuring. Not for visual styling, copy edits, mapping how a journey moves between screens, or choosing a layout from trends or a default card grid.
 license: MIT
 compatibility: Agent Skills-compatible clients. Core workflow is instruction-only; optional Python 3.9+ scripts use the standard library and no network.
 metadata:
   author: leeskills contributors
-  version: "0.12.0"
+  version: "0.12.1"
   languages: "en, ko, ja"
 ---
 
@@ -25,10 +25,11 @@ final verification**. Include the actual diff or changed-file paths. A proposal
 is not an applied fix. Report checks actually run and their outcomes, unverified
 items, and how to undo your changes while preserving unrelated work.
 
-Verify through the intended user flow where available and state environment
-limits. Bundled report validators check declarations, not product behavior.
-Re-run affected checks after any later edit. Keep the delivery proportionate to
-the request; a small fix does not need a full report.
+When possible, follow the intended user flow to verify your findings or
+changes. Describe any limits of the test environment. Bundled report validators
+check declarations, not product behavior. Re-run affected checks after any
+later edit. Keep the delivery proportionate to the request; a small fix does
+not need a full report.
 
 ## Supplied material
 
@@ -68,10 +69,10 @@ similar patterns.
 
 Run the full procedure when choosing or changing the dominant grammar. For a
 small adjustment inside an existing grammar, such as reordering a section,
-adding a record field, or adjusting navigation, check the adjustment against the
-current grammar's organizing key, sequence, and reflow; record why the growth
-test and rejected alternatives were not rerun; and skip the structured decision
-file, which describes a full grammar decision.
+adding a record field, or adjusting navigation, check the adjustment against
+the current grammar's organizing key, sequence, and reflow. Explain why you
+skipped the growth test and did not reconsider the rejected alternatives.
+Omit the structured decision file, which describes a full grammar decision.
 
 1. Restate the primary user and task.
 2. List the minimum content records needed to complete that task.
@@ -81,7 +82,7 @@ file, which describes a full grammar decision.
 5. Define the primary content sequence.
 6. Define navigation only where the content volume or multiple tasks require it.
 7. Specify the mobile and zoomed reflow order.
-8. Run the growth test: model ten times the current records.
+8. Run the growth test: model a dataset with ten times as many records.
 9. Reject at least two plausible alternatives and explain why.
 10. Use `justified-hybrid` only when distinct user tasks cannot share one
     coherent grammar.

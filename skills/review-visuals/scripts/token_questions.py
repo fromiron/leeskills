@@ -103,8 +103,12 @@ def build(bank: dict[str, Any], questions: list[dict[str, Any]], stage: str, lan
             else f"{item['number']}A"
             for item in items
         )
-        intro = messages["core_intro"].replace("{count}", str(len(items)))
-        hint = messages["answer_hint"].replace("{example}", example)
+        # Older custom banks may only have the general messages.
+        intro = messages.get(f"core_intro_{len(items)}", messages["core_intro"]).replace("{count}", str(len(items)))
+        hint = messages["answer_hint"]
+        if not any(item["custom"] for item in items):
+            hint = messages.get("answer_hint_options_only", hint)
+        hint = hint.replace("{example}", example)
     else:
         intro, hint = follow_up_intro(messages, len(items)), None
     return {

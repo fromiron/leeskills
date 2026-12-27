@@ -121,8 +121,8 @@ Classify actions as:
 - `unavailable` — not provided in the current context or reachable path.
 
 For each action record importance, expected frequency, recovery value,
-disclosure steps, available-space evidence, hiding reason, and any equivalent
-visible path.
+disclosure steps, evidence of available space, the reason for hiding the
+action, and any equivalent visible path.
 
 An overflow menu is not automatically a defect. Disclosure may be appropriate
 for destructive, advanced, low-frequency, permission-sensitive, or
@@ -231,10 +231,11 @@ pushes content off-screen:
   `content-box`—the container's own vertical padding and border; for a
   container with `1.5rem` padding and a `1px` border, that is
   `max-height: calc(100dvh - max(1rem, 12dvh) - 1rem - 2 * 1.5rem - 2px)`.
-  Without that subtraction the padding and border are added to the bound and
-  the far edge can still leave the viewport. Switching to
-  `box-sizing: border-box` also works, but it shrinks a declared `width` by
-  the same padding and border, so adjust the width or prefer the subtraction;
+  Without that subtraction, padding and borders add to the bound and the far edge
+  can still leave the viewport. Switching to `box-sizing: border-box` also
+  works, but it reduces the space available for content within the declared
+  `width` by the horizontal padding and border widths, so adjust the width or
+  prefer the subtraction;
 - scroll inside the region that grows, for example `overflow-y: auto` on the
   panel body, rather than letting the page or the pinned controls scroll.
   When the whole container scrolls, the pinned controls scroll with the
@@ -271,7 +272,7 @@ or `inferred` evidence, leave out the coordinates:
   "problem": "The dialog is centered with top: 50% and translate: -50% -50%, so the tab row moves with every panel height change. The active tab's getBoundingClientRect().top read 212px on the Status tab and 168px after switching to the Date tab, whose panel is 88px taller.",
   "impact": "A repeated click on the tab row can land on a different tab.",
   "smallest_change": "Pin the top edge next to the tabs with top: max(1rem, 12dvh); translate: -50% 0; transform-origin: top; and scroll the panel body with overflow-y: auto inside a max-height bound.",
-  "verification": "Read the active tab's getBoundingClientRect().top before the switch and after it settles, and on each animation frame between them when the change is animated, with normal and reduced-motion preferences; pass only if no reading moves more than 1px.",
+  "verification": "Track the same tab element even when the selected tab changes. Read its getBoundingClientRect().top before the switch, on each animation frame during an animated transition, and after it settles. Pass only if the tab stays within 1px of its starting position with both normal and reduced-motion preferences.",
   "owner": "Orders team",
   "evidence_state": "measured",
   "confidence": "high"
@@ -279,6 +280,7 @@ or `inferred` evidence, leave out the coordinates:
 ```
 
 Verify the fix with the `control-anchor-stability` test in `verify-changes`.
+Track the same control even if another control becomes active.
 When `verify-changes` is not installed, read the active control's
 `getBoundingClientRect()` before the change, on each animation frame during the
 transition when the change is animated, and after it settles, with normal and

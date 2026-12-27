@@ -184,13 +184,16 @@ def parse_args() -> argparse.Namespace:
         "--scope",
         choices=("repo", "user"),
         default="repo",
-        help="Named-client installation scope. Ignored for generic targets.",
+        help=(
+            "Choose whether to install skills for this repository or for the "
+            "current user. Ignored with --client generic."
+        ),
     )
     parser.add_argument(
         "--repo",
         type=Path,
         default=Path.cwd(),
-        help="Repository root for repo-scoped named-client installation.",
+        help="Repository root for Codex or Claude Code when --scope is repo.",
     )
     parser.add_argument(
         "--target",

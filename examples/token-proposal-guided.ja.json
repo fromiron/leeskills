@@ -2,7 +2,7 @@
   "project": "サンプル運動記録アプリ",
   "language": "ja",
   "title": "運動記録アプリのデザイントークン提案",
-  "summary": "既存のトークンがない新しいアプリです。ユーザーが質問で選んだ方向（ブランドカラー、明るい画面と暗い画面、少し丸い角）を反映し、フォントはAIに任せました。このファイルは構造を示すサンプルデータで、実際のプロジェクトの測定値ではありません。",
+  "summary": "既存のトークンがない新しいアプリです。ユーザーの回答に合わせてブランドカラーを取り入れ、ライトとダークの両テーマに対応し、角を少し丸くしました。ユーザーはフォント選びをAIに任せました。ファイルの構成を示すサンプルで、実際のプロジェクトの測定値は含まれていません。",
   "status": "proposed",
   "mode": "new-system",
   "approach": "guided",
@@ -25,7 +25,7 @@
       "choice": "subtle"
     }
   ],
-  "prepared": "サンプルデータ",
+  "prepared": "2026年12月28日（例）",
   "evidence_basis": [
     "質問への回答4件（例）",
     "製品要件：運動中に片手で記録する（例）"
@@ -84,7 +84,7 @@
           "current_values": [],
           "evidence": [],
           "basis": "hypothesis",
-          "rationale": "暗い画面でもブランドと同じ色相（255）を保ち、明度を上げてコントラストを確保します。",
+          "rationale": "ダークテーマではブランドカラーの色相（255°）を保ち、明度を上げてコントラストを確保します。",
           "based_on": [
             "color-family",
             "theme"
@@ -98,7 +98,7 @@
           "current_values": [],
           "evidence": [],
           "basis": "hypothesis",
-          "rationale": "明るい画面の標準の背景です。",
+          "rationale": "ライトテーマの標準背景色です。",
           "based_on": [
             "theme"
           ]
@@ -111,7 +111,7 @@
           "current_values": [],
           "evidence": [],
           "basis": "hypothesis",
-          "rationale": "暗い画面の本文の文字色です。純白よりまぶしくないよう、ブランドの色相へごくわずかに寄せました。",
+          "rationale": "ダークテーマで使う本文の色です。白のまぶしさを抑えるため、ブランドカラーをわずかに混ぜました。",
           "based_on": [
             "theme"
           ]
@@ -124,7 +124,7 @@
           "current_values": [],
           "evidence": [],
           "basis": "hypothesis",
-          "rationale": "明るい画面の補助の文字色です。白い背景で4.5：1以上を目指します。"
+          "rationale": "ライトテーマで補足説明に使う文字色です。白い背景とのコントラスト比は4.5:1以上を目指します。"
         },
         {
           "name": "gray-900",
@@ -134,7 +134,7 @@
           "current_values": [],
           "evidence": [],
           "basis": "hypothesis",
-          "rationale": "明るい画面の本文の文字色です。"
+          "rationale": "ライトテーマで使う本文の色です。"
         },
         {
           "name": "gray-950",
@@ -144,7 +144,7 @@
           "current_values": [],
           "evidence": [],
           "basis": "hypothesis",
-          "rationale": "暗い画面の標準の背景です。純黒よりにじみが少なくなります。",
+          "rationale": "ダークテーマの標準背景色です。純黒を使う場合よりもにじみを抑えられるか、実際の画面で確認します。",
           "based_on": [
             "theme"
           ]
@@ -157,7 +157,7 @@
           "current_values": [],
           "evidence": [],
           "basis": "hypothesis",
-          "rationale": "エラー状態の色です。ブランドカラーと区別できるよう、アクセントの予算とは別にします。"
+          "rationale": "エラーを示す色です。ブランドカラーと区別し、アクセントカラーの数には含めません。"
         }
       ],
       "semantic": [
@@ -172,7 +172,7 @@
         },
         {
           "name": "text-primary",
-          "role": "本文と記録の数字",
+          "role": "本文と運動記録の数値",
           "references": {
             "light": "gray-900",
             "dark": "gray-100"
@@ -238,7 +238,7 @@
           "current_values": [],
           "evidence": [],
           "basis": "hypothesis",
-          "rationale": "フォントはAIに任せた項目です。Webフォントなしで日本語と英語をすぐ表示できるようシステムフォントを選び、字間はレンダリングで確かめるまで決めていません。"
+          "rationale": "ユーザーはフォント選びをAIに任せました。Webフォントを読み込まずに日本語と英語を表示できるよう、システムフォントを選びました。字間は実際の表示を確認してから決めます。"
         }
       ],
       "semantic": [
@@ -276,13 +276,13 @@
           "current_values": [],
           "evidence": [],
           "basis": "hypothesis",
-          "rationale": "片手での操作を考えた区画の間隔です。"
+          "rationale": "片手で操作しやすいように、セクション間に設ける余白です。"
         }
       ],
       "semantic": [
         {
           "name": "content-gap",
-          "role": "関連する項目の間",
+          "role": "運動記録の数値と単位の間",
           "references": {
             "default": "space-2"
           },
@@ -290,7 +290,7 @@
         },
         {
           "name": "section-gap",
-          "role": "区画の間",
+          "role": "セクション間",
           "references": {
             "default": "space-6"
           },
@@ -306,7 +306,7 @@
           "current_values": [],
           "evidence": [],
           "basis": "hypothesis",
-          "rationale": "「少し丸く」の回答に合わせ、入力欄とボタンに小さな半径を使います。",
+          "rationale": "ユーザーが「少し丸く」を選んだため、入力欄とボタンの角の半径を4pxにします。",
           "based_on": [
             "corner-style"
           ]
@@ -317,7 +317,7 @@
           "current_values": [],
           "evidence": [],
           "basis": "hypothesis",
-          "rationale": "記録カードの外側の半径です。内側の要素は4pxの余白で入り、4pxの半径と同心になります。",
+          "rationale": "記録カードの角の半径は8pxです。内側の要素を端から4px離し、角の半径を4pxにすると、内側と外側の円弧の中心が一致します。",
           "based_on": [
             "corner-style"
           ]
@@ -348,14 +348,14 @@
   "changes": [],
   "decisions": {
     "proposed": [
-      "ブランドカラーは主なアクションだけに使い、暗い画面では同じ色相の明るい段階を使います。"
+      "ブランドカラーは主要な操作にだけ使います。ダークテーマでは色相を保ったまま明度を上げます。"
     ],
     "retained": [],
     "rejected": [
       "すべてのボタンをピル型にする案：「少し丸く」の回答と合いません。"
     ],
     "open": [
-      "暗い画面の補助の文字色とエラー色は、レンダリングしてコントラストを確かめてから決めます。",
+      "ダークテーマで補足説明やエラーメッセージに使う色は、実際の画面でコントラストを確認してから決めます。",
       "字間は実際の文章をレンダリングしてから決めます。"
     ]
   }

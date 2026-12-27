@@ -168,7 +168,10 @@ def compare_journeys(
                 if old is None or new is None:
                     if old is not new:
                         not_compared.append(
-                            {**where, "reason": f"the {layer} layer has no transitions {'before' if old is None else 'after'}"}
+                            {
+                                **where,
+                                "reason": f"the {layer} layer has no transitions in the {'before' if old is None else 'after'} map",
+                            }
                         )
                     continue
                 if old["meets_expectation"] and not new["meets_expectation"]:
@@ -482,10 +485,15 @@ def compare(
         "withheld_unattributed": unattributed,
         "limits": [
             "no-regression means none of the listed regression kinds occurred in what could be compared; it is not a release decision.",
-            "Changes in effort, routes, and structure are listed for a person to judge; fewer actions is not automatically better.",
+            "Review changes in effort, routes and structure individually. Fewer actions don’t always mean a better experience.",
             "Run results and the as-built layer use only runs whose journey, scenario, input method, viewport, and locale were recorded on both sides; a run that does not record its locale matches only another run that does not record one.",
-            "Runs listed under uncomparable had no counterpart under the same conditions; they count neither as an improvement nor as a regression. A regression found without them is still reported, and contradicted_by_uncomparable names those that would make it disappear. Any other as-built result they would change, by appearing or disappearing when they count, is listed in the withheld list of the runs that change it instead of being reported, or in withheld_unattributed when no run is singled out.",
-            "runs.paired and runs.uncomparable count sets of conditions, not run files. A no-regression with no paired run compares no recorded run: only the maps and their static evidence were compared.",
+            "Runs listed under uncomparable had no counterpart under the same conditions. "
+            "They count neither as an improvement nor as a regression. A regression found without them is still reported, "
+            "and contradicted_by_uncomparable names the runs that would make it disappear. "
+            "If including these runs changes any other as-built result, the comparison omits that result from the main report. "
+            "Look for it under withheld for the relevant runs, or under withheld_unattributed if no specific run can be identified.",
+            "runs.paired and runs.uncomparable count sets of conditions, not run files. "
+            "When runs.paired is zero, no-regression applies only to the maps and their static evidence.",
         ],
     }
 

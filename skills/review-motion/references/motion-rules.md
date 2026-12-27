@@ -54,7 +54,7 @@ system's duration or easing table as a pass or fail threshold.
 |---|---|---|
 | Input feedback | Input to first visible response | Show the press immediately, even during a longer flourish. |
 | State change | Toggle position and selected state on reversal | Continue from the current value and honor the latest input. |
-| Enter | Origin and time until controls work | Let the backdrop and panel overlap. Avoid a stagger that delays the first action. |
+| Enter | Origin and time until controls work | Let the backdrop and panel animations overlap in time. Avoid a stagger that delays the first action. |
 | Exit | Time until the next action and focus return | Release the surface without making people wait for decoration. |
 | Movement | Path and velocity of a shared element | Allow more time to follow a longer journey when the short token makes it jump. |
 | Progress | Displayed value against actual progress | Drive the display from real work and never announce success early. |
@@ -70,8 +70,8 @@ travel, input, task or product expression explains it.
 - **Easing direction.** Entering motion decelerates, exiting motion
   accelerates, and motion between two on-screen positions eases at both ends.
   Use one easing family per purpose. Linear timing suits opacity loops,
-  progress, and values mapped to time, such as a playback position. Brand
-  motion that departs from these relationships records its reason.
+  progress, and values mapped to time, such as a playback position. If a brand
+  animation uses a different easing pattern, document why.
 - **Reversal.** A reversible state, such as hover, a toggle, or a disclosure,
   reverses from its current value when interrupted. Avoid restarting
   keyframes from the beginning. For springs, inspect velocity, overshoot
@@ -118,18 +118,19 @@ composer growing upward—the animation must not move the controls:
   itself, for example its `height` or `clip-path`, or change the size
   instantly.
 - Keep or define `prefers-reduced-motion` behavior. With reduced motion, the
-  size change may be instant, but the pinned edge still stays still.
+  size change may be instant, but the pinned edge must remain fixed.
 
 Record the edge the transition is anchored to in `anchored_edge` and the
 control it protects in `protected_control`. Whether a control actually stays in
 place is verified with the `control-anchor-stability` test in `verify-changes`.
 When `verify-changes` is not installed, read the control's
 `getBoundingClientRect()` before the change, on each animation frame during the
-transition (for example with `requestAnimationFrame`; it includes transforms),
-and after it settles, with normal and reduced-motion preferences; the control
-passes only if no reading moves more than 1px. Reading only the settled layout
-misses a centered `transform-origin` that moves the control while the animation
-runs. When you cannot run the interface, record the check as a follow-up.
+transition (for example, with `requestAnimationFrame`), and after it settles,
+with normal and reduced-motion preferences; the control passes only if no
+reading moves more than 1px. `getBoundingClientRect()` includes transforms.
+Reading only the settled layout misses a centered `transform-origin` that moves
+the control while the animation runs. When you cannot run the interface, record
+the check as a follow-up.
 
 ## Scroll
 

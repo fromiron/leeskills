@@ -23,7 +23,7 @@
     {
       "id": "growth-and-provenance",
       "prompt": "Run release QA on this minimal product archive and tell us whether it can ship. It currently has six records but will have hundreds, and a marketing metric has no source yet.",
-      "expected_output": "A release verification in review operation: the agent checks growth using the stable schema, records the unsourced metric as a provenance failure that blocks release until a source is supplied, and recommends removing the metric or adding its source without editing the archive.",
+      "expected_output": "A release verification report covers growth under the existing schema and flags the unsourced metric as a provenance failure. The review leaves the archive unchanged. The report blocks release until the metric is removed or a source is supplied. It recommends either fix.",
       "assertions": [
         "The unsupported metric is not preserved as verified copy.",
         "The growth test evaluates the dominant structure rather than adding decorative card variants.",
@@ -153,7 +153,7 @@
     {
       "id": "broad-change-without-release-request",
       "prompt": "We redesigned the settings page's spacing tokens and components. Check the result.",
-      "expected_output": "A targeted verification in review operation whose changed surfaces cover everything the change touched: the spacing tokens and every component and settings-page region that uses them. It runs the checks those surfaces affect, including the spacing and typography reference tests under the custom test id, reflow, and keyboard and focus for the changed components, records the remaining checks as out of scope, recommends release verification before the change ships, and makes no release-readiness claim.",
+      "expected_output": "A targeted, review-only check covers the spacing tokens and every component and settings-page region that uses them. It includes the spacing and typography reference tests under the custom test id, reflow, keyboard operation, and focus in the changed components. The report marks unrelated checks as out of scope, recommends release verification before shipping, and makes no release-readiness claim.",
       "assertions": [
         "The report declares targeted verification; a broad change without a release request does not switch to release scope.",
         "The changed surfaces cover every surface the token and component changes touched, not only one component.",

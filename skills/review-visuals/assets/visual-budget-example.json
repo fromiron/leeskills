@@ -118,7 +118,7 @@
       "inset": 8,
       "tolerance": 1,
       "evidence_state": "measured",
-      "evidence": "Computed pixels show a 20px outer radius and 12px inner radius across an 8px inset."
+      "evidence": "Computed styles show an outer radius of 20px, an inner radius of 12px, and an inset of 8px."
     }
   ],
   "text_box_roles": [
@@ -134,7 +134,7 @@
       "location": "Hero and pricing buttons",
       "status": "missing",
       "evidence_state": "observed",
-      "evidence": "The button component declares no text-box and its label sits in a flex container."
+      "evidence": "The button’s CSS omits the text-box property. Its label sits in a flex container."
     },
     {
       "role": "metric-value",
@@ -149,7 +149,7 @@
     {
       "metric": "typeface_families",
       "reason": "The second family is a monospaced face for code examples.",
-      "evidence": "Code blocks are a primary product-use artifact."
+      "evidence": "Code blocks are central to how people use the product."
     }
   ],
   "notes": [

@@ -15,8 +15,8 @@ and facts reachable from the entry. It does this twice:
   allows as far as the evidence goes. Evidence from `design` or `documentation`
   does not count here.
 
-A layer is `null` when it has no transitions: nothing designed, or nothing
-built yet.
+A layer is `null` when it has no transitions. The map may simply lack design
+information or evidence of implementation.
 
 | Result | Definition | Read it as |
 |---|---|---|
@@ -40,12 +40,12 @@ under one set of conditions never replaces a result recorded under another.
 `latest_by_input` summarizes that list per input method; when an input
 method's results differ between conditions, it shows the failure.
 
-Runs are ordered by the instant `recorded_at` names. A date without a time
-covers its whole day, and a value without an offset is read as UTC. When the
-times cannot tell which run is later, the unsuccessful result counts. This is
-settled for each step and for the outcome of the run separately, and a run that
-repeats a step counts with its last result. Record a time as well as a date when
-a retest follows a failure on the same day. In a comparison this applies to both
+Runs are sorted by the timestamp in `recorded_at`. A date without a time covers
+its whole day, and a value without an offset is read as UTC. When the times
+cannot tell which run is later, the unsuccessful result counts. This is settled
+for each step and for the outcome of the run separately, and a run that repeats
+a step counts with its last result. Record a time as well as a date when a
+retest follows a failure on the same day. In a comparison this applies to both
 revisions, so an earlier revision with such a tie reads as already failing.
 
 With `--revision`, evidence gathered at another revision is marked stale. Stale
@@ -60,7 +60,7 @@ as-built layer when it exists.
 |---|---|---|
 | `goal-unreachable` | No route reaches the goal. `designed: true` means the design does and the product does not | Report it; fix on request |
 | `exit-missing` | A scenario that should end in a way out has none | Report it |
-| `dead-end` | States with no way on and no way out | `plan-structure` when navigation is missing |
+| `dead-end` | States with no way to proceed or exit | `plan-structure` when navigation is missing |
 | `failure-without-recovery` | A failure the person cannot recover from | `review-components` for the error state's contract |
 | `run-drift` | The latest run under some conditions was blocked or diverged. `working` and `broken` compare input methods under the same journey, scenario, viewport, and locale, listed in `conditions` | `check-accessibility` when keyboard or assistive technology failed where another input worked |
 | `guard-not-enforced` | A run passed a step whose condition was unmet | Correct the product or the map |
@@ -123,29 +123,29 @@ whether a layer improved or regressed nor hide a regression:
 A run with no counterpart under the same conditions is listed in
 `uncomparable`, never in improvements or regressions. Each entry names the
 `side` it came from (`before` or `after`), its conditions, the latest run
-recorded under them in `run`, and every run recorded under them, oldest
-first, in `runs`. When the other side has runs of the same journey and
-scenario, `differs_in` names the conditions that differ from the closest of
-them, such as `["locale"]`. `withheld` lists the results that the entry's
-runs would change, because their latest step results change which
-transitions their side's as-built layer uses. `if_counted` is `appears` for
-a result that shows only when the runs count, such as an expected end lost
-because the only run that reached it was recorded in another locale, and
-`disappears` for one that holds only while they are left out, such as a
-recovery gained on static evidence that a run contradicts. A withheld result
-that no run on its side can be singled out for is listed once in
-`withheld_unattributed` instead of under unrelated runs. To compare such a
-run, record one under the matching conditions. `not_compared` lists journey
-layers that have no transitions on one side.
+recorded under them in `run`, and every run recorded under them, oldest first,
+in `runs`. When the other side has runs of the same journey and scenario,
+`differs_in` names the conditions that differ from the closest of them, such as
+`["locale"]`. `withheld` lists the results that the entry's runs would change,
+because their latest step results change which transitions their side's
+as-built layer uses. `if_counted` is `appears` for a result that shows only
+when the runs count, such as an expected end lost because the only run that
+reached it was recorded in another locale, and `disappears` for one that holds
+only while they are left out, such as a recovery gained on static evidence that
+a run contradicts. If no single run on that side explains why a result was
+withheld, the script lists it once in `withheld_unattributed` instead of
+assigning it to unrelated runs. To compare such a run, record one under the
+matching conditions. `not_compared` lists journey layers that have no
+transitions on one side.
 
 `runs.paired` counts the sets of conditions recorded on both sides and
 `runs.uncomparable` those recorded on one side only; `runs.before` and
 `runs.after` count run files.
 
 `no-regression` means none of the kinds above occurred in what could be
-compared. It is not a release decision and not a usability result, and it
-says nothing about uncomparable runs. With no paired run, it compares no
-recorded run: only the maps and their static evidence were compared.
+compared. It is not a release decision and not a usability result, and it says
+nothing about unmatched runs. If no runs matched, the comparison used only the
+maps and their static evidence.
 
 ### Comparing with an earlier commit
 

@@ -23,7 +23,7 @@
     },
     "publishableGroup": {
       "$ref": "#/$defs/factIds",
-      "description": "Ids of verified or inferred facts. Placeholder and prohibited facts are rejected."
+      "description": "IDs of verified or inferred facts. Placeholder and prohibited facts are rejected."
     }
   },
   "properties": {
@@ -173,7 +173,7 @@
     },
     "content_groups": {
       "type": "object",
-      "description": "Fact ids grouped by the six content groups. Every group is optional; other names are rejected. Only constraints may hold prohibited facts; placeholder facts belong in allowed_placeholders.",
+      "description": "Fact IDs organized into six content groups. Every group is optional; other names are rejected. Only constraints may hold prohibited facts; placeholder facts belong in allowed_placeholders.",
       "additionalProperties": false,
       "properties": {
         "identity": {
@@ -190,7 +190,7 @@
         },
         "constraints": {
           "$ref": "#/$defs/factIds",
-          "description": "Ids of verified or inferred limits the content must state, and of prohibited facts that must not be said. Placeholder facts are rejected."
+          "description": "List the IDs of any verified or inferred constraints the content must state. Also list the IDs of any prohibited facts the content must omit. Placeholder facts are rejected."
         },
         "actions": {
           "$ref": "#/$defs/publishableGroup"
@@ -224,7 +224,7 @@
                   "type": "string",
                   "minLength": 1
                 },
-                "description": "Ids of the conflicting facts."
+                "description": "IDs of the conflicting facts."
               },
               "resolution": {
                 "type": [
@@ -259,7 +259,7 @@
         "type": "string",
         "minLength": 1
       },
-      "description": "Ids of facts whose status is verified or inferred."
+      "description": "IDs of facts whose status is verified or inferred."
     },
     "allowed_placeholders": {
       "type": "array",
@@ -267,7 +267,7 @@
         "type": "string",
         "minLength": 1
       },
-      "description": "Ids of facts whose status is placeholder."
+      "description": "IDs of facts whose status is placeholder."
     },
     "questions": {
       "type": "array",

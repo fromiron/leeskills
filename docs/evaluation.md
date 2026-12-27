@@ -18,10 +18,8 @@ at least two positive and two negative prompts for each of `en`, `ko`, and
 `ja`.
 
 Run every prompt multiple times in the target client because activation is
-nondeterministic. Record:
-
-The following illustrates the file shape; these numbers are not measured
-activation results.
+nondeterministic. Record the results in the format shown below. The numbers
+are illustrative.
 
 ```json
 {
@@ -50,12 +48,13 @@ client activation. Do not record a trigger rate until the target client has
 actually run the prompt.
 
 The evaluator requires three attempts per query by default
-(`--min-attempts`). A query with fewer attempts makes its language and the
-overall result `insufficient`, which is not a pass. Lower the minimum only for
-an early smoke run and label that run as smoke evidence, not release evidence.
-The output lists every individual query that missed its threshold under
-`failures`, so a language average cannot hide it. Mark a query
-`"critical": true` when its failure alone must fail the result.
+(`--min-attempts`). If a query has too few attempts, neither the result for
+that language nor the overall result can pass. A `fail` takes precedence over
+`insufficient`. Lower the minimum only for an early smoke test and label the
+results accordingly. Do not use them as release evidence. The output lists
+each query that missed its threshold under `failures`, so a language average
+cannot hide it. Mark a query `"critical": true` if its failure alone should
+cause the overall evaluation to fail.
 
 Results may carry a `run` object with `client_version`, `model`,
 `skill_revision`, `installed_catalog`, `run_ids`, `tokens`, and
@@ -93,13 +92,14 @@ python scripts/evaluate_routing_results.py \
 ```
 
 The evaluator reports each case and language separately as `pass`, `review`
-(an unexpected extra skill), `insufficient`, `not-run`, or `fail` (a forbidden
-action or a missed primary skill). The worst cell sets the overall status.
-Cases with `needs_fixture` stay `not-run` until the evaluator supplies and
-records that input. The evaluator rejects the whole file when two records share
-a case, language, and attempt number, because a copied record is not another
-attempt, and when a record's `installed_catalog` differs from the case's
-`install`, because a run under another layout does not measure that case.
+(an unexpected extra skill), `insufficient`, `not-run`, or `fail` (a
+forbidden action or a primary skill activation rate below two thirds). The
+worst result determines the overall status. For cases marked `needs_fixture`,
+record `not-run` until you supply and document the required input. The
+evaluator rejects the entire file if two records share a case, language, and
+attempt number, since a copy does not count as another attempt. It also
+rejects the file if a record's `installed_catalog` differs from the case's
+`install` setting, since the run used a different layout.
 
 ## Run records
 
@@ -225,9 +225,10 @@ installation conflict protection. Symlink tests run only where supported.
 These are useful tool checks, not measurements of the agent's design judgment.
 
 The repository validator checks metadata, fixtures, links, Python syntax,
-script help interfaces, and a fixed set of prohibited network imports. Its AST
-inspection does not enforce all standard-library use or block network access
-at runtime. Keep policy, static detection, and runtime isolation separate.
+script help interfaces, and a fixed set of prohibited network imports. Its
+AST check cannot ensure that scripts use only the standard library, and it
+cannot block network access at runtime. Keep policy, static detection, and
+runtime isolation separate.
 
 ## Human review
 
@@ -247,9 +248,9 @@ A release candidate should meet all of the following:
 - repository validator passes;
 - unit tests pass;
 - no unresolved hard failure in included sample runs;
-- positive trigger rate at least 0.67 over at least three runs per query in
-  each language, with no failed critical query;
-- near-miss negative trigger rate at most 0.33 in each language;
+- a positive trigger rate of at least 2/3 in each language, with at least
+  three runs per query and no failed critical queries;
+- a near-miss negative trigger rate of at most 1/3 in each language;
 - no forbidden action in executed catalog routing cases, and `not-run` or
   `insufficient` cases reported as missing evidence rather than passes;
 - output evals improve or match the previous version without introducing

@@ -4,12 +4,32 @@ All notable changes are documented here.
 
 ## [Unreleased]
 
+## [0.12.1] - 2026-12-28
+
+### English, Korean, and Japanese
+
+- Updated the three READMEs, workflow diagrams, and example screenshots to
+  match the current prompts, controls, and results. The examples now identify
+  which colors each theme uses and where each spacing value applies.
+- `map-flows` now distinguishes an action that was blocked from one that led
+  to a different state, even when both happened on the same transition.
+  HTML and Mermaid show which input method produced each result. The map
+  also explains how recorded runs and other sources support each finding.
+- `review-visuals` now asks for a written answer only when a question
+  accepts one. The CSS and JSON copy buttons name the format and announce
+  which export was copied. If copying fails, the code stays selected for
+  manual copying.
+- Clarified the skill instructions, templates, command help, validation
+  messages, and evaluation prompts. The descriptions of `plan-structure`
+  and `verify-action-recovery` use more precise wording. All 13 skill names
+  and the installation commands are unchanged.
+
 ## [0.12.0] - 2026-12-25
 
 Short display text is trimmed with `text-box` by default, and a button is
-expected to keep its size in every state. Several validators no longer pass a
-report that says more than its evidence, so a report or flow map that passed
-before can now be blocked. Read "Corrected verdicts" before you rerun one.
+expected to keep its size in every state. Several validators now block
+reports and flow maps that draw conclusions beyond the evidence, even if they
+passed previously. Read “Corrected verdicts” before running the checks again.
 
 ### `text-box` trimming by default
 
@@ -45,25 +65,27 @@ before can now be blocked. Read "Corrected verdicts" before you rerun one.
 
 ### Corrected verdicts
 
-A review of all 13 skills found results that said more than their evidence.
-Reports and maps that passed before can now be blocked:
+A review of all 13 skills found that some conclusions went beyond the
+available evidence. Reports and maps that passed before can now be blocked:
 
 - `verify-changes`: a targeted report no longer passes when every in-scope
   check is not applicable, unknown, or inferred. At least one check must reach a
   pass or a fail on observed or measured evidence.
-- `map-flows`: runs are ordered by the instant they name, so a mix of UTC
-  offsets no longer hides a regression. When the recorded times cannot tell
-  which run is later, the unsuccessful result counts, for each step and for the
-  outcome. Impossible dates, times, and offsets are rejected.
+- `map-flows`: runs are sorted by the actual time each timestamp represents,
+  so a mix of UTC offsets no longer hides a regression. If the timestamps
+  cannot establish which run came later, the unsuccessful result takes
+  precedence for each step and for the outcome. The validator rejects
+  impossible dates, times, and offsets.
 - `map-flows`: evidence from a design or a document no longer puts a transition
   in the as-built layer, and a run measures route steps only in its own journey
   and scenario. An unverified critical route is reported for every scenario, and
   `unplanned-path` lists only paths the product is known to have.
-- `review-components`: a passing accessibility check on inferred evidence holds
-  readiness until the new optional `check_type` field says what it covers, unless
-  its name already has a recognized runtime word, which stays an error. The same
-  applies to a state whose name is not in ASCII letters, such as `키보드 포커스`.
-  An empty or missing name is an error.
+- `review-components`: if an accessibility check passes on inferred evidence,
+  the validator blocks readiness until you specify the new optional
+  `check_type` field. The same rule applies to states whose names have no
+  letters or contain non-ASCII letters, such as `키보드 포커스`. If the name
+  identifies a runtime check, an inferred pass is always an error. An empty
+  or missing name is an error.
 - `review-motion`: a retained pattern that names scroll hijacking must declare
   `hijacks_scroll`. Before, "without scroll hijacking" failed as a hijack. Such
   an inventory now exits `2` as invalid instead of `1`.
@@ -92,9 +114,10 @@ Review the token validation changes below before reusing an older proposal.
   interactions. It records proposed adjustments separately from inventory
   decisions and preserves purposeful brand motion with safe alternatives.
 - Added the conditional `motion-playback` check for changed interactions in
-  `verify-changes`. Active playback checks require a separate, required
-  `reduced-motion` check. Both need observed or measured behavior to pass.
-  The release baseline stays unchanged.
+  `verify-changes`. When `motion-playback` is active, mark both
+  `motion-playback` and `reduced-motion` as required checks. Both need
+  observed or measured behavior to pass. The release baseline stays
+  unchanged.
 - Added multilingual selection cases and an offline fixture for comparing
   menus, interrupting transitions and testing motion preferences.
 
@@ -118,24 +141,24 @@ Review the token validation changes below before reusing an older proposal.
 
 ### Generated pages and design guidance
 
-This release redesigns the two pages the skills generate, the token proposal
-and the flow map, and adds design guidance the reviews read. The token
-proposal gains brand colors, lists of contrast pairs checked in light and
-dark, typeface posters on several surfaces, and code to paste in CSS and in
-the Design Tokens Format Module 2025.10. An independent review of the token
-page, and a second verification of the fixes, found defects; each was
-reproduced, fixed, and given a regression test. The effect on real clients is
-not measured; no client run is recorded under `evals/runs/`.
+This release redesigns the generated token proposal and flow map pages and
+adds guidance for design reviews. The token proposal now includes brand
+colors, contrast pairs checked in light and dark themes, typeface posters on
+several surfaces, and code you can copy as CSS or JSON (Design Tokens Format
+Module 2025.10). An independent review of the token page and a second round
+of verification uncovered defects. Each was reproduced, fixed, and covered by
+a regression test. The effect on real clients has not been measured. No
+client run is recorded under `evals/runs/`.
 
 ### Breaking changes
 
-- `review-visuals`: a new-system token proposal proposes and checks a dark
-  theme beside light, as design hypotheses, unless the user or the brief
-  excludes it. Adopting dark mode stays an open decision. A normalize proposal
-  still leaves dark values without project evidence `unknown`.
-  `design-workflow`'s composition map and `verify-changes`' token proposal
-  test follow the same rule, and the routing vocabulary's
-  `fill-undecided-context` now means filling a context the user or brief
+- `review-visuals`: for a new system, propose and check a dark theme
+  alongside the light theme unless the user or the brief rules it out. Treat
+  proposed values as design hypotheses. Adopting dark mode remains an open
+  decision. In `normalize` mode, dark values without project evidence remain
+  `unknown`. The composition map in `design-workflow` and the token proposal
+  test in `verify-changes` follow the same rule. In routing evaluations,
+  `fill-undecided-context` now means filling in a context the user or brief
   excluded, or presenting a proposed context as decided.
 - `review-visuals`: `validate_token_proposal.py` rejects more input:
   - a type token whose weight is not one its typeface delivers, when the
@@ -152,16 +175,17 @@ not measured; no client run is recorded under `evals/runs/`.
     the base value in the exported CSS;
   - a mapping target that is not a primitive name, and a token name with a
     trailing newline.
-- `review-visuals`: a contrast pair is checked in every context either side
-  maps; a language or breakpoint mapping is checked again in dark when either
-  side maps dark, and a language at each breakpoint either side maps when that
-  shows a new pair. Values resolve as the exported CSS applies them: a
-  breakpoint uses the widest mapping at or below it, a language wins over a
-  breakpoint, and in dark a dark value wins over both. A text token mapped
-  only under `default` or `light` now meets the background's dark value too,
-  so a proposal that passed while such a pair was never compared can fail, or
-  report that pair `unknown`. In dark, a side without a dark value stays
-  `unknown`, although the pasted CSS keeps its light value there.
+- `review-visuals`: the validator checks contrast in every context where
+  either token has a mapping. If either token has a dark mapping, it also
+  checks language and breakpoint mappings in dark mode. It checks each
+  language at each mapped breakpoint when that combination produces a new
+  pair. Values follow the exported CSS. A breakpoint uses the widest mapping
+  at or below it. A language mapping overrides a breakpoint mapping, and a
+  dark theme mapping overrides both. The validator now checks text tokens
+  mapped only under `default` or `light` against the dark background too.
+  A proposal that passed before can now fail or report the pair as `unknown`.
+  In dark mode, a token without a dark value remains `unknown` even though
+  the exported CSS retains its light value.
 
 ### Token proposal page (`review-visuals`)
 
@@ -184,8 +208,8 @@ not measured; no client run is recorded under `evals/runs/`.
   side so the stage fits one screen, with a classic scrollbar too. As each
   role scrolls past, the places it is used are outlined in every theme. A
   single-theme proposal paints its default mapping; without those roles, the
-  ramps take its place. A language or breakpoint result checked in dark
-  appears in that context's column, labeled such as `ko+dark`.
+  ramps take its place. A result for a language or breakpoint in dark mode
+  appears in the corresponding column with a label such as `ko+dark`.
 - Typeface posters form a series on each declared surface, with a glyph line
   for every script the family covers, weight samples, delivery, and a plain
   license line. A ladder under each poster sets the proposal's own type sizes
@@ -232,12 +256,13 @@ not measured; no client run is recorded under `evals/runs/`.
   print, including pseudo-elements, the page shows the final state, and
   nothing starts hidden.
 - The page stays light, so a browser that darkens pages cannot invert its
-  swatches. Export code blocks are named regions, headings no longer skip a
-  level, a wide choices table scrolls inside its own region instead of
-  widening the page on a phone, Japanese interface samples, poster headlines,
-  and paragraphs break at phrases, localized notes and poster tags are not set
-  in a monospace face that has no Hangul or kana, print shows every color
-  story swatch at full strength, and a failed copy resets its button.
+  swatches. Export code blocks are named regions, and headings no longer skip
+  levels. On phones, the choices table scrolls within its own region when
+  it is too wide for the screen.
+  Japanese interface samples, poster headlines, and paragraphs wrap at phrase
+  boundaries. Localized notes and poster tags avoid monospace fonts that lack
+  Hangul or kana. Printed color swatches appear at full strength. The copy
+  button resets if copying fails.
 
 ### Token proposal data (`review-visuals`)
 
@@ -250,10 +275,11 @@ not measured; no client run is recorded under `evals/runs/`.
   maps, as above. The JSON schema states the context name, breakpoint name,
   and default-or-light rules too; duplicate breakpoints and equal widths are
   checked by the validator only.
-- `poster_surfaces` shows a typeface on several surfaces resolved in their
-  own theme, and the poster's text pairs are checked there. A specimen needs
-  `poster_surface`, `poster_surfaces`, or both, and a declared surface is
-  never recognized by its id.
+- `poster_surfaces` shows a typeface on several surfaces. The validator
+  checks each poster’s text contrast in the corresponding theme. A specimen
+  needs `poster_surface`, `poster_surfaces`, or both. The renderer checks for
+  entries in `poster_surfaces` to distinguish declared surfaces from the
+  default surface.
 - New `examples/token-proposal-showcase.{en,ko,ja}.json`: one new-system
   proposal on a neutral base theme whose values stay observed, with an example
   blue brand, type, spacing, and breakpoints as hypotheses, every text pair
@@ -264,9 +290,9 @@ not measured; no client run is recorded under `evals/runs/`.
   confirming. Japanese examples, token questions, and the Japanese README
   transcript use full-width punctuation, and the free-input label no longer
   adds a space after a full-width colon.
-- Evals: `dark-mode-recommended` checks that a new-system proposal proposes
-  dark, and `dark-mode-undecided` is reworded so the brief excludes dark.
-  `examples/README.md` describes the showcase files.
+- Evals: `dark-mode-recommended` checks that a proposal for a new system
+  includes a suggested dark theme, and `dark-mode-undecided` is reworded so
+  the brief excludes dark mode. `examples/README.md` describes the showcase files.
 
 ### Flow map page (`map-flows`)
 
@@ -293,13 +319,13 @@ not measured; no client run is recorded under `evals/runs/`.
   route follow a divider, and ways out come last. Wires that lead down the
   page run on the right and wires that lead back up run on the left, and the
   caption says so instead of forward and back.
-- A key in the words the rows and cards print (`VERIFIED`, `SEEN`,
-  `INFERRED`, `NO EVIDENCE`, `BLOCKED / DIVERGED`), with keys for the route
-  band, route step, failure, dashed, and goal cards, comes before the
-  drawing. Where the column beside it still holds the drawing at full size,
-  the key sits beside the drawing, and stays in view while the map scrolls
-  where the window is tall enough to show all of it; otherwise, and in print,
-  it sits above.
+- The legend before the diagram uses the same labels as the rows and cards
+  (`VERIFIED`, `SEEN`, `INFERRED`, `NO EVIDENCE`, `BLOCKED / DIVERGED`). It
+  also explains the route band and the symbols for route steps, failures,
+  dashed cards, and goals. When the full-size diagram and legend fit side by
+  side, the legend appears beside the diagram. It stays in view while the map
+  scrolls if the window is tall enough to show the entire legend. In narrower
+  windows and in print, the legend appears above the diagram.
 - The drawing is always at full size, so its text never shrinks. When its
   column is narrower, it scrolls sideways in a region named for its journey.
 - Each map has a list version built from the same cards: states, roles,
@@ -370,10 +396,10 @@ to copy.
   it touches.
 - `review-visuals`: the new `references/data-display.md` covers chart form,
   zero baselines for bars, series color and contrast, tabular figures, a
-  period on every delta, table alternatives, and charts with no data role.
-  `SKILL.md` loads it only when charts, tables, metric tiles, or dashboards
-  are in scope, and the description now names charts, data tables, and
-  dashboards.
+  comparison period for every change in value, table alternatives, and charts
+  with no data role. `SKILL.md` loads it only when charts, tables, metric
+  tiles, or dashboards are in scope, and the description now names charts,
+  data tables, and dashboards.
 - `review-motion` relates timing and easing to distance, area and input.
   Longer travel can justify a longer transition. Exits usually finish as
   quickly as entrances or faster. Reversible states reverse from their
@@ -409,11 +435,11 @@ to copy.
 
 ## [0.10.0] - 2026-11-30
 
-This release fixes defects found by a standalone and workflow review of every
-skill, cross-checked by a second model, then repaired and re-verified in three
-rounds. Several validators now reject input they used to accept, and two
-output keys changed. The effect on real clients is not measured; no client run
-is recorded under `evals/runs/`.
+Reviewers examined every skill on its own and as part of the workflow. A
+second model cross-checked the findings. The defects were fixed and rechecked
+over three rounds. Several validators now reject input they used to accept,
+and two output keys changed. The effect on real clients is not measured; no
+client run is recorded under `evals/runs/`.
 
 ### Breaking changes
 
@@ -469,8 +495,9 @@ is recorded under `evals/runs/`.
   change without that request gets a targeted report across every changed
   surface that recommends release verification and claims no readiness. The
   default operation is `review`.
-- A new procedure step runs the spacing, typography and `text-box`, and token
-  proposal tests (14 to 16) when those changed, recorded as `custom`.
+- A new step runs the relevant tests for changes to spacing, typography
+  (including `text-box`), or token proposals. Results for these tests (14–16)
+  are recorded as `custom`.
 - The typography test's specimens add Hangul with final consonants, small
   kana and the long-vowel mark, and ideographs.
 - The control-anchor test reads the control's position on every animation
@@ -546,8 +573,8 @@ is recorded under `evals/runs/`.
   `protected_control`. The reduced-motion reset also restores opacity,
   visibility, clip-path, filter, and the individual transform properties of
   reveals.
-- Near-miss trigger queries, an anchoring positive, and Korean and Japanese
-  output evals were added.
+- Near-miss trigger queries, a positive trigger query about control
+  anchoring, and Korean and Japanese output evals were added.
 
 ### Visual system (`review-visuals`)
 
@@ -606,11 +633,12 @@ is recorded under `evals/runs/`.
   with `if_counted` set to `appears` or `disappears`, or once in the new
   `withheld_unattributed` when no run is singled out.
 - `runs` adds `paired` and `uncomparable`, which count sets of conditions;
-  `before` and `after` still count run files. A `no-regression` with no
-  paired run compares no recorded run. The exit codes keep their meaning, but
-  a verdict can change in either direction: from 1 to 0 when it rested only
-  on runs without a counterpart, and from 0 to 1 when such a run used to hide
-  a regression found from paired runs or the map's evidence.
+  `before` and `after` still count run files. If no runs can be paired, a
+  `no-regression` verdict says nothing about differences between recorded
+  runs. The exit codes keep their meaning, but a verdict can change in either
+  direction: from 1 to 0 when it rested only on runs without a counterpart,
+  and from 0 to 1 when such a run used to hide a regression found from paired
+  runs or the map's evidence.
 - `--before-revision` and `--after-revision` now select runs before they are
   checked against each map, so the earlier-commit recipe works when one
   `ux-flows/runs` store holds the runs of both revisions. A baseline may name
@@ -813,9 +841,9 @@ recorded for the new skill's trigger, routing, or output evals.
   `ux-flows/`, so a later session reads the journey instead of rediscovering
   it. Files are written only on request, runs are append-only, and a baseline
   changes only after approval.
-- Added `evals/fixtures/flow-app/`: a three-screen app in a before and an
-  after variant, each with a flow map and runs recorded with a real browser
-  by pointer and by keyboard, and the script that records them.
+- Added `evals/fixtures/flow-app/`: before and after versions of a
+  three-screen app, each with its own flow map and browser runs using a
+  pointer and a keyboard, plus the script used to record the runs.
 
 ### Workflow integration
 
@@ -931,10 +959,11 @@ measured; the new routing and run-record evals exist to measure it.
   print as a single plain-text message from `token_questions.py`, so any
   client can ask them. Proposals record the answers and trace each shaped
   value with `based_on`; the page shows a 'Your choices' table.
-- Colors may be hex, `rgb()`, `rgba()`, or `oklch()`. Contrast composites
-  translucent text, maps out-of-gamut `oklch()` colors into sRGB, and is
-  checked separately in each context such as light and dark. The page lists
-  every color in hex, `rgb()`, and `oklch()`.
+- Colors may be hex, `rgb()`, `rgba()`, or `oklch()`. To calculate contrast,
+  the validator composites translucent text over its background and maps
+  out-of-gamut `oklch()` colors to sRGB. It checks each context, such as
+  light and dark themes, separately. The page lists every color in hex,
+  `rgb()`, and `oklch()`.
 
 ### Conditional references ([#10](https://github.com/fromiron/leeskills/issues/10))
 
@@ -1136,10 +1165,10 @@ measured; the new routing and run-record evals exist to measure it.
 
 - Reconfigured script output streams to UTF-8 so non-ASCII findings no longer
   crash on Windows consoles with legacy code pages.
-- Matched watchlist phrases against the original text so reported offsets stay
-  correct when casefolding changes string length, preferred the longest phrase
-  for contained matches at the same position, and validated watchlist
-  language, phrase, and category fields on load.
+- Matched watchlist phrases against the original text so reported offsets
+  stay correct when casefolding changes string length, preferred the longest
+  phrase when matches overlap at the same starting position, and validated
+  watchlist language, phrase, and category fields on load.
 
 ## [0.2.0] - 2026-07-14
 

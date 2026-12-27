@@ -33,6 +33,6 @@ checked; any entry caps the category at half its maximum.
 
 -
 
-## Top five changes
+## Up to five priority changes
 
 1.

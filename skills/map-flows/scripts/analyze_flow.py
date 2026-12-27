@@ -451,13 +451,13 @@ def build_signals(
             if not result["meets_expectation"]:
                 if layer == "as-built" and designed:
                     summary = (
-                        "The design reaches the expected end, but the transitions known to exist "
-                        "in the product do not."
+                        "The design includes a route to the expected outcome, but available product "
+                        "evidence doesn’t establish one."
                     )
                 elif scenario["expect"] == "success":
                     summary = "No route reaches the success state."
                 else:
-                    summary = "The scenario expects a way out, but no exit state is reachable."
+                    summary = "This scenario requires an exit, but none is reachable."
                 kind = "goal-unreachable" if scenario["expect"] == "success" else "exit-missing"
                 add(
                     kind,
@@ -470,21 +470,21 @@ def build_signals(
                 add(
                     "dead-end",
                     result["dead_ends"],
-                    "No route leads from these states to success or to an exit.",
+                    "Under some conditions, neither the goal nor an exit is reachable from these states.",
                     "plan-structure",
                     **where,
                 )
             for failure in result["failure_states"]:
                 if failure["recovery"] != "recoverable":
                     detail = (
-                        "The only way on is to leave the journey."
+                        "In the worst case, users can only exit the journey."
                         if failure["recovery"] == "exit-only"
-                        else "There is no way on and no way out."
+                        else "In the worst case, users can neither continue nor exit."
                     )
                     add(
                         "failure-without-recovery",
                         [failure["state"]],
-                        f"No route leads from this failure back to success. {detail}",
+                        f"Recovery is not always possible after this failure. {detail}",
                         "review-components",
                         recovery=failure["recovery"],
                         **where,
@@ -499,7 +499,8 @@ def build_signals(
                     add(
                         "mandatory-step-not-persistent",
                         hidden,
-                        "Every route to success passes through an action that is contextual or disclosed.",
+                        "Every route to the expected outcome requires an action shown only in certain states "
+                        "or after expanding a control.",
                         "review-components",
                         **where,
                     )
@@ -513,7 +514,7 @@ def build_signals(
                     add(
                         "critical-route-unverified",
                         unverified,
-                        "No recorded run of this scenario has reached these steps of a critical route.",
+                        "The latest results for this scenario do not confirm these steps on a critical route.",
                         "verify-changes",
                         **where,
                     )
@@ -550,9 +551,9 @@ def build_signals(
         )
         qualifier = f" ({where})" if where else ""
         if working:
-            summary = f"Reached with {', '.join(working)} input but not with {', '.join(broken)}{qualifier}."
+            summary = f"The expected state was reached with {', '.join(working)} input but not with {', '.join(broken)} input{qualifier}."
         else:
-            summary = f"The latest run with {', '.join(broken)} input did not reach the declared state{qualifier}."
+            summary = f"The latest results for {', '.join(broken)} show that the expected state wasn’t reached{qualifier}."
         add(
             "run-drift",
             list(bucket["subjects"]),
@@ -568,7 +569,7 @@ def build_signals(
             "guard-not-enforced",
             [mismatch["transition"]],
             f"Run {mismatch['run']} reached this step although the map requires {', '.join(mismatch['unmet'])}. "
-            "Either the product does not enforce the condition or the map is wrong.",
+            "Check the product’s behavior and the conditions in the map.",
             run=mismatch["run"],
             unmet=mismatch["unmet"],
         )
@@ -593,18 +594,19 @@ def build_signals(
         add(
             "unplanned-path",
             unplanned,
-            "These paths exist in the product without a recorded design decision. Approve or remove them.",
+            "Product evidence suggests these paths exist, but no design decision is recorded. "
+            "Confirm them and decide whether to approve or remove them.",
         )
     proposed = [item["id"] for item in flow["transitions"] if item["intent"] == "proposed"]
     if proposed:
-        add("awaiting-approval", proposed, "These transitions are design proposals that nobody has approved yet.")
+        add("awaiting-approval", proposed, "These proposed transitions are awaiting approval.")
     if revision is not None:
         stale = [transition_id for transition_id, item in overlay.items() if item["stale"]]
         if stale:
             add(
                 "stale-evidence",
                 stale,
-                f"The evidence for these transitions was not gathered at revision {revision}.",
+                f"The evidence for these transitions can’t be matched to revision {revision}.",
                 "verify-changes",
                 revision=revision,
             )
@@ -679,9 +681,11 @@ def analyze(
         "signals": build_signals(flow, journeys, overlay, runs, guard_mismatches, revision),
         "limits": [
             "The intended layer shows what the design allows. The as-built layer uses only transitions with evidence from code, screens, the live product, or a run, and it is only as strong as that evidence.",
-            "A transition counts as measured only when a recorded run reached it.",
-            "Step results are kept per journey, scenario, input method, viewport, and locale; latest_by_input shows a failure under any of them.",
-            "Counts of actions, inputs, and screens describe effort; a lower count is not automatically a better experience.",
+            "A transition counts as measured if the latest result for at least one set of conditions confirms it.",
+            "Results are grouped by journey, scenario, input method, viewport and locale. "
+            "For each input method, latest_by_input reports a failure if any of its latest results failed.",
+            "Counts of user actions, recorded inputs and screens describe effort. "
+            "Lower counts don’t always mean a better experience.",
         ],
     }
 
@@ -727,10 +731,13 @@ def main() -> int:
     )
     parser.add_argument("map", type=Path, help="Path to the flow map (*.flow.json).")
     add_run_arguments(parser)
-    parser.add_argument("--journey", help="Analyze only this journey id.")
+    parser.add_argument(
+        "--journey",
+        help="Limit the journey analysis to this ID. Transition totals and run counts still cover the full map.",
+    )
     parser.add_argument(
         "--revision",
-        help="Product revision being reviewed. Evidence gathered at another revision is reported as stale.",
+        help="Mark evidence with a missing or different revision as stale.",
     )
     parser.add_argument("--output", type=Path, help="Write the JSON result to this file.")
     args = parser.parse_args()

@@ -288,19 +288,19 @@ buttons, labels, and table cells at the narrowest supported width, and check:
    `min-width: 0` on the item, lets the box shrink and split the very word
    `keep-all` protects. Put `anywhere` on the element that holds the long
    string, such as the URL, and check the rendered result.
-2. **Japanese follows one line-breaking strictness.** Record the project's
-   `line-break` setting and check rendered lines against it. Under `strict`,
-   no line starts with small kana or the long-vowel mark ー, and under
-   `loose`, `normal`, and `strict`, no line starts with closing punctuation
-   such as 。、」.
+2. **Check Japanese line breaks against the project's `line-break` setting.**
+   Record the setting and inspect the rendered lines. Under `strict`, no line
+   starts with small kana or the long-vowel mark ー, and under `loose`,
+   `normal`, and `strict`, no line starts with closing punctuation such as 。、」.
 3. **Headings keep words whole and avoid a lone last character.** Japanese
-   running text may break inside a word, but a heading or short label does not
-   split one, as in フォン / ト or 提 / 案, and does not leave one character
-   alone on its last line. `word-break: auto-phrase` for Japanese,
-   `text-wrap: balance` for headings, and `text-wrap: pretty` for paragraphs
-   are progressive enhancements; verify each in the supported browsers.
-   `balance` without phrase-aware breaking can still split a Japanese word and
-   make a heading worse, so judge the rendered result, not the declaration.
+   running text may break inside a word, but avoid splitting words in headings
+   or short labels. Breaks such as フォン / ト and 提 / 案 split a word. Avoid
+   leaving one character alone on the last line. `word-break: auto-phrase` for
+   Japanese, `text-wrap: balance` for headings, and `text-wrap: pretty` for
+   paragraphs are progressive enhancements; verify each in the supported
+   browsers. `balance` without phrase-aware breaking can still split a Japanese
+   word and make a heading worse, so judge the rendered result, not the
+   declaration.
 4. **Each language part carries its own `lang`.** Without it, the browser uses
    the surrounding language's font, glyph forms, and line-breaking rules, so
    kanji in a Japanese quote on a Korean page take Korean forms. The
@@ -313,11 +313,12 @@ buttons, labels, and table cells at the narrowest supported width, and check:
    a cue that relied on capitals disappears. A monospace stack set on Korean or
    Japanese labels usually has no glyphs for them, so the browser falls back to
    a face nobody chose; record the face that actually renders.
-6. **Bold and italic are real.** Most CJK faces ship no italic, and many ship
-   few weights. A missing weight is synthesized by thickening the outline, and
-   a missing italic becomes a mechanical slant. Use weights the face delivers,
-   check with `font-synthesis: none`, and give emphasis another form where the
-   project allows, such as weight or, in Japanese, `text-emphasis`.
+6. **Check that the font includes the bold and italic styles in use.** Most CJK
+   faces ship no italic, and many ship few weights. A missing weight is
+   synthesized by thickening the outline, and a missing italic becomes a
+   mechanical slant. Use weights the face delivers, check with
+   `font-synthesis: none`, and give emphasis another form where allowed, such as
+   weight or, in Japanese, `text-emphasis`.
 7. **Mixed lines share one size and baseline.** Where Latin words or digits
    sit inside Hangul or kana, compare the faces' cap height and x-height, and
    check whether the Latin text looks too small, too large, too high, or too
@@ -386,10 +387,10 @@ may be recorded as advisory context, never as a pass or a failure.
 
 ## Iconography and icon-text pairing
 
-Inventory icon roles, source families, stroke and fill styles, raw bounds,
-and interactive targets when icons create material variant. Similar semantic
-roles should use a coherent icon language, but optical correction may change
-the raw size or offset of a specific glyph.
+Inventory icon roles, source families, stroke and fill styles, raw bounds, and
+interactive targets when icons introduce significant visual variation. Similar
+semantic roles should use a coherent icon language, but optical correction may
+change the raw size or offset of a specific glyph.
 
 When an icon and text form one label or control, inspect the pair rather than
 the numbers in isolation:
@@ -511,16 +512,17 @@ gap that separates it from the neighboring group or heading. Flag:
 
 Compare the visible edges of the content where you can. Line height adds
 half-leading above and below text, so gaps that are equal in CSS can look
-unequal; see
+unequal. See
 [Optical typography and text-box trimming](#optical-typography-and-text-box-trimming).
-Gaps read from rendered boxes, for example with `getBoundingClientRect()`, are
-`measured`; gaps read from CSS declarations are `inferred`, because margins,
-line height, and layout change the rendered distance. A measured gap between
-text boxes still includes their half-leading, so it is not the gap people see;
-measure that between trimmed text boxes or between the ink edges in the
-rendering. Dense tables, toolbars, and grids repeat one rhythm on purpose; flag
-them only where relationship levels differ but the gaps do not. Do not attach a
-ratio between levels.
+Gaps read from rendered boxes, for example with `getBoundingClientRect()`,
+are `measured`. Gaps read from CSS declarations are `inferred`,
+because margins, line height, and layout
+change the rendered distance. A measured gap between text boxes still includes
+their half-leading, so it is not the gap people see; measure that between
+trimmed text boxes or between the ink edges in the rendering. Dense tables,
+toolbars, and grids repeat one rhythm on purpose; flag them only where
+relationship levels differ but the gaps do not. Do not prescribe a fixed
+spacing ratio between levels.
 
 Inventory the alignment axes of the main column at each representative width:
 the distinct start edges of text, media, and controls. Every distinct edge
@@ -539,8 +541,8 @@ or a selected state must survive it:
 
 - give filled controls and inputs a border, transparent in normal rendering if
   the design needs none, so forced colors can draw it;
-- draw focus with `outline`, which forced colors keeps, not `box-shadow`,
-  which it removes;
+- draw focus with `outline` because forced-colors mode preserves outlines and
+  removes `box-shadow`;
 - give selected and current states a cue other than fill color, such as a
   border, a mark, or weight.
 

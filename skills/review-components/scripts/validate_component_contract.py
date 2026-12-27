@@ -250,8 +250,8 @@ def validate_pass_evidence(
     elif kind == "runtime" and evidence_state not in OBSERVED_OR_MEASURED:
         errors.append(
             f"{prefix}: a passing runtime-behavior check needs observed or measured "
-            f"evidence, not {evidence_state}; run the behavior or record the status "
-            "as unknown"
+            f"evidence, not {evidence_state}. Test the behavior at runtime or mark "
+            "the check as unknown"
         )
 
 
@@ -416,11 +416,11 @@ def validate(data: dict[str, Any]) -> dict[str, Any]:
         hold_unclassified(prefix, f"state:{name}", item, kind, blockers, warnings)
         if item.get("applicable") is True:
             if item.get("status") == "not-applicable":
-                errors.append(f"{prefix} is applicable but status is not-applicable")
+                errors.append(f"{prefix}.status cannot be 'not-applicable' when applicable is true")
             elif member(item.get("status"), {"fail", "unknown"}):
                 blockers.append(f"state:{name}:{item.get('status')}")
         elif item.get("applicable") is False and item.get("status") != "not-applicable":
-            errors.append(f"{prefix} is not applicable but status is not not-applicable")
+            errors.append(f"{prefix}.status must be 'not-applicable' when applicable is false")
 
     for field, required_fields in (
         (

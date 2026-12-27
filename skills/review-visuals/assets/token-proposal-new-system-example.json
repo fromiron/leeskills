@@ -2,10 +2,10 @@
   "project": "Clinic scheduling (new product)",
   "language": "en",
   "title": "Starter token proposal",
-  "summary": "A first color, spacing, layout, and type proposal for a new scheduling product with no existing tokens. Only the brand color is an observed project value; the rest are design hypotheses to render and check.",
+  "summary": "This first proposal covers color, spacing, layout, and typography for a scheduling app with no existing tokens. The brief supplies only the brand color. The remaining values are design hypotheses to check in the rendered app.",
   "status": "proposed",
   "mode": "new-system",
-  "prepared": "Evaluation fixture example",
+  "prepared": "2026-12-28 (evaluation example)",
   "evidence_basis": [
     "evals/fixtures/new-product-brief.md (requirements, platform, content, accessibility baseline)",
     "Approved brand color supplied in the brief"
@@ -37,7 +37,7 @@
       "body_specimen": "김민지 (Kim Minji) arrived for the 10:30 session. Room 2 is free until 11:15.",
       "evidence": [],
       "basis": "hypothesis",
-      "rationale": "Same stack as type-body, checked on the brand surface with status labels and a Korean and English patient name from the brief. No dark pair: the brief leaves the dark theme undecided."
+      "rationale": "This sample uses the same font stack as type-body. It shows status labels and a sample patient name in Korean and English against the brand color. The brief leaves the dark theme undecided, so this example omits a dark color pair."
     }
   ],
   "naming": {
@@ -115,7 +115,7 @@
           "current_values": [],
           "evidence": [],
           "basis": "hypothesis",
-          "rationale": "Body text color with high contrast on white for AA tables."
+          "rationale": "Body and table text on white, with a target contrast ratio of at least 4.5:1."
         }
       ],
       "semantic": [
@@ -248,7 +248,7 @@
           "current_values": [],
           "evidence": [],
           "basis": "hypothesis",
-          "rationale": "System fonts cover Korean and English patient names without loading web fonts; letter spacing stays unknown until rendered with both scripts."
+          "rationale": "Use system fonts to avoid web font downloads. Check patient names in Korean and English on the target devices before setting letter spacing."
         }
       ],
       "semantic": [

@@ -1,7 +1,7 @@
 {
   "artifact": {
     "name": "Example product landing page",
-    "primary_user": "Prospective small-team buyer",
+    "primary_user": "Someone considering a purchase for a small team",
     "primary_task": "Understand the product and decide whether to start a trial",
     "inspected": [
       "desktop screenshot",

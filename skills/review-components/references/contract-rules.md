@@ -81,11 +81,11 @@ A focus indicator reaches at least 3:1 against each color it touches: the
 control's own fill where the ring sits on or directly against the control, and
 the surface wherever the ring borders it. A ring drawn outside with an offset
 that shows the surface in between is measured against the surface alone. The
-indicator stays visible in forced-colors mode: draw it with `outline`, which
-forced colors keeps, not `box-shadow`, which forced colors removes. Give a
-filled control a border, transparent if the design needs none, so its boundary
-also survives forced colors. These are project guardrails, not WCAG
-conformance claims; `check-accessibility` owns the WCAG verdicts.
+indicator stays visible in forced-colors mode: use `outline`. Forced-colors
+mode preserves outlines and removes `box-shadow`. Give a filled control a
+border, transparent if the design needs none, so its boundary also survives
+forced colors. These are project guardrails, not WCAG conformance claims;
+`check-accessibility` owns the WCAG verdicts.
 
 ### A button keeps its size across its states
 
@@ -165,8 +165,8 @@ For other labels, use the lightest fix that holds for every supported label:
   supported language, not to the English label;
 - `font-variant-numeric: tabular-nums` for counters and other changing
   numbers;
-- aligning the row to the edge where the controls people operate repeatedly
-  sit, with the changing label at the free end, so only that end moves.
+- aligning the row to the edge nearest the frequently used controls, with the
+  changing label at the free end, so only that end moves.
 
 Test the shortest and longest label in each state and language. A fixed width
 must not clip or truncate a longer translation; record the label it was sized
@@ -269,7 +269,7 @@ revision.
 Prefer:
 
 1. restore missing behavior, meaning, feedback, access, or recovery;
-2. correct misleading affordances and essential action discoverability;
+2. correct misleading affordances and make essential actions easier to find;
 3. align required states across design, documentation, and code;
 4. resolve content and responsive failures;
 5. establish action priority within each real decision context;

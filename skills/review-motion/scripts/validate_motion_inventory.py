@@ -305,7 +305,7 @@ def validate(data: dict[str, Any]) -> dict[str, Any]:
             if all(value is True for value in conditions) and mechanism is False:
                 hard_failures.append(
                     f"{prefix}: motion that starts automatically, lasts more than five "
-                    "seconds, and runs in parallel with other content has no way to "
+                    "seconds, and runs in parallel with other content offers users no way to "
                     "pause, stop, or hide it (WCAG 2.2.2)"
                 )
             else:

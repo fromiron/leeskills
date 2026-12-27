@@ -5,7 +5,7 @@ license: MIT
 compatibility: Agent Skills-compatible clients. Core workflow is instruction-only; optional Python 3.9+ scripts use the standard library and no network.
 metadata:
   author: leeskills contributors
-  version: "0.12.0"
+  version: "0.12.1"
   languages: "en, ko, ja"
 ---
 
@@ -26,10 +26,11 @@ final verification**. Include the actual diff or changed-file paths. A proposal
 is not an applied fix. Report checks actually run and their outcomes, unverified
 items, and how to undo your changes while preserving unrelated work.
 
-Verify through the intended user flow where available and state environment
-limits. Bundled report validators check declarations, not product behavior.
-Re-run affected checks after any later edit. Keep the delivery proportionate to
-the request; a small fix does not need a full report.
+When possible, follow the intended user flow to verify your findings or
+changes. Describe any limits of the test environment. Bundled report validators
+check declarations, not product behavior. Re-run affected checks after any
+later edit. Keep the delivery proportionate to the request; a small fix does
+not need a full report.
 
 ## Supplied material
 
@@ -70,8 +71,8 @@ Use exactly:
   rendering, such as a computed contrast ratio, a runtime position, or a count
   a script took from the artifact;
 - `observed` — seen directly in the artifact, its source, a rendering, a
-  recording, or a keyboard or assistive-technology walk, without a numeric
-  reading;
+  recording, or a walkthrough using a keyboard or assistive technology, without
+  a numeric reading;
 - `inferred` — reasoned from other evidence without seeing it directly;
 - `unknown` — not checked, or not verifiable from the supplied material.
 
@@ -164,7 +165,8 @@ scored audit, when directly supported evidence shows any of:
 - scroll hijacking without an equivalent user-controlled path;
 - essential information available only through motion, color, hover, or a
   pointer-only interaction;
-- nonessential interaction motion without a disable or reduction path;
+- nonessential motion that interactions trigger and users cannot disable or
+  reduce;
 - content that cannot reflow without loss at the target accessibility baseline;
 - unsupported claims presented as verified facts.
 

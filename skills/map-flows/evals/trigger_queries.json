@@ -14,7 +14,7 @@
   {
     "id": "en-positive-3",
     "language": "en",
-    "query": "Did this refactor break the sign-in to dashboard path? Compare it with the flow we recorded last release.",
+    "query": "Did this refactor break the path from sign-in to the dashboard? Compare it with the flow we recorded last release.",
     "should_trigger": true
   },
   {
@@ -38,7 +38,7 @@
   {
     "id": "en-negative-4",
     "language": "en",
-    "query": "Estimate how much our checkout conversion rate will go up if we cut it from four steps to two. We don't have analytics or user testing yet.",
+    "query": "Estimate how much our checkout conversion rate will go up if we cut the checkout process from four steps to two. We don't have analytics or user testing yet.",
     "should_trigger": false
   },
   {

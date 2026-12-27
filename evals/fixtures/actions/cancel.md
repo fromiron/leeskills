@@ -1,7 +1,7 @@
 # Start and cancel, build j9
 
 Synthetic queue. Each trial begins with one queued operation. A committed
-cancellation is final. Once started, this service refuses cancellation.
+cancellation is final. Once a job starts, the service refuses to cancel it.
 Check status at most twice within the local two-second recovery window.
 All state below is from the retained primary history unless specified.
 

@@ -5,7 +5,7 @@ license: MIT
 compatibility: Agent Skills-compatible clients. Core workflow is instruction-only; optional Python 3.9+ scripts use the standard library and no network.
 metadata:
   author: leeskills contributors
-  version: "0.12.0"
+  version: "0.12.1"
   languages: "en, ko, ja"
 ---
 
@@ -25,10 +25,11 @@ final verification**. Include the actual diff or changed-file paths. A proposal
 is not an applied fix. Report checks actually run and their outcomes, unverified
 items, and how to undo your changes while preserving unrelated work.
 
-Verify through the intended user flow where available and state environment
-limits. Bundled report validators check declarations, not product behavior.
-Re-run affected checks after any later edit. Keep the delivery proportionate to
-the request; a small fix does not need a full report.
+When possible, follow the intended user flow to verify your findings or
+changes. Describe any limits of the test environment. Bundled report validators
+check declarations, not product behavior. Re-run affected checks after any
+later edit. Keep the delivery proportionate to the request; a small fix does
+not need a full report.
 
 ## Supplied material
 
@@ -57,10 +58,10 @@ combine, but each keeps its own evidence rule.
 
 - Never present a design hypothesis as an existing project value, standard, or
   measurement. Never present an unrendered value as measured.
-- Propose and check a dark theme beside light in a new-system proposal, as
-  design hypotheses, unless the user or the brief excludes it; adopting it
-  stays an open decision. In a normalize proposal, dark values without project
-  evidence stay `unknown`.
+- For a new system, propose and test light and dark themes as design hypotheses
+  unless the user or brief excludes dark mode. Leave adoption of dark mode
+  open. When normalizing an existing system, mark dark theme values as
+  `unknown` if the project provides no evidence for them.
 - An audit can end with findings. When a shared system would help, recommend a
   token proposal and offer the file; do not create files the user did not ask
   for.
@@ -216,15 +217,15 @@ proposed typeface with the proposal's own color and radius tokens, and font
 delivery: the page stays offline unless a typeface opts into Google Fonts for
 a family confirmed as served there.
 
-Before proposing token values, choose how to gather the direction. If the
-request does not say, ask the approach question from
+Before proposing token values, decide how to establish the design direction. If
+the request does not say, ask the approach question from
 [assets/token-questions.json](assets/token-questions.json) once:
 
-- **AI proposal (`auto`)** — analyze the project or brief and propose, as in
-  the paths above;
-- **Guided (`guided`)** — ask the user a few direction questions first, then
-  propose; read
-  [references/token-questions.md](references/token-questions.md).
+- **AI proposal (`auto`)** — analyze the project or brief and propose token
+  values using the appropriate workflow above;
+- **Guided (`guided`)** — follow
+  [references/token-questions.md](references/token-questions.md) to ask about
+  the user's preferences before proposing token values.
 
 Skip the question when the request already implies an approach: "just
 propose" means auto; "ask me first" or stated preferences mean guided. When
@@ -233,12 +234,13 @@ question in the user's language with
 `python scripts/token_questions.py --stage approach --language ko`, or ask it
 from the question bank in plain text in any client.
 
-These limits apply even without those files: normalized values trace to
-project or rendered evidence or stay `unknown`; new-system values are labeled
-design hypotheses with a rationale; a user's answer is recorded and traced,
-but it cannot lower contrast minimums; a new system proposes and checks dark
-beside light unless it is excluded, and adopting it stays an open decision; and
-a proposal is not evidence that the project adopted the tokens.
+These limits apply even without those files. Normalized values must trace to
+project or rendered evidence or stay `unknown`. Label new values for a new
+system as design hypotheses with a rationale. Propose and check both light
+and dark themes unless the user or brief excludes dark mode. Leave adoption
+of dark mode open. Record each answer and which values it influenced. An
+answer cannot lower contrast minimums, and a proposal is not evidence that
+the project adopted the tokens.
 
 ## Rules
 

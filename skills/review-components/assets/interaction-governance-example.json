@@ -41,7 +41,7 @@
       "required": true,
       "status": "pass",
       "evidence_state": "observed",
-      "evidence": "Selection is communicated by shape and label rather than colour alone."
+      "evidence": "Selection is communicated by shape and label rather than color alone."
     }
   ],
   "action_groups": [
@@ -135,7 +135,7 @@
   ],
   "system_lifecycle": {
     "applicable": true,
-    "system_scope": "Shared colour, typography, action, navigation, and article-record components.",
+    "system_scope": "Shared color, typography, action, navigation, and article-record components.",
     "governance_model": "hybrid",
     "authoritative_surfaces": [
       {
@@ -145,7 +145,7 @@
         "owner": "Design Systems team"
       },
       {
-        "dimension": "Runtime behaviour and accessibility",
+        "dimension": "Runtime behavior and accessibility",
         "surface": "code",
         "location": "packages/ui",
         "owner": "Design Systems engineering"
@@ -160,7 +160,7 @@
     "contribution_process": "Design and implementation changes require a shared review from the design-system owner and one consuming product team.",
     "decision_process": "Material changes record the problem, evidence, owner decision, affected consumers, and review trigger.",
     "versioning_and_changelog": "Component releases use semantic versions and a consumer-facing changelog.",
-    "roadmap": "Prioritize semantic colour and typography, then migrate touched components during feature work.",
+    "roadmap": "Prioritize semantic color and typography, then migrate touched components during feature work.",
     "adoption_strategy": "Adopt incrementally and record component adoption status by product surface.",
     "legacy_mapping": "",
     "coexistence_rules": "Legacy and target components may coexist only when each usage is labeled and has an owner.",
@@ -179,9 +179,9 @@
       "severity": "high",
       "location": "Profile metadata row",
       "problem": "Static icons use the same button-like treatment as an operable primary action.",
-      "impact": "People may attempt to operate non-interactive content or miss the actual action model.",
+      "impact": "People may try to click the static icons or overlook the actual buttons.",
       "smallest_change": "Remove the action surface treatment from static icons or make the intended interaction explicit.",
-      "verification": "Compare pointer, keyboard, and touch behaviour with the declared affordance map.",
+      "verification": "Compare pointer, keyboard, and touch behavior with the declared affordance map.",
       "owner": "Profile team",
       "evidence_state": "observed",
       "confidence": "high"

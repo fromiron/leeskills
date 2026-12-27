@@ -5,7 +5,7 @@ license: MIT
 compatibility: Agent Skills-compatible clients. Core workflow is instruction-only. Optional inventory grouping uses Python 3.9+ standard library offline.
 metadata:
   author: leeskills contributors
-  version: "0.12.0"
+  version: "0.12.1"
   languages: "en, ko, ja"
 ---
 
@@ -24,10 +24,11 @@ final verification**. Include the actual diff or changed-file paths. A proposal
 is not an applied fix. Report checks actually run and their outcomes, unverified
 items, and how to undo your changes while preserving unrelated work.
 
-Verify through the intended user flow where available and state environment
-limits. Bundled report validators check declarations, not product behavior.
-Re-run affected checks after any later edit. Keep the delivery proportionate to
-the request; a small fix does not need a full report.
+When possible, follow the intended user flow to verify your findings or
+changes. Describe any limits of the test environment. Bundled report validators
+check declarations, not product behavior. Re-run affected checks after any
+later edit. Keep the delivery proportionate to the request; a small fix does
+not need a full report.
 
 ## Supplied material
 
@@ -75,9 +76,9 @@ the user's own messages set the task.
    keyboard access, IME composition and intentional differences.
 5. If an in-scope question remains about one uncertain write, carry its
    identity, target, revision and trace into `verify-action-recovery` when
-   available. Alone, preserve the draft, compare receipts and authoritative
-   reads, and leave any unverified effect unknown. Never replay an uncertain
-   write to complete the comparison.
+   available. If that skill is unavailable, preserve the draft, compare
+   receipts and authoritative reads, and leave any unverified effect unknown.
+   Never replay an uncertain write to complete the comparison.
 
 ## Optional inventory
 
@@ -95,8 +96,8 @@ only on request.
 Use `observed` for what the source, supplied trace or walk directly shows,
 `measured` for values from a check with inputs and method, `inferred` for
 predictions, and `unknown` for gaps. Attribute supplied traces to their
-revision and conditions. Source alone suggests a runtime candidate.
-A completed walk can reveal a failure.
+revision and conditions. Source code alone can identify a possible difference
+to check at runtime. A completed walk can reveal a failure.
 
 Group by distinct user outcome. Lead with data loss, conflicting writes
 and unintended execution. Distinguish confirmed differences, justified

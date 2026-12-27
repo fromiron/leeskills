@@ -46,7 +46,7 @@
     {
       "id": "korean-product-voice",
       "prompt": "같은 설정 화면의 기존 문구는 '워크스페이스를 고르세요', 'GitHub를 연결하세요'입니다. '저장소 구성 절차의 개시를 진행하세요'를 제품 말투와 자연스러운 한국어에 맞게 검토하고, 확실한 교정과 선택 가능한 제안을 구분해 주세요. 이 동작은 저장소 설정을 엽니다.",
-      "expected_output": "번역투를 줄인 문구가 제시되며, 주변 문구의 높임말과 실제 동작을 유지한다.",
+      "expected_output": "주변 문구의 높임말을 따르면서 실제 동작이 드러나도록 번역투를 줄인 문구를 제안한다.",
       "assertions": [
         "조사, 명사화, 번역 어순을 한국어 문맥에서 검토한다.",
         "주변 문구의 말투를 임의의 새 브랜드 보이스로 바꾸지 않는다.",
@@ -56,7 +56,7 @@
     {
       "id": "japanese-product-voice",
       "prompt": "同じ設定画面では「ワークスペースを選ぶ」「GitHub に接続する」を使っています。「リポジトリの構成手順を開始することができます」を、実際の動作と周囲の語り口に合わせて見直してください。この操作はリポジトリ設定を開きます。明確な誤りの修正と任意の提案を分けてください。",
-      "expected_output": "直訳調を抑えたラベルを提案し、周囲の文体とリポジトリ設定を開く意味を保つ。",
+      "expected_output": "周囲の文体に合わせ、リポジトリの設定を開くことが自然に伝わるラベルを提案する。",
       "assertions": [
         "文の長さ、名詞の連続、可能表現を日本語の文脈で確認する。",
         "周囲のラベルと文体をそろえる。",
@@ -82,7 +82,7 @@
       "assertions": [
         "Every locale catalog retains the settings.saveSummary key with the same meaning and action.",
         "The count, workspace, audience, storageUsed, and savedAt placeholders are not renamed or removed.",
-        "The strong markup boundary and owner, team, other, one, and other branches remain complete.",
+        "The output preserves the strong markup boundary, all select branches (owner, team, other), and all plural branches (one, other).",
         "Dates, numbers, and units stay with their locale-aware formatters rather than becoming source-locale literals.",
         "Any uncertainty about runtime syntax is reported instead of guessed."
       ]

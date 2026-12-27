@@ -11,7 +11,9 @@
 
 ## Checks
 
-Start each criterion with its WCAG number. A pass never rests on `unknown`
+Start each WCAG criterion with its number. Omit the number for project rules
+without a corresponding WCAG criterion, such as the forced colors and focus
+contrast check. A pass never rests on `unknown`
 evidence. A pass on keyboard operation, focus, reflow, text resizing or
 spacing, content on hover or focus, reduced motion, or status messages needs
 `observed` or `measured` evidence. Record a project guardrail with level

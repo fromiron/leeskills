@@ -26,19 +26,20 @@ validator rejects hypotheses in normalize mode and hypotheses without a
 rationale. Render the proposal and run its checks before reporting any result
 as measured.
 
-A new system proposes a dark theme beside light. Map every semantic color
-token in `light` and `dark`, declare its contrast pairs, and let the validator
-check them in both themes; the dark values are design hypotheses, and adopting
-dark mode is an open decision for the owner. Leave dark out only when the user
-chose a light-only product or the brief says not to assume one, and record
-that as the reason. When the project names no roles of its own, start from
-common surface-and-text pairs that component libraries already read: a surface
-token such as `background`, `card`, `popover`, `primary`, `secondary`,
-`muted`, or `accent`, each with its `-foreground` text token, plus
-`destructive`, `border`, `input`, `ring`, and `chart-1` to `chart-5`. Keep any
-values taken from an existing base theme as observed with their source, and
-propose the brand color and everything else as hypotheses. The showcase
-proposals in `examples/token-proposal-showcase.*.json` follow this path.
+For a new system, propose both light and dark themes. Omit dark mode only
+when the user or brief excludes it, and record why. Map every semantic color
+token in each proposed theme (`light`, `dark`), declare its contrast pairs,
+and let the validator check them in each theme. Treat proposed dark values
+as design hypotheses and leave adoption of dark mode to the owner.
+
+When the project names no roles of its own, start from common
+surface-and-text pairs that component libraries already read: a surface token
+such as `background`, `card`, `popover`, `primary`, `secondary`, `muted`, or
+`accent`, each with its `-foreground` text token, plus `destructive`, `border`,
+`input`, `ring`, and `chart-1` to `chart-5`. Keep any values taken from an
+existing base theme as observed with their source, and propose the brand color
+and everything else as hypotheses. The showcase proposals in
+`examples/token-proposal-showcase.*.json` follow this path.
 
 Guided proposals (`"approach": "guided"`) record the user's answers in
 `preferences` and link each value they shaped with `based_on`. An exact value
@@ -88,23 +89,24 @@ product.
 7. For color, keep status, data, and validation colors separate from accents
    and declare the background each text or status color must meet, with the
    required contrast ratio. `contrast` takes one pair or a list of pairs. A
-   pair's `kind` is `text` (the default, 4.5:1 unless `minimum` says
-   otherwise) or `non-text` (3:1) for a focus ring or control boundary that
-   must be perceived. Each pair is checked in every context the token or its
-   background maps, such as light and dark; a language or breakpoint mapping
-   is checked again in dark when either side maps dark, and a language at
-   each breakpoint either side maps. The values are resolved as the exported
-   CSS applies them: a breakpoint uses the widest mapping at or below it, a
-   language wins over a breakpoint, and in dark the dark value wins over
-   both. A side without a dark value is `unknown` in dark, although the
-   pasted CSS keeps its light value there; decide the dark value before
-   shipping a dark theme. Write color values as hex, `rgb()`, `rgba()`, or
-   `oklch()`. Use the project's notation when one exists, otherwise the
-   notation the user gave, otherwise hex. The validator computes contrast for
-   all four; it composites translucent text over its background, leaves
-   contrast against a translucent background unknown, and uses the
-   sRGB-mapped color for an `oklch()` value outside sRGB. Other notations,
-   such as `hsl()` or color names, get no contrast check.
+   pair's `kind` is `text` (the default, 4.5:1 unless `minimum` says otherwise)
+   or `non-text` (3:1) for a focus ring or control boundary that must be
+   perceived. The validator checks each pair in every context defined for
+   either color, including light and dark themes. If either color has a dark
+   mapping, the validator rechecks each language and breakpoint in dark mode.
+   It also checks each language at every breakpoint defined for either color.
+   The exported CSS uses the mapping for the largest breakpoint at or below
+   the viewport width. A language-specific value overrides the breakpoint
+   value, and a dark theme value overrides both in dark mode. The validator
+   treats a missing dark
+   value as `unknown`, even if the CSS falls back to a light value. Resolve
+   missing values before shipping a dark theme. Write colors as hex, `rgb()`,
+   `rgba()`, or `oklch()`. Use the project's notation when one exists,
+   otherwise the notation the user gave, otherwise hex. The validator computes
+   contrast for all four; it composites translucent text over its background,
+   leaves contrast against a translucent background unknown, and uses the
+   sRGB-mapped color for an `oklch()` value outside sRGB. Other notations, such
+   as `hsl()` or color names, get no contrast check.
 8. For typography, propose letter spacing and line height separately for the
    actual font, fallback, script, language, size, weight, and role. Do not
    extrapolate one font's values across unrelated roles.
@@ -298,8 +300,8 @@ posters, the cover, the brand fields, and the interface figure take their
 colors from the proposal, not from the chrome, and the page stays light so a
 browser that darkens pages cannot invert its swatches.
 
-When the user requested the files, write them where the user asked, or to an
-established project documentation or artifact directory; otherwise write
-`design-token-proposal.html` to the project root and report the path. The
+Create files only on request. Use the requested location or an established
+project directory for documentation or artifacts. If neither is available, save
+`design-token-proposal.html` in the project root and report the path. The
 artifact is a review proposal, not evidence that the project has adopted the
 tokens.

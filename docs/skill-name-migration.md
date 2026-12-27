@@ -15,7 +15,7 @@ discovery or broken symlinks.
 ## Earlier releases
 
 The 0.7.0 update renamed the entry skill and the nine focused skills that
-existed then. `map-flows`, added in 0.8.0, is new and has no earlier name.
+existed then. `map-flows` was introduced in 0.8.0 and has no previous name.
 The repository and package remain `leeskills`. These are replacements, not
 additional skills or aliases.
 
@@ -75,10 +75,12 @@ that an absent target means there was no installation.
    python scripts/install.py --client codex --scope repo --skill verify-content
    ```
 
-   Omit `--skill` to install the full catalog. Use the other client or target options
-   documented in [Integration](integration.md) when appropriate. This installer
-   leaves old-name paths untouched. `--force` replaces a selected new-name
-   destination; it neither migrates old names nor merges user modifications.
+   Omit `--skill` to install the full catalog. For other clients, see
+   [Integration](integration.md). For a custom destination, see the
+   [generic adapter guide](../adapters/generic/README.md) or run
+   `python scripts/install.py --help`. The installer leaves old paths untouched.
+   `--force` replaces the selected destination under the new name. It does
+   not migrate old names or merge user modifications.
 4. Read back the new files and compare them with the intended source plus any
    reviewed local changes. Update explicit skill invocations, registered paths,
    and helper commands to the new names.

@@ -2,7 +2,7 @@
   "project": "Example workout log app",
   "language": "en",
   "title": "Design token proposal for a workout log app",
-  "summary": "A new app with no existing tokens. It follows the directions the user chose in the guided questions (a brand color, light and dark screens, slightly rounded corners) and leaves the typeface to the AI. This file is example data that shows the structure; it holds no measurements from a real project.",
+  "summary": "This proposal is for a new app with no existing design tokens. The user chose a brand color, both light and dark themes, and slightly rounded corners. They asked the AI to choose the typeface. The sample data illustrates the proposal format and contains no measurements from a real project.",
   "status": "proposed",
   "mode": "new-system",
   "approach": "guided",
@@ -25,9 +25,9 @@
       "choice": "subtle"
     }
   ],
-  "prepared": "Example data",
+  "prepared": "2026-12-28 (example)",
   "evidence_basis": [
-    "Four guided answers (example)",
+    "Answers to four design questions (example)",
     "Product requirement: log sets one-handed during a workout (example)"
   ],
   "specimen_text": "You logged 3 sets today",
@@ -84,7 +84,7 @@
           "current_values": [],
           "evidence": [],
           "basis": "hypothesis",
-          "rationale": "Keeps the brand hue (255) on dark screens and raises lightness for contrast.",
+          "rationale": "Keeps the brand hue (255) in the dark theme and raises lightness for contrast.",
           "based_on": [
             "color-family",
             "theme"
@@ -98,7 +98,7 @@
           "current_values": [],
           "evidence": [],
           "basis": "hypothesis",
-          "rationale": "Default background for light screens.",
+          "rationale": "Default background for the light theme.",
           "based_on": [
             "theme"
           ]
@@ -111,7 +111,7 @@
           "current_values": [],
           "evidence": [],
           "basis": "hypothesis",
-          "rationale": "Body text on dark screens. Tinted very slightly toward the brand hue to glare less than pure white.",
+          "rationale": "For body text in the dark theme, use white with a hint of the brand color to reduce glare.",
           "based_on": [
             "theme"
           ]
@@ -124,7 +124,7 @@
           "current_values": [],
           "evidence": [],
           "basis": "hypothesis",
-          "rationale": "Secondary text on light screens, aiming for at least 4.5:1 on white."
+          "rationale": "Secondary text in the light theme, aiming for at least 4.5:1 on white."
         },
         {
           "name": "gray-900",
@@ -134,7 +134,7 @@
           "current_values": [],
           "evidence": [],
           "basis": "hypothesis",
-          "rationale": "Body text on light screens."
+          "rationale": "Body text in the light theme."
         },
         {
           "name": "gray-950",
@@ -144,7 +144,7 @@
           "current_values": [],
           "evidence": [],
           "basis": "hypothesis",
-          "rationale": "Default background for dark screens; it smears less than pure black.",
+          "rationale": "Default background for the dark theme. Check whether it reduces smearing compared with pure black.",
           "based_on": [
             "theme"
           ]
@@ -157,7 +157,7 @@
           "current_values": [],
           "evidence": [],
           "basis": "hypothesis",
-          "rationale": "Error state color, kept outside the accent budget so it stays distinct from the brand color."
+          "rationale": "Use this color for errors so they stand out from the brand color. Count it separately from accent colors."
         }
       ],
       "semantic": [
@@ -238,7 +238,7 @@
           "current_values": [],
           "evidence": [],
           "basis": "hypothesis",
-          "rationale": "The typeface was left to the AI. A system stack shows Korean and English text without web fonts; letter spacing stays open until rendered."
+          "rationale": "The user asked the AI to choose the typeface. The proposed system font stack avoids web font downloads. Check how Korean and English text renders on the target devices before setting the letter spacing."
         }
       ],
       "semantic": [
@@ -282,7 +282,7 @@
       "semantic": [
         {
           "name": "content-gap",
-          "role": "Between related items",
+          "role": "Between each number and its unit in the workout log",
           "references": {
             "default": "space-2"
           },
@@ -306,7 +306,7 @@
           "current_values": [],
           "evidence": [],
           "basis": "hypothesis",
-          "rationale": "Following the slightly rounded answer, inputs and buttons get a small radius.",
+          "rationale": "The user chose “Slightly rounded,” so inputs and buttons use a 4px corner radius.",
           "based_on": [
             "corner-style"
           ]
@@ -317,7 +317,7 @@
           "current_values": [],
           "evidence": [],
           "basis": "hypothesis",
-          "rationale": "Outer radius of log cards. Inner elements sit 4px inside and share the 4px radius concentrically.",
+          "rationale": "Log cards have an 8px corner radius. Inset the inner element by 4px and give it a 4px corner radius so the two curves share a center.",
           "based_on": [
             "corner-style"
           ]
@@ -348,15 +348,15 @@
   "changes": [],
   "decisions": {
     "proposed": [
-      "Use the brand color for primary actions only; on dark screens use a lighter step of the same hue."
+      "Reserve the brand color for primary actions. In the dark theme, increase its lightness while keeping the hue unchanged."
     ],
     "retained": [],
     "rejected": [
-      "Pill-shaped buttons everywhere: they do not match the slightly rounded answer."
+      "Pill-shaped buttons throughout the app would conflict with the user’s choice of “Slightly rounded.”"
     ],
     "open": [
-      "Decide dark-screen secondary text and error colors after rendering and checking contrast.",
-      "Decide letter spacing after rendering real sentences."
+      "Choose colors for secondary text and errors in the dark theme after checking their contrast on screen.",
+      "Set the letter spacing after checking sample sentences on screen."
     ]
   }
 }

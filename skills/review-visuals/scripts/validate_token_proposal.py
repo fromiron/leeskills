@@ -604,7 +604,7 @@ def check_brand_colors(
         token = item.get("token")
         color = None
         if isinstance(token, str) and token in color_semantic:
-            errors.append(f"{prefix}.token must name a color primitive; {token} is a semantic token, name the primitive it maps to")
+            errors.append(f"{prefix}.token: {token} is a semantic token. Specify the color primitive it references.")
         elif not isinstance(token, str) or token not in color_primitives:
             errors.append(f"{prefix}.token must name a color primitive in this proposal")
         elif token in seen:
@@ -740,8 +740,8 @@ def check_specimens(
                     stylesheets.append(url)
         elif url is not None:
             errors.append(
-                f'{prefix}.google_fonts_url is only allowed with "delivery": "google-fonts"; '
-                "a family Google Fonts does not serve uses local or system delivery"
+                f'{prefix}.google_fonts_url is only allowed with "delivery": "google-fonts". '
+                "Use local or system delivery for fonts unavailable from Google Fonts."
             )
 
         weights = item.get("weights")
@@ -755,7 +755,7 @@ def check_specimens(
         elif isinstance(weights, str) and WEIGHT_RANGE.match(weights.strip()):
             low, high = (int(part) for part in WEIGHT_RANGE.match(weights.strip()).groups())
             if not 1 <= low < high <= 1000:
-                errors.append(f"{prefix}.weights range must rise within 1–1000")
+                errors.append(f"{prefix}.weights must specify an ascending range between 1 and 1000")
             else:
                 weight_range = True
             weight_values = [low, high]
@@ -1044,7 +1044,7 @@ def check_preferences(preferences: Any, approach: str, errors: list[str]) -> dic
         detail = item.get("detail")
         if choice == CUSTOM:
             if not non_empty_string(detail):
-                errors.append(f"{prefix}: a written answer needs its text in detail")
+                errors.append(f'{prefix}: put the written answer in the "detail" field')
                 continue
             if question_id in COLOR_QUESTIONS and COLOR_ANSWER.match(detail) and parse_color(detail) is None:
                 errors.append(f"{prefix}.detail: write a color as hex, rgb(), rgba(), or oklch()")
@@ -1757,7 +1757,7 @@ def validate_html(text: str, font_stylesheets: list[str] | tuple[str, ...] = ())
     if scan.status != "proposed":
         errors.append('<body data-proposal-status="proposed"> is required until owners adopt the tokens')
     for problem in scan.problems:
-        errors.append(f"the page must not load external resources: {problem}")
+        errors.append(f"the page cannot load this external resource: {problem}")
     allowed = {url for url in font_stylesheets if google_fonts_families(url)[1] is None}
     loaded = []
     for attributes in scan.remote_links:
@@ -1772,7 +1772,7 @@ def validate_html(text: str, font_stylesheets: list[str] | tuple[str, ...] = ())
             reason = "Google Fonts links are allowed only for typefaces whose proposal opts into google-fonts delivery"
         else:
             reason = "only the declared Google Fonts stylesheets and their preconnect origins may load"
-        errors.append(f"the page must not load external resources: <link rel=\"{' '.join(sorted(rels))}\" href=\"{href[:80]}\">; {reason}")
+        errors.append(f"the page cannot load this external resource: <link rel=\"{' '.join(sorted(rels))}\" href=\"{href[:80]}\"> ({reason})")
     return {"valid": not errors, "errors": errors, "placeholders": placeholders, "font_stylesheets": sorted(set(loaded))}
 
 

@@ -35,8 +35,8 @@ plan.
 1. Evidence-backed content inventory.
 2. Dominant information structure and rejected alternatives.
 3. Visual entropy budget with justified exceptions.
-4. Specificity rewrite for interchangeable copy.
+4. More specific wording for generic copy.
 5. Motion keep/reduce/replace/remove decisions.
 6. Accessibility release gates.
 7. Prioritized deletion plan.
-8. Structured verification matrix and unresolved unknowns.
+8. Structured verification matrix and remaining open questions.

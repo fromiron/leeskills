@@ -8,7 +8,7 @@
 <h3>Review the words, design, and motion of an interface.<br>Trace what happens when someone uses it.</h3>
 
 <a href="https://github.com/fromiron/leeskills/actions/workflows/validate.yml"><img alt="Validation status" src="https://github.com/fromiron/leeskills/actions/workflows/validate.yml/badge.svg"></a>
-<a href="https://github.com/fromiron/leeskills/releases/tag/v0.12.0"><img alt="Version 0.12.0" src="https://img.shields.io/badge/version-0.12.0-007FA8?style=flat-square"></a>
+<a href="https://github.com/fromiron/leeskills/releases/tag/v0.12.1"><img alt="Version 0.12.1" src="https://img.shields.io/badge/version-0.12.1-007FA8?style=flat-square"></a>
 <img alt="Open Agent Skills format" src="https://img.shields.io/badge/format-Agent_Skills-111111?style=flat-square">
 <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-F4E9D8?style=flat-square"></a>
 
@@ -35,9 +35,9 @@ from 12 focused skills, each of which also works on its own.
 npx skills add fromiron/leeskills
 ```
 
-The open [`skills` CLI](https://skills.sh/docs/cli) fetches this GitHub
-repository and installs the packages under `skills/`. Nothing is published to
-npm. Then ask your agent in plain language:
+The [`skills` CLI](https://skills.sh/docs/cli) fetches this GitHub
+repository and installs the packages under `skills/`. The leeskills packages
+are not published to npm. After installation, ask your agent in plain language.
 
 ```text
 Use design-workflow to review this landing page. Point out generic copy, unsupported
@@ -47,7 +47,7 @@ inferences, make the smallest complete fix, and check the main flow again.
 ```
 
 For a specific task, ask for a focused skill directly. For example, “Use
-`review-motion` to match the opening times of these two menus. Keep the
+`review-motion` to give these two menus the same opening duration. Keep the
 longer transition on the preview panel because it travels farther.”
 
 Use `--list` to inspect the catalog or `--skill` to install a single skill.
@@ -61,10 +61,10 @@ npx skills add fromiron/leeskills --skill verify-action-recovery
 ```
 
 Install the full catalog to give `design-workflow` access to all 12 focused
-skills. It can invoke a skill or read its package alongside the workflow.
-With only `design-workflow` available, the review is limited. It identifies
-missing skills and skipped checks and provides no scores, verdicts, or
-rendered token pages.
+skills. It can invoke a skill directly or read its instructions from a
+sibling folder. With only `design-workflow` available, the review is limited.
+It identifies missing skills and skipped checks and provides no scores,
+verdicts, or rendered token pages.
 
 > [!TIP]
 > Upgrading from the previous skill names, such as `anti-ai-slop`? Follow the
@@ -73,64 +73,67 @@ rendered token pages.
 
 ## See it in action
 
-Every screenshot below is a real page rendered by the bundled script from the
-example data in [`examples/`](examples/README.md). Nothing is mocked up.
+The screenshots show pages rendered by the bundled scripts. The token
+proposals use [example data](examples/README.md). The flow maps use the
+[sample app’s map and recorded runs](evals/fixtures/flow-app/before/ux-flows/).
 
 ### Choose how tokens are proposed
 
-Before proposing design tokens, the agent asks once: analyze the project on its
-own, or ask you a few questions first. The questions come from one shared
-question bank and print as plain text, so Claude Code, Codex, and any other
-client ask exactly the same thing.
+If you haven’t specified how to proceed, the agent offers two options.
+It can propose tokens based on its analysis of the project or ask for your
+preferences first. Claude Code, Codex, and other clients can use the same
+set of questions.
 
 ```text
-1. How should the design token proposal be made?
-   A. AI proposal: analyze the project and propose
-   B. Guided: answer 4 short questions first
+1. How would you like to choose your design tokens?
+   A. Let the AI analyze the project and propose tokens
+   B. Answer up to 4 initial questions
 
 You › B
 
-1. Which color family should lead the interface?
+1. Which color family should the interface use for accents?
    A. Blue or navy
    B. Green or teal
    C. Warm (red or orange)
    D. Let the AI choose
-   Or write your own: another hue, neutral, or an existing brand color such as
-   #0f766e, rgb(15, 118, 110), or oklch(51.1% 0.086 186.4)
+   Or write your own: a different hue, a neutral color, or an existing
+   brand color such as #0f766e, rgb(15, 118, 110), or oklch(51.1% 0.086 186.4)
 … screen theme, typeface style, and corner style follow …
 
 You › 1 oklch(52% 0.17 255)  2C  3D  4B
 ```
 
-### Review the proposal as one page
+### Review the proposal on a single page
 
-<img src=".github/assets/showcase/token-proposal-cover-en.png" width="100%" alt="Cover of the token proposal 'Clinic scheduling tokens (example)', set on the proposal's blue brand color with a line drawing of rounded corners and spacing arcs and the prepared, approach, and status notes">
+<img src=".github/assets/showcase/token-proposal-cover-en.png" width="100%" alt="Cover of 'Design tokens for clinic scheduling (example)'. The blue background shows the proposed corner radii and spacing. The AI proposal has yet to be adopted.">
 
-<sub>**It opens on the brand.** The cover is painted in the proposal's first brand color. Its text uses the proposal's `primary-foreground` when that reaches 4.5:1, and white or ink otherwise. Its line drawing is built from the proposal's own radius and spacing tokens.</sub>
+<sub>**The cover uses the first brand color.** The text uses `primary-foreground` if its contrast against the background is at least 4.5:1. Otherwise, the renderer chooses white or a dark shade. The illustration uses the proposed radius and spacing tokens.</sub>
 
-<img src=".github/assets/showcase/token-proposal-themes-en.png" width="100%" alt="Color roles section: a small booking card drawn in the light and dark themes side by side, with the primary buttons outlined while the 'primary' step is in view, and the role's light and dark primitives listed beside it">
+<img src=".github/assets/showcase/token-proposal-themes-en.png" width="100%" alt="Appointment cards in light and dark themes. Outlines mark the 'Book an appointment' buttons that use the primary role. The tokens shown for that role are blue-700 and blue-300.">
 
-<sub>**Every role, in light and dark.** As you scroll through the color roles, a small interface painted only with the proposal's roles outlines where the current role is used, in both themes. Every text pair and the focus ring are checked for contrast in each theme.</sub>
+<sub>**Every role, in light and dark.** As you scroll through the color roles, both previews highlight the elements that use the current role. The validator checks contrast for each proposed text and background color pair and for the focus ring in each theme.</sub>
 
-<img src=".github/assets/showcase/token-proposal-type-en.png" width="100%" alt="Typeface posters for system-ui on a primary light, a neutral light, and a primary dark surface, each with a large 'Aa', glyphs, a headline and body sample, weights, delivery, license, and a type scale from 12 to 48 px stepped through the color ramp">
+<img src=".github/assets/showcase/token-proposal-type-en.png" width="100%" alt="Three system-ui posters show glyphs, sample text, weights, delivery, and license details on different backgrounds. The type scale ranges from 12 to 48 px.">
 
-<sub>**Typefaces as a poster series.** Each typeface is shown on the proposal's own surfaces with its glyphs, weights, how it is delivered, and its license. The type scale below it uses the real sizes and steps through a real color ramp.</sub>
+<sub>**Typefaces as a poster series.** Each poster shows a typeface on a proposed background, with sample glyphs, font weights, delivery method, and license details. Below, each sample uses the proposed font size and a different background shade from the color ramp.</sub>
 
-The page ends with the tokens as CSS custom properties and design-token JSON,
-light and dark included, each with a copy button. Render the same page yourself:
+At the bottom of the page, you can copy the tokens for both themes as CSS
+custom properties or design-token JSON. Each format has its own copy button.
+Run this command to render the same page.
 
 ```bash
 python skills/review-visuals/scripts/render_token_proposal.py examples/token-proposal-showcase.en.json --output token-proposal.html
 ```
 
-To see how answers to the questions above are traced to the tokens they shaped,
+To see which tokens each answer influenced,
 render `examples/token-proposal-guided.en.json` instead.
 
-### Checks that know their scope
+### Checks tailored to the change
 
-A one-label change gets targeted checks. It can pass for the changed surface,
-and it still never calls the product release-ready. This is the bundled
-validator's output for that case, trimmed:
+When you change one button label, the review covers the parts of the
+interface affected by the change. Passing those checks alone does not
+establish that the product is ready for release. Here is an excerpt from
+the validator’s output.
 
 ```json
 {
@@ -142,30 +145,31 @@ validator's output for that case, trimmed:
 
 ### Map a journey and see what is verified
 
-`map-flows` keeps one map of how a person reaches a goal across screens. The
-map keeps two things apart: what was designed, and what is known about the
-product. A step counts as verified only when a recorded run performed it. The
-pages below come from the bundled fixture app, walked with a real browser by
-pointer and by keyboard.
+`map-flows` shows the steps a person takes across screens to reach a goal.
+The map distinguishes the intended paths from those supported by evidence
+from the product. A step counts as verified if the latest recorded result
+for at least one set of conditions shows that it reached the expected state.
+The screenshots below show results from testing the sample app in a browser
+with a pointer and a keyboard.
 
-<img src=".github/assets/showcase/flow-map-overview-en.png" width="100%" alt="Top of the flow map page for 'Log a workout': 4 recorded runs, 7 of 19 transitions verified by a run, revision flow-app-before, an evidence bar split into verified, seen, and unevidenced steps, and the first finding, 'Goal not reachable'">
+<img src=".github/assets/showcase/flow-map-overview-en.png" width="100%" alt="Log a workout, revision flow-app-before. Four runs verified 7 of 19 transitions. The first two findings are 'Goal not reachable' and 'Failure without recovery'.">
 
-<sub>**How much is known, at a glance.** The bar separates steps a run verified from steps only seen in code and steps with no evidence. A finding that another skill should judge names that skill.</sub>
+<sub>**Verification at a glance.** The bar distinguishes steps verified in recorded runs, steps supported only by source material, and steps with no evidence. Findings that need further review identify the relevant skill.</sub>
 
-<img src=".github/assets/showcase/flow-map-diagram-en.png" width="100%" alt="Flow map drawn as state cards with its key beside it. The default route comes first, with a tinted band under the wires of its numbered steps. Each row is an action with its destination, condition, and a status word such as VERIFIED, SEEN, NO EVIDENCE, or BLOCKED · KEYBOARD; a × at the start of a wire marks a step that some recorded runs could not pass">
+<img src=".github/assets/showcase/flow-map-diagram-en.png" width="100%" alt="The first four state cards and their legend. Labels include VERIFIED, OBSERVED, NO EVIDENCE, and BLOCKED · KEYBOARD. A × at the start of a line means the step worked only under some conditions.">
 
-<sub>**Each card is a state; each row is an action.** The default route comes first; its steps are numbered and their wires run on a tinted band. Wires on the right lead down the page and wires on the left lead back up. Status is written in words and line styles, not color alone. Here the pointer run reached "Add set" and the keyboard run did not, so its wire starts with a ×.</sub>
+<sub>**Each card represents a state and each row an action.** The default route comes first, with numbered steps and highlighted lines. Lines on the right lead down the page and those on the left lead back up. Text labels and line styles indicate status alongside color. In this example, the pointer could activate “Add set” but the keyboard could not reach it, so its line starts with a ×.</sub>
 
-Render the same page yourself, or compare two revisions:
+Use these commands to render the page or compare two revisions.
 
 ```bash
 python skills/map-flows/scripts/render_flow.py evals/fixtures/flow-app/before/ux-flows/log-workout.flow.json --revision flow-app-before --output flow-map.html
 python skills/map-flows/scripts/compare_flows.py evals/fixtures/flow-app/before/ux-flows/log-workout.flow.json evals/fixtures/flow-app/after/ux-flows/log-workout.flow.json
 ```
 
-The comparison reports a regression only where something that worked stopped
-working. A longer route, such as a new confirmation before discarding a
-workout, is listed as a change for you to judge.
+The comparison flags a regression only when a previously working path or
+action fails. It lists longer routes separately for review. One example
+is the extra step of confirming that you want to discard a workout.
 
 ## How it works
 
@@ -187,13 +191,13 @@ affected behavior and reports any checks it could not run.
 In the [save example](evals/fixtures/actions/paired-save.md), the header and
 the drawer open the same form. Both paths end with one new note on screen.
 
-1. [`compare-action-outcomes`](skills/compare-action-outcomes/SKILL.md) compares the two paths. Only the drawer times out and offers a retry.
+1. [`compare-action-outcomes`](skills/compare-action-outcomes/SKILL.md) compares the two paths. Only the request from the drawer times out, prompting the user to retry.
 2. [`verify-action-recovery`](skills/verify-action-recovery/SKILL.md) traces the drawer's save in the service records. The first request created a note before the timeout. The retry created a second one. Here the client should look up the original request before offering to send it again.
 
 ### Which animations should share a timing token?
 
 In the [menu example](evals/fixtures/motion-menus.html), both menus travel
-8px. One opens at `160ms ease-out`, the other at `320ms linear`.
+8px. One uses `160ms ease-out` to open, and the other uses `320ms linear`.
 [`review-motion`](skills/review-motion/SKILL.md) suggests using the same
 token for both menus and keeping the longer transition for a preview that
 travels 48px. After the edit, close each menu mid-transition and reopen it.
@@ -205,17 +209,17 @@ Check the final state and keyboard focus with both normal and reduced motion.
 |---|---|
 | **`design-workflow`**<br>Describe the task once | The focused skills the task needs and one combined result |
 | **`audit-design`**<br>Diagnose an existing artifact | Observed problems and a cleanup order, with risk scores on request |
-| **`verify-content`**<br>Check which claims the sources support | A source-traced content inventory with gaps left visible |
+| **`verify-content`**<br>Check which claims the sources support | A content inventory that links claims to their sources and flags missing information |
 | **`plan-structure`**<br>Choose content order and navigation | A task-based structure, with rejected options recorded |
-| **`map-flows`**<br>Map a journey across screens | A flow map that separates the design from product evidence; routes, recovery, dead ends, and regressions; and, on request, a [rendered map](#see-it-in-action) |
+| **`map-flows`**<br>Map a journey across screens | A flow map that separates design intent from product evidence, an analysis of routes, recovery, dead ends and regressions, and a [rendered map](#see-it-in-action) on request |
 | **`review-components`**<br>Define a reusable UI contract | Anatomy, states, behavior, accessibility, ownership, and design-code parity |
 | **`compare-action-outcomes`**<br>Compare the same action at actual call sites | Side-by-side outcomes under matching conditions. Only an explicit difference in capabilities, such as a documented read-only mode, justifies an exception. |
 | **`verify-action-recovery`**<br>Trace one operation after a lost reply or a race with cancellation | A timeline of what the user saw, what the service accepted, and what persisted. Attempts and confirmed effects are counted separately. |
 | **`review-visuals`**<br>Review visual systems and tokens | A visual budget, checks for responsive layout, typography and nested radii, and an optional [token proposal page](#see-it-in-action) built from analysis or your answers |
 | **`edit-copy`**<br>Edit product copy | Specific, supported copy in the product's voice for each locale |
 | **`review-motion`**<br>Tune motion and timing | Timing, easing and sequencing by role, with separate checks for interrupted transitions and reduced motion |
-| **`check-accessibility`**<br>Check accessibility criterion by criterion | Semantics, keyboard, focus, reflow, contrast, and status checks, with what was not checked |
-| **`verify-changes`**<br>Check the finished work | Targeted checks for a narrow change, or the full deletion, growth, reflow, provenance, and primary-task set for a release decision |
+| **`check-accessibility`**<br>Check accessibility criterion by criterion | Results for semantics, keyboard navigation, focus, reflow, contrast, and status messages, plus a list of unchecked items |
+| **`verify-changes`**<br>Check the finished work | Small changes get targeted checks. Release reviews cover all required checks, including deletion, content growth, reflow, provenance, and the primary task. |
 
 `verify-content` checks what the sources support. `edit-copy` decides how to
 say it. Keep cards, gradients and motion that support the task or express
@@ -244,7 +248,7 @@ product identity while preserving access and control.
 | You ask for | You receive |
 |---|---|
 | **A review** | Each finding with its location, evidence, the smallest fix, and how to verify it. Artifact files stay unchanged. |
-| **Edits** | The actual changes, then a final check, the checks run, items left unverified, and how to roll back. |
+| **Edits** | The changes, final verification results, a list of checks run and items left unverified, and instructions for rolling back. |
 | **A quick look** at a small draft | The `audit-design` quick pass: up to five findings, no score or release verdict, and a list of skipped checks. |
 
 A review finding reads like this. The content below is an illustration of the
@@ -262,7 +266,7 @@ Every material finding carries one evidence label:
 | Label | Meaning |
 |---|---|
 | ![Observed](https://img.shields.io/badge/Observed-2E7D32?style=flat-square) | Shown directly by the supplied copy, screenshot, markup, code, design file, or tokens |
-| ![Measured](https://img.shields.io/badge/Measured-007FA8?style=flat-square) | Produced by a deterministic test or calculation |
+| ![Measured](https://img.shields.io/badge/Measured-007FA8?style=flat-square) | A value obtained by running a check or calculation on the artifact or its rendered output |
 | ![Inferred](https://img.shields.io/badge/Inferred-B26A00?style=flat-square) | Supported by the evidence, but not shown directly |
 | ![Unknown](https://img.shields.io/badge/Unknown-6E7781?style=flat-square) | The supplied material cannot answer it |
 
@@ -329,13 +333,14 @@ skill-name/
 ```
 
 - `SKILL.md` files use only open Agent Skills frontmatter fields.
-- Judgment lives in Markdown. Repeatable checks, such as required fields and
-  file structure, are optional Python 3.9+ scripts that use only the standard
-  library, run non-interactively, and make no network requests.
-- Trigger fixtures cover English, Korean, and Japanese, including near-miss
-  negatives, and [evals/](evals/README.md) holds full-catalog routing cases and
-  a run-record format. They check fixture coverage, not real activation rates
-  in a client; no client runs are recorded yet.
+- Markdown files describe the review criteria. Optional Python 3.9+ scripts
+  check required fields and file structure. They use only the standard
+  library, run without prompts, and make no network requests.
+- Trigger examples in English, Korean, and Japanese include requests that
+  sound relevant but should leave the skill inactive. [evals/](evals/README.md)
+  contains routing cases for the full catalog and a format for recording runs.
+  Repository validation checks coverage of these cases. No client evaluation
+  runs have been recorded yet, so actual activation rates are unknown.
 
 </details>
 

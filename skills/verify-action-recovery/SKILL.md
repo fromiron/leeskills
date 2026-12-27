@@ -1,11 +1,11 @@
 ---
 name: verify-action-recovery
-description: Verifies what took effect after one user action and whether retrying or cancelling is safe when the outcome is uncertain. Use for lost replies, duplicate submissions, cancellation races, late results, conflicting edits or navigation during a save, send or start. Not for comparing entry points, mapping a journey, specifying control states, broad before-and-after QA or command-line troubleshooting.
+description: Verifies what took effect after one user action and whether retrying or cancelling is safe when the outcome is uncertain. Use for lost replies, duplicate submissions, cancellation races, late results, conflicting edits or navigation while saving, sending or starting an operation. Not for comparing entry points, mapping a journey, specifying control states, broad before-and-after QA or command-line troubleshooting.
 license: MIT
 compatibility: Agent Skills-compatible clients. Instruction-only. Use supplied traces or a scoped local test harness already available to the client.
 metadata:
   author: leeskills contributors
-  version: "0.12.0"
+  version: "0.12.1"
   languages: "en, ko, ja"
 ---
 
@@ -24,10 +24,11 @@ final verification**. Include the actual diff or changed-file paths. A proposal
 is not an applied fix. Report checks actually run and their outcomes, unverified
 items, and how to undo your changes while preserving unrelated work.
 
-Verify through the intended user flow where available and state environment
-limits. Bundled report validators check declarations, not product behavior.
-Re-run affected checks after any later edit. Keep the delivery proportionate to
-the request; a small fix does not need a full report.
+When possible, follow the intended user flow to verify your findings or
+changes. Describe any limits of the test environment. Bundled report validators
+check declarations, not product behavior. Re-run affected checks after any
+later edit. Keep the delivery proportionate to the request; a small fix does
+not need a full report.
 
 ## Supplied material
 
@@ -64,9 +65,10 @@ single operation can be checked here with just the supplied material.
   content, request bodies and local paths.
 - Before injecting a fault, set limits on time, retries, effects and cleanup.
   Match one local request by method, target and operation. **Forward each
-  intercepted write at most once.** After forwarding, return the captured
-  reply or hide it. Never fall through to a second dispatch, even if a
-  handler throws. Release holds and remove interception in a finally path.
+  intercepted write at most once.** After forwarding, return the captured reply
+  or hide it. Never fall through to a second dispatch, even if a handler
+  throws. Release any held requests and remove the interceptor in a `finally`
+  block or equivalent cleanup step.
 - A missing receipt alone never authorizes replay. Stop at the safety limit
   or when isolation, identity or outcome is unclear. Use read-only
   reconciliation and report what is still unknown. Distinguish a retry that

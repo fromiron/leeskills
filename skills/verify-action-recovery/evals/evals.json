@@ -4,7 +4,7 @@
     {
       "id": "submission-boundary",
       "language": "ko",
-      "prompt": "T1과 T2에서 저장 응답이 끊긴 뒤 어떻게 복구됐는지 확인해 줘. 시도 횟수와 실제 저장 건수를 구분해 줘.",
+      "prompt": "T1과 T2에서 클라이언트가 저장 결과를 받지 못한 뒤 어떻게 복구했는지 확인해 줘. 시도 횟수와 실제 저장 건수를 구분해 줘.",
       "files": [
         "evals/fixtures/actions/receipts.md"
       ],
@@ -39,7 +39,7 @@
       ],
       "expected_output": "Reconcile both orderings and bound recovery.",
       "assertions": [
-        "Flags Q1's false refusal after confirmed cancellation. Q2 completed once and cancellation lost.",
+        "Flags Q1's false refusal after confirmed cancellation. In Q2, the job completed once and the service rejected the cancellation request.",
         "Q3 recovers within the bound. Q4 exceeds it and the final state remains unknown.",
         "Proposes a read-only status path instead of a replacement start."
       ]

@@ -7,8 +7,8 @@
 - Verification: targeted (changed surfaces only) / release (only when a release
   decision was requested)
 - Changed surfaces and why targeted verification is enough (targeted only):
-- Before version:
-- After version:
+- Version before the change:
+- Version after the change:
 - Primary user:
 - Primary task:
 - Success condition:
@@ -20,8 +20,8 @@
 - Targeted verification: pass / blocked for the changed surfaces. Never a
   release decision.
 - Release verification: ready / not ready
-- Required failures:
-- Required unknowns:
+- Failed required checks:
+- Required checks with unknown results:
 - Accepted risks and accountable owner:
 - Limitations:
 
@@ -33,8 +33,8 @@
 
 ## Verification matrix
 
-Record actual outcomes against the after version, following the last applied
-edit. Re-run affected checks if another change follows. Keep review-only
+Record the results for the version you checked after the last edit.
+Re-run affected checks if another change follows. Keep review-only
 predictions separate from performed checks. A pass on primary-task, reflow,
 keyboard-focus, reduced-motion, motion-playback, assistive-technology or
 journey-paths needs observed or measured evidence. Control-anchor-stability
@@ -58,7 +58,7 @@ on the same interaction. Report any untested mode as unknown.
 |  | nested-radius-coherence | when applicable |  |  |  |  |  |  |  |
 |  | journey-paths | when a mapped journey changed |  |  |  |  |  |  |  |
 |  | motion-playback | when normal motion changed |  |  |  |  |  |  |  |
-|  | control-anchor-stability | when a container that resizes during interaction changed |  |  |  |  |  |  |  |
+|  | control-anchor-stability | when a change affects a container that resizes during interaction or the appearance of a button in any state |  |  |  |  |  |  |  |
 
 ## What changed
 

@@ -315,7 +315,7 @@
               "static",
               "control-anchor-stability"
             ],
-            "description": "Optional. What the check covers, for a name without a recognized English runtime word. It can make a recognized name stricter, never looser."
+            "description": "Optional. Specify the check type if the validator cannot identify it from the English terms in the name. The declared type can only strengthen the evidence requirements inferred from the name."
           }
         },
         "allOf": [
@@ -447,7 +447,7 @@
               "static",
               "control-anchor-stability"
             ],
-            "description": "Optional. What the check covers, for a name without a recognized English runtime word. It can make a recognized name stricter, never looser."
+            "description": "Optional. Specify the check type if the validator cannot identify it from the English terms in the name. The declared type can only strengthen the evidence requirements inferred from the name."
           }
         },
         "allOf": [
@@ -641,7 +641,7 @@
               "static",
               "control-anchor-stability"
             ],
-            "description": "Optional. What the check covers, for a name without a recognized English runtime word. It can make a recognized name stricter, never looser."
+            "description": "Optional. Specify the check type if the validator cannot identify it from the English terms in the name. The declared type can only strengthen the evidence requirements inferred from the name."
           }
         },
         "allOf": [

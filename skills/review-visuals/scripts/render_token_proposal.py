@@ -151,7 +151,8 @@ class Page:
         for question_id, answer in self.report["choices"].items():
             question = self.questions[question_id]
             if answer["choice"] == "custom":
-                reply = f'{self.t("choice_custom")}: {escape(answer["detail"])}'
+                separator = "：" if language == "ja" else ": "
+                reply = f'{self.t("choice_custom")}{separator}{escape(answer["detail"])}'
             else:
                 option = next(item for item in question["options"] if item["id"] == answer["choice"])
                 reply = escape(option["label"][language])
@@ -177,7 +178,7 @@ class Page:
         pair = self.style(token_fg=check["foreground"], token_bg=check["background"])
         return (
             f'<div class="contrast-check"><span class="pair" style="{pair}" aria-hidden="true">Aa 가 あ</span>'
-            f'<p class="value">{check["ratio"]}:1 · ≥ {check["minimum"]} {verdict}</p>{against}</div>'
+            f'<p class="value">{check["ratio"]}:1 · {verdict} · ≥ {check["minimum"]}:1</p>{against}</div>'
         )
 
     def color_listing(self, items: list[str] | None) -> str:
@@ -725,9 +726,9 @@ class Page:
             if pair:
                 data += f' data-fg="{escape(pair["foreground"], quote=True)}" data-bg="{escape(pair["background"], quote=True)}"'
             results = "".join(
-                f'<li><strong>{check["ratio"]}:1</strong> '
-                f'{self.t("contrast_pass") if check["status"] == "pass" else self.t("contrast_fail")} '
-                f'<span class="muted-small">≥ {check["minimum"]} · {escape(check["against"])} · {escape(check["context"])}</span></li>'
+                f'<li><strong>{check["ratio"]}:1</strong> · '
+                f'{self.t("contrast_pass") if check["status"] == "pass" else self.t("contrast_fail")} · '
+                f'<span class="muted-small">≥ {check["minimum"]}:1 · {escape(check["against"])} · {escape(check["context"])}</span></li>'
                 for check in checks.get(item["name"], []) if check["status"] != "unknown"
             )
             results_list = f'<ul class="story-checks">{results}</ul>' if results else ""
@@ -1008,8 +1009,10 @@ class Page:
             numbers = " · ".join(
                 part for part in (
                     f"{svg_number(px)}px" if px else (size if isinstance(size, str) else ""),
-                    f"lh {value.get('line_height')}" if value.get("line_height") not in (None, UNKNOWN) else "",
-                    f"w {value.get('font_weight')}" if value.get("font_weight") not in (None, UNKNOWN) else "",
+                    f"{self.s.get('line_height', 'Line height')} {value['line_height']}"
+                    if value.get("line_height") not in (None, UNKNOWN) else "",
+                    f"{self.s.get('font_weight', 'Weight')} {value['font_weight']}"
+                    if value.get("font_weight") not in (None, UNKNOWN) else "",
                 ) if part
             )
             specimen = escape(primitive.get("specimen") or default_text)
@@ -1160,10 +1163,13 @@ class Page:
             )
             pad_label = f'{escape(str(pad_name))} · {self.value(pad)}' if pad_name else self.unknown()
             content_label = f'{escape(str(content_name))} · {self.value(content)}' if content_name else self.unknown()
-            width_label = f"{svg_number(width)}px" if width else self.value(breakpoint.get("min_width"))
+            minimum = breakpoint["min_width"]
+            width_label = self.unknown() if minimum == UNKNOWN else f"≥ {self.value(minimum)}"
+            if width and minimum.strip().endswith("rem"):
+                width_label += f" ({svg_number(width)}px)"
             frames.append(
                 f'<figure class="frame" style="{self.style(frame_share=share, pad_share=pad_share, inner_share=inner_share, i=str(index))}">'
-                f'<figcaption><strong>{escape(name)}</strong> <span class="frame-width">≥ {self.value(breakpoint.get("min_width"))} · {width_label}</span>{hypothesis}</figcaption>'
+                f'<figcaption><strong>{escape(name)}</strong> <span class="frame-width">{width_label}</span>{hypothesis}</figcaption>'
                 f'<div class="frame-canvas"><span class="frame-pad" aria-hidden="true"><span>{svg_number(pad_px) if pad_px else ""}</span></span>'
                 f'<div class="frame-content"><span class="frame-dim">{self.t("frame_width")} {content_label}</span></div>'
                 f'<span class="frame-pad" aria-hidden="true"></span></div>'
@@ -1531,10 +1537,13 @@ class Page:
 
     def export(self) -> str:
         blocks = []
-        for ident, title_key, code in (("export-css", "export_css_title", self.export_css()), ("export-json", "export_json_title", self.export_json())):
+        for format_name, code in (("CSS", self.export_css()), ("JSON", self.export_json())):
+            ident = f"export-{format_name.lower()}"
+            title_key = f"export_{format_name.lower()}_title"
+            label = self.s.get("copy_format", self.s.get("copy", "Copy {format}")).replace("{format}", format_name)
             blocks.append(
                 f'<div class="export-block"><div class="export-head"><h3 id="{ident}-title">{self.t(title_key)}</h3>'
-                f'<button type="button" class="copy-button" data-copy="{ident}">{self.t("copy")}</button></div>'
+                f'<button type="button" class="copy-button" data-copy="{ident}" data-format="{format_name}">{escape(label)}</button></div>'
                 f'<pre class="export-code" id="{ident}" role="region" tabindex="0" aria-labelledby="{ident}-title"><code>{escape(code)}</code></pre></div>'
             )
         status = '<p class="copy-status" role="status" aria-live="polite"></p>'
